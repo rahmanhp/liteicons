@@ -1,0 +1,37 @@
+# SEO
+
+## What is in place
+
+| Item | Where |
+| ---- | ----- |
+| Title template `%s · Lite Icons`, description, keywords, canonical URLs | `src/app/layout.tsx`, each page's `metadata` |
+| One indexable page per icon with unique title, description, H1, breadcrumbs | `src/app/icons/[slug]/page.tsx` |
+| Structured data: `WebSite` + `SearchAction` (home), `ImageObject` + `BreadcrumbList` (icon pages) | JSON-LD in the pages |
+| `sitemap.xml` with all 1,259 URLs | `src/app/sitemap.ts` |
+| `robots.txt` — production allows crawling; Vercel previews return `Disallow: /` | `src/app/robots.ts` |
+| Open Graph / Twitter image | `src/app/opengraph-image.tsx` |
+| Favicon and web manifest | `src/app/icon.svg`, `src/app/manifest.ts` |
+| Fast static pages, no client-side-only content for icon pages | SSG at build time |
+
+## Registering with Google Search Console (manual)
+
+This needs your Google account, so it can't be automated from the repo.
+
+1. Make sure `main` is deployed and https://liteicons.vercel.app shows the new site.
+2. Open https://search.google.com/search-console and choose **Add property › URL prefix**, enter
+   `https://liteicons.vercel.app/`. (A *Domain* property needs DNS access, which `vercel.app` doesn't give you.)
+3. Choose the **HTML tag** method and copy only the `content` value, e.g. `abc123…`.
+4. In Vercel › liteicons › Settings › Environment Variables, add `GOOGLE_SITE_VERIFICATION` = that value
+   for **Production**, then redeploy `main`.
+5. Back in Search Console, click **Verify**.
+6. Open **Sitemaps** and submit `sitemap.xml`.
+7. Optional: use **URL Inspection** on `/` and a few icon pages and click **Request indexing**.
+
+Indexing usually takes days to a few weeks. Check **Pages** in Search Console for coverage issues.
+
+Bing Webmaster Tools can import the property from Google Search Console in one step.
+
+## Later
+
+- A custom domain (e.g. `liteicons.com`) ranks and reads better than a `vercel.app` subdomain. If you add
+  one, update `SITE.url` in `src/lib/site.ts` and add a Domain property in Search Console.

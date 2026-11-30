@@ -1,0 +1,222 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ProsePage } from "@/components/prose-page";
+import { CATEGORIES, ICONS } from "@/lib/icons";
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Documentation",
+  description:
+    "How to use Lite Icons: copy SVG or React components, set size and color, keep icons accessible, and use keyboard shortcuts and shareable URLs.",
+  alternates: { canonical: "/docs" },
+};
+
+const TOC = [
+  { id: "getting-started", label: "Getting started" },
+  { id: "styles", label: "Styles" },
+  { id: "svg", label: "Using SVG" },
+  { id: "react", label: "Using React" },
+  { id: "size-color", label: "Size & color" },
+  { id: "accessibility", label: "Accessibility" },
+  { id: "shortcuts", label: "Shortcuts & URLs" },
+  { id: "categories", label: "Categories" },
+  { id: "faq", label: "FAQ" },
+  { id: "changelog", label: "Changelog" },
+];
+
+export default function DocsPage() {
+  return (
+    <ProsePage
+      eyebrow="Documentation"
+      title="Using Lite Icons"
+      intro={
+        <p>
+          {ICONS.length.toLocaleString("en-US")} icons in three styles, drawn on a 24px grid. No install needed: copy
+          an icon from the site and paste it into your project.
+        </p>
+      }
+      toc={TOC}
+    >
+      <h2 id="getting-started">Getting started</h2>
+      <ol>
+        <li>
+          Open <Link href="/">the icon browser</Link> and search by name or pick a category.
+        </li>
+        <li>Choose a style (Stroke, Solid or Twotone), a size and, if you need one, a fixed color.</li>
+        <li>Select an icon, then copy it as SVG or as a React component, or download SVG or a 512px PNG.</li>
+      </ol>
+      <p>
+        Every icon also has its own page, for example <Link href="/icons/heart">/icons/heart</Link>, with all three
+        styles and the code ready to copy.
+      </p>
+
+      <h2 id="styles">Styles</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Style</th>
+            <th>Use it for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Stroke</td>
+            <td>Default UI icons: navigation, toolbars, lists. Light and neutral.</td>
+          </tr>
+          <tr>
+            <td>Solid</td>
+            <td>Selected or active states, small sizes, and places that need more weight.</td>
+          </tr>
+          <tr>
+            <td>Twotone</td>
+            <td>Illustrative spots such as empty states and feature lists. The secondary layer is 20% opacity.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>All three styles share the same keylines, so you can switch style for a state change without the icon shifting.</p>
+
+      <h2 id="svg">Using SVG</h2>
+      <p>Copied SVG looks like this:</p>
+      <pre>
+        <code>{`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+     viewBox="0 0 24 24" fill="currentColor">
+  <path d="…"/>
+</svg>`}</code>
+      </pre>
+      <p>
+        Paste it inline in HTML, or save it as a file and reference it with <code>&lt;img src=&quot;heart.svg&quot;&gt;</code>.
+        Inline SVG inherits the text color; an <code>&lt;img&gt;</code> does not, so use inline SVG when the icon needs to
+        follow your theme.
+      </p>
+      <p>
+        Direct file links also work: <code>{`${SITE.url}/svg/stroke/heart.svg`}</code> (replace the style and the
+        slug).
+      </p>
+
+      <h2 id="react">Using React</h2>
+      <p>
+        <strong>Copy JSX</strong> gives you a self-contained component. Paste it into a file, export it, and use it like
+        any other component:
+      </p>
+      <pre>
+        <code>{`import { HeartIcon } from "./icons/heart";
+
+<button aria-label="Like">
+  <HeartIcon width={20} height={20} className="text-red-600" />
+</button>`}</code>
+      </pre>
+      <p>
+        The component spreads extra props onto the <code>&lt;svg&gt;</code>, so <code>className</code>,{" "}
+        <code>style</code>, <code>aria-*</code> and event handlers all work. An npm package is planned; until then,
+        copy only the icons you use.
+      </p>
+
+      <h2 id="size-color">Size & color</h2>
+      <ul>
+        <li>
+          Icons are drawn at <strong>24px</strong>. They also read well at 16, 20, 32 and 48px. Keep sizes on whole pixels
+          to stay sharp.
+        </li>
+        <li>
+          Color comes from <code>currentColor</code>. Set <code>color</code> on the icon or a parent. If you pick a
+          color in the browser, it is written into the copied code instead.
+        </li>
+        <li>
+          Some Solid icons use an SVG mask for cut-outs (for example the eyes in <Link href="/icons/smiley">Smiley</Link>
+          ). They work on any background color.
+        </li>
+      </ul>
+
+      <h2 id="accessibility">Accessibility</h2>
+      <ul>
+        <li>
+          <strong>Decorative icons</strong> next to visible text: add <code>aria-hidden=&quot;true&quot;</code> so screen
+          readers skip them.
+        </li>
+        <li>
+          <strong>Icon-only buttons</strong>: give the button an accessible name, such as{" "}
+          <code>aria-label=&quot;Delete file&quot;</code>, and keep a visible tooltip.
+        </li>
+        <li>
+          <strong>Standalone meaningful icons</strong>: add <code>role=&quot;img&quot;</code> and a{" "}
+          <code>&lt;title&gt;</code> inside the SVG.
+        </li>
+        <li>Keep at least 3:1 contrast between the icon and its background, and a 24×24px minimum touch target.</li>
+      </ul>
+
+      <h2 id="shortcuts">Shortcuts & URLs</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <kbd>/</kbd> or <kbd>⌘</kbd> <kbd>K</kbd>
+            </td>
+            <td>Focus search</td>
+          </tr>
+          <tr>
+            <td>
+              <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd>
+            </td>
+            <td>Move between icons</td>
+          </tr>
+          <tr>
+            <td>
+              <kbd>Enter</kbd>
+            </td>
+            <td>Open the selected icon</td>
+          </tr>
+          <tr>
+            <td>
+              <kbd>Esc</kbd>
+            </td>
+            <td>Close the detail panel</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The browser keeps its state in the URL, so you can share a view:{" "}
+        <code>/?q=arrow&amp;style=solid&amp;size=32&amp;icon=arrow-right</code>. Supported parameters are{" "}
+        <code>q</code>, <code>style</code>, <code>size</code>, <code>color</code>, <code>category</code> and{" "}
+        <code>icon</code>.
+      </p>
+
+      <h2 id="categories">Categories</h2>
+      <p>
+        {CATEGORIES.map((c, i) => (
+          <span key={c.name}>
+            <Link href={`/?category=${encodeURIComponent(c.name)}`}>{c.name}</Link> ({c.count})
+            {i < CATEGORIES.length - 1 ? ", " : "."}
+          </span>
+        ))}
+      </p>
+
+      <h2 id="faq">FAQ</h2>
+      <h3>Can I use Lite Icons in commercial projects?</h3>
+      <p>
+        Yes. Icons are released under the <Link href="/license">MIT License</Link>. Attribution is appreciated but not
+        required.
+      </p>
+      <h3>Is there a Figma library?</h3>
+      <p>The icons are maintained in Figma. A public community file is planned.</p>
+      <h3>Can I request an icon?</h3>
+      <p>
+        Yes. Open an issue on <a href={`${SITE.repo}/issues`}>GitHub</a> with the name, a short use case and, if you
+        have one, a reference.
+      </p>
+
+      <h2 id="changelog">Changelog</h2>
+      <h3>0.1.0 — November 2026</h3>
+      <ul>
+        <li>First release: {ICONS.length.toLocaleString("en-US")} icons, 34 categories, three styles.</li>
+        <li>Icon browser with search, filters, size and color controls, and copy or download as SVG, React and PNG.</li>
+        <li>A page for every icon, plus documentation, license and legal pages.</li>
+      </ul>
+    </ProsePage>
+  );
+}

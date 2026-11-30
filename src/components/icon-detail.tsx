@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ICONS,
@@ -105,6 +106,13 @@ export function IconDetail({ icon, style, size, color, data, onStyleChange, onSe
             <p className="mt-1 text-[13px] text-fg-muted">
               {icon.category} · <span className="font-mono text-[12px]">{icon.slug}</span>
             </p>
+            <Link
+              href={`/icons/${icon.slug}`}
+              className="mt-2 inline-flex items-center gap-1 text-[12px] font-medium text-fg-muted underline-offset-4 hover:text-fg hover:underline"
+            >
+              Open icon page
+              <Glyph name="arrow-right" size={14} />
+            </Link>
           </div>
           <button
             type="button"

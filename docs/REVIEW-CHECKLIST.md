@@ -1,0 +1,84 @@
+# Review checklist — Lite Icons v0.1
+
+Daftar yang perlu dicek, berurutan dari desain sampai deploy. Centang `[x]` kalau sudah oke,
+tulis catatan di bawah item kalau ada yang perlu diubah.
+
+**Link**
+
+- Figma: https://www.figma.com/design/I4Uv7aIETn39AecpwywG3p
+- Dev: https://liteicons-dev.vercel.app
+- Production: https://liteicons.vercel.app (aktif setelah `main` di-update)
+- Vercel: https://vercel.com/rahman-haryanto/liteicons
+
+---
+
+## 1. Sumber icon (Figma: Rahman HP › RHP Icons)
+
+- [ ] Jumlah benar: 1.254 icon, 34 kategori, 3 style (Solid, Stroke, Twotone)
+- [ ] Nama icon dan kategori sudah final (nama jadi slug URL, contoh `/icons/heart`)
+- [ ] **Chat Circles** sedikit keluar dari area 24px — cek apakah memang disengaja
+- [ ] **Arrow (Stroke & Twotone)**: frame 23px dan jarak tidak rata — bisa geser ±0,5px
+- [ ] Twotone: lapisan kedua (#D1D1D1) dirender sebagai warna utama dengan opacity 20%
+- [ ] Solid: bentuk putih jadi "lubang" (mask) — cek beberapa icon, misalnya Smiley, Arrow Down Circle
+
+## 2. File Figma "Lite Icons"
+
+- [ ] Page **Icons**: paste dua section dari RHP Icons (belum bisa otomatis — lihat panduan di page)
+- [ ] Page **Design Systems › Foundations**: warna Light/Dark, tipografi Inter, spacing, radius
+  - [ ] Bandingkan dengan Foundations asli di file Rahman HP; paste yang asli kalau mau disertakan
+- [ ] Page **Design Systems › Components**: Button, Search Input, Segment, Segmented Control,
+      Icon Tile, Category Item, Toast — cek variant dan property
+- [ ] Page **Application**: Desktop (panel detail terbuka), Mobile browse, Mobile detail sheet,
+      halaman Docs / Icon / Legal
+- [ ] Page **Thumbnail**: set sebagai thumbnail file (klik kanan frame › Set as thumbnail)
+- [ ] Logo masih dummy (kotak "L")
+
+## 3. Desain website (bandingkan Figma ↔ dev)
+
+- [ ] Hitam-putih, font Inter, tidak ada elemen dekoratif berlebihan
+- [ ] Header: logo, versi, Icons / Docs / License / GitHub, toggle tema
+- [ ] Toolbar: search, style, ukuran, warna
+- [ ] Grid icon dan panel detail (desktop) / bottom sheet (mobile)
+- [ ] Dark mode di semua halaman
+
+## 4. Fitur (cek di dev)
+
+- [ ] Search (`/` atau `⌘K` untuk fokus), hasil kosong menampilkan pesan + tombol "Clear search"
+- [ ] Filter kategori (sidebar di desktop, chip di mobile)
+- [ ] Ganti style, ukuran 16–48px, warna (dan reset warna)
+- [ ] Klik icon → panel detail: Copy SVG, Copy JSX, download SVG, download PNG 512
+- [ ] Navigasi keyboard: panah untuk pindah icon, `Esc` untuk menutup panel
+- [ ] URL bisa dibagikan, contoh `/?q=arrow&style=solid&icon=arrow-right`
+- [ ] Halaman per icon: `/icons/heart` — 3 style, copy/download, "More … icons"
+
+## 5. Konten & legal
+
+- [ ] `/docs` — isi dan contoh kode sudah sesuai
+- [ ] `/license` — **keputusan: MIT License** (gratis untuk komersial, atribusi tidak wajib). Ganti kalau mau lisensi lain
+- [ ] `/terms` — syarat penggunaan website
+- [ ] `/privacy` — tidak ada cookie/analytics, jadi **tidak perlu cookie banner**. Kalau nanti pasang
+      analytics, halaman ini dan consent perlu diperbarui
+- [ ] Nama pemegang hak cipta: "Rahman HP" (`src/lib/site.ts`, `LICENSE`)
+
+## 6. SEO
+
+- [ ] Title dan description tiap halaman (lihat `docs/SEO.md`)
+- [ ] `/sitemap.xml` berisi 1.259 URL, `/robots.txt` menunjuk ke sitemap
+- [ ] Preview (`dev`, `staging`) otomatis `Disallow: /` supaya tidak terindeks
+- [ ] Gambar share (Open Graph) muncul saat link dibagikan
+- [ ] Daftarkan ke Google Search Console — **harus manual**, langkahnya di `docs/SEO.md`
+
+## 7. Kode & kualitas
+
+- [ ] `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e` lolos (lihat `TESTING.md`)
+- [ ] GitHub Actions hijau di tab Actions (CI jalan di push/PR ke `dev`, `staging`, `main`)
+- [ ] Dependabot aktif (update mingguan ke `dev`)
+
+## 8. Deploy & repo
+
+- [ ] Rename repo `login-lowfi` → `lite-icons` (GitHub › Settings)
+- [ ] Buat/update branch `staging` dan `main` dari `dev`
+- [ ] `liteicons.vercel.app` menampilkan versi baru setelah `main` di-update
+- [ ] Domain lama `login-lowfi.vercel.app` — hapus atau biarkan
+- [ ] Vercel Authentication untuk preview — matikan kalau `liteicons-dev` mau dibuka publik
+- [ ] Branch protection di GitHub untuk `main` (wajib CI hijau sebelum merge)

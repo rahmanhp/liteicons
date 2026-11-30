@@ -19,7 +19,7 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [x] Jumlah benar: 1.253 icon, 34 kategori, 3 style (Solid, Stroke, Twotone)
   - Dicek 30 Nov: 1.254 file per style, slug unik dan valid; Chat Circles kemudian dihapus → 1.253
 - [x] Nama icon dan kategori sudah final (nama jadi slug URL, contoh `/icons/heart`)
-  - Review per kategori selesai 30 Nov — hasil dan perbaikan di `docs/ICON-FIX-POOL.md`
+  - Review per kategori selesai 30 Nov — hasil dan perbaikan di `docs/history/ICON-FIX-POOL.md`
   - [x] Icon List diperbarui (nama, class name, tags)
   - [x] Ganti font teks yang diubah dari Inter ke Inter Tight (manual oleh user)
 - [x] **Chat Circles** keluar dari area 24px — cek apakah memang disengaja
@@ -40,13 +40,17 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 ## 2. File Figma "Lite Icons"
 
 - [x] ~~Page **Icons**: paste dua section dari RHP Icons~~ — **diabaikan** (keputusan user 1 Des; icon website diambil dari repo)
-- [ ] Update konten desain di file Figma agar sama dengan website terbaru (lisensi, footer, chip versi, Download all, favicon)
+- [x] Update konten desain agar sama dengan website terbaru: `color/fg-subtle` → `gray/650` (#6b6b6b, light) dan
+      `gray/550` (#888888, dark); komponen baru **Logo**, **Version Chip**, **Download Option** (Default/Primary);
+      jumlah icon 1,254 → 1,253 di Search Input, Foundations dan Thumbnail
 - [ ] Page **Design Systems › Foundations**: warna Light/Dark, tipografi Inter, spacing, radius
   - [ ] Bandingkan dengan Foundations asli di file Rahman HP; paste yang asli kalau mau disertakan
 - [ ] Page **Design Systems › Components**: Button, Search Input, Segment, Segmented Control,
       Icon Tile, Category Item, Toast — cek variant dan property
-- [ ] Page **Application**: Desktop (panel detail terbuka), Mobile browse, Mobile detail sheet,
-      halaman Docs / Icon / Legal
+- [x] Page **Application**: snapshot website v0.0.0 dalam 2 Section — "Lite Icons — Website v0.0.0 — Desktop" dan
+      "— Mobile", tema Light + Dark, 40 frame (Home: Default, Icon detail, Download all, No results; Pages: Icon page,
+      Docs, License, Terms, Privacy, Not found). Layer bisa diedit (teks, kotak, icon vektor), tidak ada instance.
+      Mockup lama (v0.1, 1,254 icon, MIT) dipindah ke page **Trash**
 - [ ] Page **Thumbnail**: set sebagai thumbnail file (klik kanan frame › Set as thumbnail)
 - [x] Logo: kotak "L" ditetapkan sebagai **logo resmi** (30 Nov). Masih boleh diganti nanti
 

@@ -208,14 +208,15 @@ export default function DocsPage() {
       <p>Icon requests aren’t open yet. New icons are added in batches and listed in the changelog below.</p>
 
       <h2 id="changelog">Changelog</h2>
-      <h3>0.0.0 — Pre-release</h3>
+      <h3>0.0.0 — First release · Nov 30, 2026</h3>
       <ul>
         <li>
-          In development, not officially released yet: {ICONS.length.toLocaleString("en-US")} icons, 34 categories,
-          three styles.
+          {ICONS.length.toLocaleString("en-US")} icons in 34 categories and three styles: Solid, Stroke and
+          Twotone.
         </li>
         <li>Icon browser with search, filters, size and color controls, and copy or download as SVG, React and PNG.</li>
         <li>A page for every icon, plus documentation, license and legal pages.</li>
+        <li>Download all: every icon as SVG and 512px PNG in one ZIP, in a white and a black version.</li>
       </ul>
     </ProsePage>
   );

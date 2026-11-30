@@ -1,0 +1,25 @@
+import { expect, test } from "@playwright/test";
+
+const icons = (page: import("@playwright/test").Page) =>
+  page.$$eval('link[rel~="icon"]', (links) => links.map((l) => l.getAttribute("href")));
+
+test.describe("favicon", () => {
+  test("follows the theme, including after a reload in dark mode", async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(() => {
+      document.documentElement.dataset.theme = "light";
+    });
+    await expect.poll(() => icons(page)).toEqual(["/favicon-dark.svg"]);
+
+    await page.getByRole("button", { name: "Switch to dark theme" }).first().click();
+    await expect.poll(() => icons(page)).toEqual(["/favicon-light.svg"]);
+
+    // A fresh load with the dark theme saved must still have exactly one, light favicon.
+    await page.goto("/docs");
+    await page.waitForLoadState("networkidle");
+    await expect.poll(() => icons(page)).toEqual(["/favicon-light.svg"]);
+
+    await page.getByRole("button", { name: "Switch to light theme" }).first().click();
+    await expect.poll(() => icons(page)).toEqual(["/favicon-dark.svg"]);
+  });
+});

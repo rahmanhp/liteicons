@@ -39,7 +39,8 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 
 ## 2. File Figma "Lite Icons"
 
-- [ ] Page **Icons**: paste dua section dari RHP Icons (belum bisa otomatis — lihat panduan di page)
+- [x] ~~Page **Icons**: paste dua section dari RHP Icons~~ — **diabaikan** (keputusan user 1 Des; icon website diambil dari repo)
+- [ ] Update konten desain di file Figma agar sama dengan website terbaru (lisensi, footer, chip versi, Download all, favicon)
 - [ ] Page **Design Systems › Foundations**: warna Light/Dark, tipografi Inter, spacing, radius
   - [ ] Bandingkan dengan Foundations asli di file Rahman HP; paste yang asli kalau mau disertakan
 - [ ] Page **Design Systems › Components**: Button, Search Input, Segment, Segmented Control,
@@ -59,12 +60,13 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [ ] Dark mode di semua halaman
 - [x] **Tambahan (30 Nov):** search tags dari Figma Icon List dipakai untuk pencarian di website
   - `icons/tags.json` (1.253 icon); tags tampil di halaman icon dan jadi `keywords`
-- [ ] **Tambahan:** ganti avatar/ikon project di Vercel — file SVG + PNG 512 sudah dikirim, **user ganti manual**
+- [x] **Tambahan:** ganti avatar/ikon project di Vercel — sudah diganti user (1 Des)
 - [x] **Tambahan:** pasang Vercel Web Analytics (Hobby: gratis 50.000 event/bulan) + update `/privacy`
   - Kode terpasang; **aktifkan di dashboard** Vercel › liteicons › Analytics › Enable
 - [x] **Tambahan:** pasang Vercel Speed Insights (tier gratis, 10.000 data point per 30 hari)
   - Kode terpasang; **aktifkan di dashboard** Vercel › liteicons › Speed Insights › Enable
-- [x] **Tambahan:** favicon ikut tema (tema light → logo gelap, tema dark → logo terang)
+- [x] **Tambahan:** favicon ikut tema (tema light → logo gelap, tema dark → logo terang). Fix 1 Des: link favicon
+      dibuat oleh script tema, bukan React, supaya tidak dobel setelah reload di tema dark (ada e2e test)
 - [x] **Tambahan:** footer "Free lightweight icons for everyone", proyek closed source satu author
       (`CONTRIBUTING.md` → `DEVELOPMENT.md`)
 - [x] **Tambahan:** chip versi `v0.0.0 · Nov 30, 2026` + tooltip "Released … ago" (HP: ketuk chip)

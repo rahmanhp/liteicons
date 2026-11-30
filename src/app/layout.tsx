@@ -39,14 +39,14 @@ export const viewport: Viewport = {
 };
 
 // Applies the saved or system theme before first paint to avoid a flash, and keeps the favicon in contrast
-// with the theme: the dark logo on the light theme and the light logo on the dark theme.
-const themeScript = `(function(){var d=document.documentElement;function f(){var l=document.getElementById("favicon");if(l)l.href=d.dataset.theme==="dark"?"/favicon-light.svg":"/favicon-dark.svg"}try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t}catch(e){}f();new MutationObserver(f).observe(d,{attributes:true,attributeFilter:["data-theme"]})})()`;
+// with the theme: the dark logo on the light theme and the light logo on the dark theme. The favicon link is
+// created here rather than rendered by React, so hydration can't add a second, stale one.
+const themeScript = `(function(){var d=document.documentElement,l=document.createElement("link");l.rel="icon";l.type="image/svg+xml";document.head.appendChild(l);function f(){l.href=d.dataset.theme==="dark"?"/favicon-light.svg":"/favicon-dark.svg"}try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t}catch(e){}f();new MutationObserver(f).observe(d,{attributes:true,attributeFilter:["data-theme"]})})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link id="favicon" rel="icon" type="image/svg+xml" href="/favicon-dark.svg" suppressHydrationWarning />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh bg-bg text-fg antialiased">

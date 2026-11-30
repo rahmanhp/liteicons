@@ -4,7 +4,7 @@ import { ProsePage } from "@/components/prose-page";
 
 export const metadata: Metadata = {
   title: "Terms of use",
-  description: "Terms for using the Lite Icons website. The icons themselves are covered by the MIT License.",
+  description: "Terms for using the Lite Icons website. The icons themselves are covered by the Lite Icons License.",
   alternates: { canonical: "/terms" },
 };
 
@@ -13,7 +13,7 @@ export default function TermsPage() {
     <ProsePage
       eyebrow="Legal"
       title="Terms of use"
-      intro={<p>These terms cover the Lite Icons website. The icons themselves are covered by the <Link href="/license">MIT License</Link>.</p>}
+      intro={<p>These terms cover the Lite Icons website. The icons themselves are covered by the <Link href="/license">Lite Icons License</Link>.</p>}
       updated="November 30, 2026"
     >
       <h2>Using the site</h2>
@@ -24,7 +24,7 @@ export default function TermsPage() {
 
       <h2>The icons</h2>
       <p>
-        Icons are provided under the <Link href="/license">MIT License</Link>. If these terms and the license ever
+        Icons are provided under the <Link href="/license">Lite Icons License</Link>. If these terms and the license ever
         disagree about the icons, the license wins.
       </p>
 

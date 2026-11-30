@@ -83,7 +83,8 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 
 - [ ] `/docs` — isi dan contoh kode sudah sesuai
   - Riwayat versi di `/docs` sekarang **0.0.0 — Pre-release**
-- [ ] `/license` — **keputusan: MIT License** (gratis untuk komersial, atribusi tidak wajib). Ganti kalau mau lisensi lain
+- [ ] `/license` — **keputusan: Lite Icons License** (lisensi sendiri: boleh pakai, ubah, bagikan, termasuk komersial;
+      wajib credit; ikon tidak boleh dijual ulang atau dibagikan berbayar)
 - [ ] `/terms` — syarat penggunaan website
 - [ ] `/privacy` — tanpa cookie, jadi **tidak perlu cookie banner**. Sudah diperbarui dengan bagian Analytics
       (Vercel Web Analytics + Speed Insights, anonim)

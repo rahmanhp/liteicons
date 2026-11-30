@@ -2,7 +2,8 @@
 
 Lite Icons is a closed-source project with a single author, Rahman HP. The repository is private and
 every change comes from the author; outside contributions are not accepted. The icons themselves are free
-to use under the MIT License (see [LICENSE](LICENSE)).
+to use, with credit, under the Lite Icons License (see [LICENSE](LICENSE)); the website source code is not
+licensed for reuse.
 
 ## Branches
 
@@ -13,7 +14,7 @@ dev ──▶ staging ──▶ main
 | Branch    | Purpose                | Deploys to |
 | --------- | ---------------------- | ---------- |
 | `dev`     | Integration            | https://liteicons-dev.vercel.app (preview) |
-| `staging` | Release candidate      | Vercel preview |
+| `staging` | Release candidate      | CI only; Vercel builds are off in `vercel.json` (same commits as `dev`) |
 | `main`    | Production             | https://liteicons.vercel.app |
 
 Work happens on `dev`, which is pushed to `staging` for the release candidate. CI must pass on `staging`

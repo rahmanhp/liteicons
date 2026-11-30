@@ -112,7 +112,7 @@ export function DownloadAll() {
             })}
           </div>
           <p className="mt-4 text-[12px] text-fg-subtle">
-            Free under the MIT License. The version matching your current theme is highlighted.
+            Free with credit under the Lite Icons License. The version matching your current theme is highlighted.
           </p>
         </div>
       </dialog>

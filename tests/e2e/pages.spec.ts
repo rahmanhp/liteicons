@@ -18,7 +18,7 @@ test.describe("content pages", () => {
 
   for (const [path, heading] of [
     ["/docs", "Using Lite Icons"],
-    ["/license", "MIT License"],
+    ["/license", "Lite Icons License"],
     ["/privacy", "Privacy & cookies"],
     ["/terms", "Terms of use"],
   ] as const) {

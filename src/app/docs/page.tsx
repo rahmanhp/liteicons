@@ -199,8 +199,8 @@ export default function DocsPage() {
       <h2 id="faq">FAQ</h2>
       <h3>Can I use Lite Icons in commercial projects?</h3>
       <p>
-        Yes. Icons are released under the <Link href="/license">MIT License</Link>. Attribution is appreciated but not
-        required.
+        Yes. Under the <Link href="/license">Lite Icons License</Link> you can use, modify and share the icons in
+        personal and commercial projects. Credit is required, and the icons themselves may not be resold.
       </p>
       <h3>Is there a Figma library?</h3>
       <p>The icons are maintained in Figma. A public community file is planned.</p>

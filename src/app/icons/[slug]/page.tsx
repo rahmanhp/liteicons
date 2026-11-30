@@ -39,7 +39,6 @@ export default async function IconPage({ params }: { params: Promise<Params> }) 
 
   const bodies = readIconBodies(slug);
   const related = ICONS.filter((i) => i.category === icon.category && i.slug !== slug).slice(0, 24);
-  const relatedBodies = Object.fromEntries(related.map((r) => [r.slug, readIconBodies(r.slug).stroke]));
 
   const jsonLd = [
     {
@@ -140,7 +139,13 @@ export default async function IconPage({ params }: { params: Promise<Params> }) 
                     href={`/icons/${r.slug}`}
                     className="flex aspect-square flex-col items-center justify-center gap-3 rounded-xl border border-transparent px-2 text-center transition-colors hover:border-line hover:bg-surface"
                   >
-                    <IconSvg body={relatedBodies[r.slug]} size={24} />
+                    {/* Drawn from the static SVG file as a mask, so it follows the text color without inlining
+                        24 icons into every page's HTML. */}
+                    <span
+                      aria-hidden
+                      className="size-6 bg-current [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]"
+                      style={{ maskImage: `url(/svg/stroke/${r.slug}.svg)` }}
+                    />
                     <span className="w-full truncate text-[11px] text-fg-muted">{r.name}</span>
                   </Link>
                 </li>

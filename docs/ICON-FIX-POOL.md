@@ -78,8 +78,7 @@ Desain tidak diubah. Tags dibuat lebih spesifik sesuai fungsi masing-masing (�
 
 Sudah diterapkan 30 Nov: 32 baris ganti nama + class name, 53 baris tags diperbarui, baris diurutkan ulang.
 Teks yang diubah memakai font **Inter** (Inter Tight tidak tersedia untuk plugin di sesi Claude) — 139 text node.
-Ganti kembali ke Inter Tight secara manual: di Icon List, pilih text dengan font Inter lalu terapkan text style
-Inter Tight. Baris yang berubah: Turtle, Scarf, Hands Clapping, Hands Praying, Hand, Hand Grab, Hand Palm,
+Font sudah dikembalikan ke Inter Tight secara manual oleh user ✅. Baris yang berubah: Turtle, Scarf, Hands Clapping, Hands Praying, Hand, Hand Grab, Hand Palm,
 Arrow/Arrows/Clock Counter Clockwise, Text H1–H3, T-Shirt, Multiply, Plus, Minus, Chart Bar Horizontal/Vertical,
 Bank, Courthouse, Museum, Coupon, Ticket, Frame Corners, Pencil Line, Brackets Angle, Code, Edit, Fullscreen Enter,
 Music Note(s), Sound (Simple), 24 baris Currency/Crypto, Info, Information, Prohibit, Prohibit Sign, Warning,

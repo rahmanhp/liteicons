@@ -1,4 +1,6 @@
-# Review checklist — Lite Icons v0.1
+# Review checklist — Lite Icons 0.0.0 (pra-rilis)
+
+Versi tetap **0.0.0** selama pengembangan. Rilis resmi pertama nanti **1.0.0** (lihat bagian 8).
 
 Daftar yang perlu dicek, berurutan dari desain sampai deploy. Centang `[x]` kalau sudah oke,
 tulis catatan di bawah item kalau ada yang perlu diubah.
@@ -12,14 +14,14 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 
 ---
 
-## 1. Sumber icon (Figma: Rahman HP › RHP Icons)
+## 1. Sumber icon (Figma: Rahman HP › ⤷ Lite Icons) — ✅ selesai
 
-- [x] Jumlah benar: 1.254 icon, 34 kategori, 3 style (Solid, Stroke, Twotone)
-  - Dicek 30 Nov: 1.254 file per style, slug unik dan valid
+- [x] Jumlah benar: 1.253 icon, 34 kategori, 3 style (Solid, Stroke, Twotone)
+  - Dicek 30 Nov: 1.254 file per style, slug unik dan valid; Chat Circles kemudian dihapus → 1.253
 - [x] Nama icon dan kategori sudah final (nama jadi slug URL, contoh `/icons/heart`)
   - Review per kategori selesai 30 Nov — hasil dan perbaikan di `docs/ICON-FIX-POOL.md`
   - [x] Icon List diperbarui (nama, class name, tags)
-  - [ ] Ganti font teks yang diubah dari Inter ke Inter Tight (manual, 139 text node — lihat `docs/ICON-FIX-POOL.md`)
+  - [x] Ganti font teks yang diubah dari Inter ke Inter Tight (manual oleh user)
 - [x] **Chat Circles** keluar dari area 24px — cek apakah memang disengaja
   - Dicek 30 Nov: gelembung kanan sampai x=25,5 → **terpotong ±1,5px di kanan** di semua style.
     Di Solid, gelembung kanan masih berupa garis (tidak terisi). Satu-satunya icon yang keluar batas.
@@ -45,12 +47,13 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [ ] Page **Application**: Desktop (panel detail terbuka), Mobile browse, Mobile detail sheet,
       halaman Docs / Icon / Legal
 - [ ] Page **Thumbnail**: set sebagai thumbnail file (klik kanan frame › Set as thumbnail)
-- [ ] Logo masih dummy (kotak "L")
+- [x] Logo: kotak "L" ditetapkan sebagai **logo resmi** (30 Nov). Masih boleh diganti sebelum rilis 1.0.0
 
 ## 3. Desain website (bandingkan Figma ↔ dev)
 
 - [ ] Hitam-putih, font Inter, tidak ada elemen dekoratif berlebihan
 - [ ] Header: logo, versi, Icons / Docs / License, toggle tema
+  - Versi di header **0.0.0**, logo kotak "L" resmi
 - [ ] Toolbar: search, style, ukuran, warna
 - [ ] Grid icon dan panel detail (desktop) / bottom sheet (mobile)
 - [ ] Dark mode di semua halaman
@@ -73,6 +76,7 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 ## 5. Konten & legal
 
 - [ ] `/docs` — isi dan contoh kode sudah sesuai
+  - Riwayat versi di `/docs` sekarang **0.0.0 — Pre-release**
 - [ ] `/license` — **keputusan: MIT License** (gratis untuk komersial, atribusi tidak wajib). Ganti kalau mau lisensi lain
 - [ ] `/terms` — syarat penggunaan website
 - [ ] `/privacy` — tidak ada cookie/analytics, jadi **tidak perlu cookie banner**. Kalau nanti pasang
@@ -86,6 +90,8 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [ ] Preview (`dev`, `staging`) otomatis `Disallow: /` supaya tidak terindeks
 - [ ] Gambar share (Open Graph) muncul saat link dibagikan
 - [ ] Daftarkan ke Google Search Console — **harus manual**, langkahnya di `docs/SEO.md`
+  - 30 Nov: user sempat menambah property tipe **Domain** (butuh DNS, tidak bisa untuk `vercel.app`). Hapus,
+    lalu pakai **URL prefix** + metode **HTML tag** setelah `main` live
 
 ## 7. Kode & kualitas
 
@@ -102,3 +108,5 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [ ] Domain lama `login-lowfi.vercel.app` — hapus atau biarkan
 - [ ] Vercel Authentication untuk preview — matikan kalau `liteicons-dev` mau dibuka publik
 - [ ] Branch protection di GitHub untuk `main` (wajib CI hijau sebelum merge)
+- [ ] Rilis resmi pertama: naikkan versi **0.0.0 → 1.0.0** (`package.json`, `src/lib/site.ts`, `/docs`, `CHANGELOG.md`)
+      saat `main` di-update. Sejak 1.0.0 nama icon (= URL) dijaga stabil; perubahan nama berarti versi mayor

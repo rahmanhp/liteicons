@@ -1,9 +1,13 @@
-# Contributing
+# Development
+
+Lite Icons is a closed-source project with a single author, Rahman HP. The repository is private and
+every change comes from the author; outside contributions are not accepted. The icons themselves are free
+to use under the MIT License (see [LICENSE](LICENSE)).
 
 ## Branches
 
 ```
-feature/* ──PR──▶ dev ──PR──▶ staging ──PR──▶ main
+dev ──▶ staging ──▶ main
 ```
 
 | Branch    | Purpose                | Deploys to |
@@ -12,8 +16,8 @@ feature/* ──PR──▶ dev ──PR──▶ staging ──PR──▶ main
 | `staging` | Release candidate      | Vercel preview |
 | `main`    | Production             | https://liteicons.vercel.app |
 
-Open pull requests against `dev`. CI must pass before merging. Promote `dev` → `staging` → `main` with
-pull requests, not direct pushes.
+Work happens on `dev`, which is pushed to `staging` for the release candidate. CI must pass on `staging`
+before it is promoted to `main`.
 
 ## Setup
 
@@ -37,12 +41,11 @@ Icons are designed in Figma (Rahman HP › ⤷ Lite Icons) and exported into `ic
 Rules for icon artwork: 24×24 frame, outlined shapes, primary color `#0E0E0E`, Twotone secondary
 `#D1D1D1`, and white only for cut-outs.
 
-## Before opening a pull request
+## Before pushing
 
 ```bash
 npm run lint && npm run typecheck && npm test
 npm run build && npm run test:e2e
 ```
 
-Write commit messages in the imperative ("Add icon page metadata"), and keep each pull request to one
-change.
+Write commit messages in the imperative ("Add icon page metadata"), one change per commit.

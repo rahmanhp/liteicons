@@ -129,10 +129,12 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
       (canceled/errored/preview 1 hari, production 1 minggu)
 - [ ] Pembersih preview harian (GitHub Action, sisakan 1 deploy terakhir per branch) — menunggu secret
       `VERCEL_TOKEN` dari user
-- [ ] Update branch `main` dari `staging`
-- [ ] `liteicons.vercel.app` menampilkan versi baru setelah `main` di-update
-- [ ] Domain lama `login-lowfi.vercel.app` — hapus atau biarkan
-- [ ] Vercel Authentication untuk preview — matikan kalau `liteicons-dev` mau dibuka publik
-- [ ] Branch protection di GitHub untuk `main` (wajib CI hijau sebelum merge)
-- [ ] Rilis publik pertama sebagai **v0.0.0**: isi `releaseDate` di `src/lib/site.ts` dengan tanggal rilis saat `main`
-      di-update. Versi berikutnya ditentukan user (update `package.json`, `src/lib/site.ts`, `/docs`, `CHANGELOG.md`)
+- [x] Update branch `main` dari `staging` (fast-forward, CI hijau dulu di `dev`)
+- [x] `liteicons.vercel.app` menampilkan versi baru setelah `main` di-update
+- [x] Domain lama `login-lowfi.vercel.app` — sudah tidak terpasang di project (cuma alias deployment lama
+      prototipe; ikut hilang saat deployment lama terhapus oleh retention)
+- [x] Vercel Authentication untuk preview — **dibiarkan aktif**: `liteicons-dev` dan `liteicons-staging` hanya bisa
+      dibuka akun Vercel user; production tetap publik
+- [x] ~~Branch protection di GitHub untuk `main`~~ — tidak tersedia untuk repo private di GitHub Free (perlu Pro).
+      Pengganti: CI jalan di setiap push, dan `main` hanya di-update setelah CI `dev` hijau
+- [x] Rilis publik pertama sebagai **v0.0.0** (`releaseDate` 2026-11-30). Versi berikutnya ditentukan user (update `package.json`, `src/lib/site.ts`, `/docs`, `CHANGELOG.md`)

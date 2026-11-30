@@ -18,7 +18,8 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
   - Dicek 30 Nov: 1.254 file per style, slug unik dan valid
 - [x] Nama icon dan kategori sudah final (nama jadi slug URL, contoh `/icons/heart`)
   - Review per kategori selesai 30 Nov — hasil dan perbaikan di `docs/ICON-FIX-POOL.md`
-  - [ ] Jalankan `update-icon-list.js` di Figma supaya Icon List ikut nama baru (font Inter Tight)
+  - [x] Icon List diperbarui (nama, class name, tags)
+  - [ ] Ganti font teks yang diubah dari Inter ke Inter Tight (manual, 139 text node — lihat `docs/ICON-FIX-POOL.md`)
 - [x] **Chat Circles** keluar dari area 24px — cek apakah memang disengaja
   - Dicek 30 Nov: gelembung kanan sampai x=25,5 → **terpotong ±1,5px di kanan** di semua style.
     Di Solid, gelembung kanan masih berupa garis (tidak terisi). Satu-satunya icon yang keluar batas.

@@ -16,7 +16,9 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 
 - [x] Jumlah benar: 1.254 icon, 34 kategori, 3 style (Solid, Stroke, Twotone)
   - Dicek 30 Nov: 1.254 file per style, slug unik dan valid
-- [ ] Nama icon dan kategori sudah final (nama jadi slug URL, contoh `/icons/heart`)
+- [x] Nama icon dan kategori sudah final (nama jadi slug URL, contoh `/icons/heart`)
+  - Review per kategori selesai 30 Nov — hasil dan perbaikan di `docs/ICON-FIX-POOL.md`
+  - [ ] Jalankan `update-icon-list.js` di Figma supaya Icon List ikut nama baru (font Inter Tight)
 - [x] **Chat Circles** keluar dari area 24px — cek apakah memang disengaja
   - Dicek 30 Nov: gelembung kanan sampai x=25,5 → **terpotong ±1,5px di kanan** di semua style.
     Di Solid, gelembung kanan masih berupa garis (tidak terisi). Satu-satunya icon yang keluar batas.
@@ -30,7 +32,7 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
   - Sisa selisih kecil yang disengaja/wajar: Pin Circle (0,5px), Wall Solid (bata tanpa garis luar, ±1px lebih kecil)
 - [x] Twotone: lapisan kedua (#D1D1D1) dirender sebagai warna utama dengan opacity 20%
   - 323 icon Twotone tidak punya lapisan kedua (panah, matematika, dll.) → tampil sama dengan Stroke
-- [ ] Solid: bentuk putih jadi "lubang" (mask) — cek beberapa icon, misalnya Smiley, Arrow Down Circle
+- [x] Solid: bentuk putih jadi "lubang" (mask) — cek beberapa icon, misalnya Smiley, Arrow Down Circle
 
 ## 2. File Figma "Lite Icons"
 

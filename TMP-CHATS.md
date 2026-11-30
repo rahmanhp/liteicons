@@ -21,7 +21,8 @@ hosting Vercel. Warna hitam-putih, font Inter, logo masih dummy (kotak "L").
 ## Aturan kerja yang sudah disepakati
 
 - **Bahasa**: Bahasa Indonesia santai, "aku-kamu".
-- **Branch**: feature → `dev` → `staging` → `main`. Push ke `dev` boleh. `staging` dan `main` belum ada/belum di-update.
+- **Branch**: `dev` → `staging` → `main`. Claude commit langsung ke `dev`, lalu push `dev` ke `staging`. `main` diupdate setelah semua fix di staging oke.
+- **Figma (aturan aman)**: elemen sementara hanya di page terpisah; jangan pernah menghapus node berdasarkan posisi/area.
 - **Author commit**: pakai akun GitHub user, bukan Claude (repo private di Vercel Hobby hanya deploy
   commit dari pemilik):
   ```bash
@@ -91,3 +92,14 @@ User sedang mereview satu per satu, mengikuti urutan di `docs/REVIEW-CHECKLIST.m
 - [x] Hapus link GitHub dari website
 
 Lanjutkan dari item review berikutnya.
+
+## Sesi 2 (30 Nov 2026)
+
+- Chat Circles dihapus (1.253 icon). Branch `claude/...` dihapus; tinggal `dev`, `staging`, `main`.
+- Figma Rahman HP › page **⤷ Lite Icons** (dulu RHP Icons): section **Version 0.0.0** `6286:20` (All Categories
+  `6286:21`) dan **Icon List 0.0.0** `6286:17928`. ID lama (6153:…, 6199:…) sudah tidak berlaku — section sempat
+  terhapus oleh Claude dan dipulihkan user dari version history.
+- Review 34 kategori + perbaikan icon: lihat `docs/ICON-FIX-POOL.md`. Ekspor ulang memakai
+  `download_assets` node `6286:21` + `scripts/figma-offsets.txt`.
+- **Belum**: teks Icon List (nama/class/tags) — font Inter Tight tidak tersedia di plugin MCP; user menjalankan
+  `update-icon-list.js` lewat plugin Scripter.

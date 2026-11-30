@@ -2,6 +2,7 @@
   "name": "lite-icons",
   "version": "0.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "icons:data": "tsx scripts/build-data.ts",
     "icons:extract": "tsx scripts/extract-icons.ts",

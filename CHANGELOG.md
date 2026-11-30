@@ -14,12 +14,14 @@ release.
 - Icon browser: search, category filters, style, size and color controls, detail panel with copy as
   SVG or React and SVG/PNG download, keyboard navigation, shareable URLs, light and dark themes.
 - A static page for every icon (`/icons/<slug>`).
-- Documentation, license (MIT), terms of use, and privacy & cookies pages.
+- Documentation, license (Lite Icons License: free for personal and commercial use, credit required, no
+  reselling), terms of use, and privacy & cookies pages.
 - SEO: per-page metadata, canonical URLs, sitemap, robots, Open Graph image, JSON-LD.
 - Unit tests (Vitest), end-to-end tests (Playwright) and GitHub Actions CI.
 - Search tags for every icon (from the Figma Icon List), shown on icon pages and used by search.
 - Download all: every icon as SVG and 512px PNG in one ZIP, in a white and a black version.
 - Version chip next to the logo with the release date ("Released 2 days ago").
+- Favicon follows the theme: the dark logo on the light theme and the light logo on the dark theme.
 - Anonymous, cookieless page views and Core Web Vitals with Vercel Web Analytics and Speed Insights.
 
 ### Icon review (30 Nov 2026)

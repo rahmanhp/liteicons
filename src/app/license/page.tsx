@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProsePage } from "@/components/prose-page";
@@ -5,16 +7,25 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "License",
-  description: "Lite Icons are free for personal and commercial use under the MIT License. Attribution is appreciated, not required.",
+  description:
+    "Lite Icons are free for personal and commercial use under the Lite Icons License. Credit is required, and the icons may not be resold.",
   alternates: { canonical: "/license" },
 };
+
+// The page shows the repository's LICENSE file, so the two can't drift apart.
+const LICENSE_TEXT = fs.readFileSync(path.join(process.cwd(), "LICENSE"), "utf8").trim();
 
 export default function LicensePage() {
   return (
     <ProsePage
       eyebrow="License"
-      title="MIT License"
-      intro={<p>Use the icons in personal and commercial projects, modify them, and redistribute them. Keep the license notice when you redistribute the icon set itself.</p>}
+      title="Lite Icons License"
+      intro={
+        <p>
+          Use, modify and share the icons for free in personal and commercial projects. Credit the author, and don’t
+          sell the icons themselves.
+        </p>
+      }
       updated="November 30, 2026"
     >
       <h2>In short</h2>
@@ -22,21 +33,21 @@ export default function LicensePage() {
         <thead>
           <tr>
             <th>You can</th>
-            <th>Please don’t</th>
+            <th>You can’t</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Use icons in websites, apps, products, client work, print and video</td>
-            <td>Sell the icons on their own, as an icon pack or font, as if they were yours</td>
+            <td>Use icons in websites, apps, products, client work, print and video, including commercial ones</td>
+            <td>Sell the icons, modified or not, on their own or as an icon pack, font or UI kit</td>
           </tr>
           <tr>
             <td>Change colors, sizes and shapes</td>
-            <td>Claim you designed the original set</td>
+            <td>Offer the icons through a paid download, subscription or marketplace</td>
           </tr>
           <tr>
-            <td>Use them without credit (credit is appreciated)</td>
-            <td>Remove the license notice when redistributing the full set</td>
+            <td>Share the icons for free, with credit and this license</td>
+            <td>Use them without credit, or claim you designed them</td>
           </tr>
         </tbody>
       </table>
@@ -45,41 +56,24 @@ export default function LicensePage() {
         <Link href="/terms">terms of use</Link> for the website itself.
       </p>
 
-      <h2>License text</h2>
+      <h2>Credit</h2>
+      <p>
+        Required wherever the icons are used or shared, in a place where credits normally appear: an about or credits
+        page, documentation, a README, a description or the end credits. For example:
+      </p>
       <pre>
-        <code>{`MIT License
-
-Copyright (c) 2026 ${SITE.author}
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.`}</code>
+        <code>{`Icons by Lite Icons (${SITE.author}), ${SITE.url}`}</code>
       </pre>
 
-      <h2>Attribution</h2>
-      <p>Not required. If you want to credit the set, this is enough:</p>
+      <h2>License text</h2>
       <pre>
-        <code>{`Icons by Lite Icons (${SITE.url})`}</code>
+        <code>{LICENSE_TEXT}</code>
       </pre>
 
       <h2>Trademarks</h2>
       <p>
-        Some icons depict symbols such as currency signs or common UI conventions. They are generic shapes. The MIT
-        License covers the drawings, not any third-party trademark they might resemble.
+        Some icons depict symbols such as currency signs or common UI conventions. They are generic shapes. The license
+        covers the drawings, not any third-party trademark they might resemble.
       </p>
     </ProsePage>
   );

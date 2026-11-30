@@ -65,7 +65,7 @@ export function SiteFooter() {
           <Logo className="text-fg" />
           <p className="mt-3 max-w-[40ch] text-[13px] leading-relaxed text-fg-muted">
             {ICONS.length.toLocaleString("en-US")} icons in Solid, Stroke and Twotone. Free for personal and
-            commercial use under the MIT License.
+            commercial use, with credit.
           </p>
         </div>
         {FOOTER.map((group) => (

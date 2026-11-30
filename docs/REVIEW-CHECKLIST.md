@@ -21,8 +21,13 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
   - Dicek 30 Nov: gelembung kanan sampai x=25,5 → **terpotong ±1,5px di kanan** di semua style.
     Di Solid, gelembung kanan masih berupa garis (tidak terisi). Satu-satunya icon yang keluar batas.
   - **Keputusan: dihapus** dari library (sekarang 1.253 icon). Dikecualikan juga di `scripts/extract-icons.ts`.
-- [ ] **Arrow (Stroke & Twotone)**: frame 23px dan jarak tidak rata — bisa geser ±0,5px
+- [x] **Arrow (Stroke & Twotone)**: frame 23px dan jarak tidak rata — bisa geser ±0,5px
   - Dicek 30 Nov: 112 dari 125 icon Arrow versi Stroke & Twotone bergeser ±0,5px ke kiri dibanding Solid
+  - Sudah diperbaiki di Figma dan diekspor ulang: semua frame 24×24, jarak 48px, Arrow pas di tengah
+- [x] Solid, Stroke, Twotone sejajar dan seukuran — dicek di Figma 30 Nov
+  - 8 icon dirapikan di Figma: Store, Airplay, Presentation, Currency IDR, Share, Battery Warning,
+    File Arrow Down, Arrow Down. Nama `Arrows Simple  Out` (spasi dobel) dirapikan
+  - Sisa selisih kecil yang disengaja/wajar: Pin Circle (0,5px), Wall Solid (bata tanpa garis luar, ±1px lebih kecil)
 - [x] Twotone: lapisan kedua (#D1D1D1) dirender sebagai warna utama dengan opacity 20%
   - 323 icon Twotone tidak punya lapisan kedua (panah, matematika, dll.) → tampil sama dengan Stroke
 - [ ] Solid: bentuk putih jadi "lubang" (mask) — cek beberapa icon, misalnya Smiley, Arrow Down Circle

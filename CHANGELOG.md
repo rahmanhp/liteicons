@@ -5,6 +5,17 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Solid and Twotone versions of 27 icons now have proper fills: Hand (8 icons), Drop, Headphone, Headset, Ear,
+  Hearing Aid, Umbrella, Umbrella Simple, Dharma Wheel, Prohibit, Thumb Up/Down, Megaphone (2), Rabbit,
+  Marker/Pencil/Highlighter Circle, Smiley Sticker and Baseball.
+- Redrawn Turtle, Scarf, Hands Clapping and Hands Praying.
+- Renamed icons: Multiple → Multiply, Arrow/Arrows/Clock Clockwise Counter → Counter Clockwise, TShirt → T-Shirt,
+  Text H One/Two/Three → Text H1/H2/H3. Currency and crypto codes are now uppercase (Currency USD).
+- Swapped the names of Quotes Left/Right and Chart Bar Horizontal/Vertical to match their shapes.
+- Cloud Warning and Excavator are re-centered; Map Twotone no longer has a white layer.
+
 ### Removed
 
 - Chat Circles icon: it overflowed the 24px area in the Figma source. The library now has 1,253 icons.

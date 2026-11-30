@@ -270,8 +270,8 @@
   "category": "Arrow"
  },
  {
-  "name": "Arrow Clockwise Counter",
-  "slug": "arrow-clockwise-counter",
+  "name": "Arrow Counter Clockwise",
+  "slug": "arrow-counter-clockwise",
   "category": "Arrow"
  },
  {
@@ -625,8 +625,8 @@
   "category": "Arrow"
  },
  {
-  "name": "Arrows Clockwise Counter",
-  "slug": "arrows-clockwise-counter",
+  "name": "Arrows Counter Clockwise",
+  "slug": "arrows-counter-clockwise",
   "category": "Arrow"
  },
  {
@@ -2200,18 +2200,18 @@
   "category": "Editing"
  },
  {
-  "name": "Text H One",
-  "slug": "text-h-one",
+  "name": "Text H1",
+  "slug": "text-h1",
   "category": "Editing"
  },
  {
-  "name": "Text H Three",
-  "slug": "text-h-three",
+  "name": "Text H2",
+  "slug": "text-h2",
   "category": "Editing"
  },
  {
-  "name": "Text H Two",
-  "slug": "text-h-two",
+  "name": "Text H3",
+  "slug": "text-h3",
   "category": "Editing"
  },
  {
@@ -2545,13 +2545,13 @@
   "category": "Fashion"
  },
  {
-  "name": "Tie",
-  "slug": "tie",
+  "name": "T-Shirt",
+  "slug": "t-shirt",
   "category": "Fashion"
  },
  {
-  "name": "TShirt",
-  "slug": "tshirt",
+  "name": "Tie",
+  "slug": "tie",
   "category": "Fashion"
  },
  {
@@ -3365,8 +3365,8 @@
   "category": "Math"
  },
  {
-  "name": "Multiple",
-  "slug": "multiple",
+  "name": "Multiply",
+  "slug": "multiply",
   "category": "Math"
  },
  {
@@ -3980,122 +3980,122 @@
   "category": "Money"
  },
  {
-  "name": "Crypto Btc",
+  "name": "Crypto BTC",
   "slug": "crypto-btc",
   "category": "Money"
  },
  {
-  "name": "Crypto Eth",
+  "name": "Crypto ETH",
   "slug": "crypto-eth",
   "category": "Money"
  },
  {
-  "name": "Currency Aud",
+  "name": "Currency AUD",
   "slug": "currency-aud",
   "category": "Money"
  },
  {
-  "name": "Currency Brl",
+  "name": "Currency BRL",
   "slug": "currency-brl",
   "category": "Money"
  },
  {
-  "name": "Currency Cad",
+  "name": "Currency CAD",
   "slug": "currency-cad",
   "category": "Money"
  },
  {
-  "name": "Currency Chf",
+  "name": "Currency CHF",
   "slug": "currency-chf",
   "category": "Money"
  },
  {
-  "name": "Currency Cny",
+  "name": "Currency CNY",
   "slug": "currency-cny",
   "category": "Money"
  },
  {
-  "name": "Currency Eur",
+  "name": "Currency EUR",
   "slug": "currency-eur",
   "category": "Money"
  },
  {
-  "name": "Currency Gbp",
+  "name": "Currency GBP",
   "slug": "currency-gbp",
   "category": "Money"
  },
  {
-  "name": "Currency Idr",
+  "name": "Currency IDR",
   "slug": "currency-idr",
   "category": "Money"
  },
  {
-  "name": "Currency Inr",
+  "name": "Currency INR",
   "slug": "currency-inr",
   "category": "Money"
  },
  {
-  "name": "Currency Jpy",
+  "name": "Currency JPY",
   "slug": "currency-jpy",
   "category": "Money"
  },
  {
-  "name": "Currency Krw",
+  "name": "Currency KRW",
   "slug": "currency-krw",
   "category": "Money"
  },
  {
-  "name": "Currency Myr",
+  "name": "Currency MYR",
   "slug": "currency-myr",
   "category": "Money"
  },
  {
-  "name": "Currency Php",
+  "name": "Currency PHP",
   "slug": "currency-php",
   "category": "Money"
  },
  {
-  "name": "Currency Rub",
+  "name": "Currency RUB",
   "slug": "currency-rub",
   "category": "Money"
  },
  {
-  "name": "Currency Sar",
+  "name": "Currency SAR",
   "slug": "currency-sar",
   "category": "Money"
  },
  {
-  "name": "Currency Sgd",
+  "name": "Currency SGD",
   "slug": "currency-sgd",
   "category": "Money"
  },
  {
-  "name": "Currency Thb",
+  "name": "Currency THB",
   "slug": "currency-thb",
   "category": "Money"
  },
  {
-  "name": "Currency Try",
+  "name": "Currency TRY",
   "slug": "currency-try",
   "category": "Money"
  },
  {
-  "name": "Currency Usd",
+  "name": "Currency USD",
   "slug": "currency-usd",
   "category": "Money"
  },
  {
-  "name": "Currency Usd Circle",
+  "name": "Currency USD Circle",
   "slug": "currency-usd-circle",
   "category": "Money"
  },
  {
-  "name": "Currency Usd Simple",
+  "name": "Currency USD Simple",
   "slug": "currency-usd-simple",
   "category": "Money"
  },
  {
-  "name": "Currency Vnd",
+  "name": "Currency VND",
   "slug": "currency-vnd",
   "category": "Money"
  },
@@ -5675,13 +5675,13 @@
   "category": "Time"
  },
  {
-  "name": "Clock Clockwise Counter",
-  "slug": "clock-clockwise-counter",
+  "name": "Clock Countdown",
+  "slug": "clock-countdown",
   "category": "Time"
  },
  {
-  "name": "Clock Countdown",
-  "slug": "clock-countdown",
+  "name": "Clock Counter Clockwise",
+  "slug": "clock-counter-clockwise",
   "category": "Time"
  },
  {

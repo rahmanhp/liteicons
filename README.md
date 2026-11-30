@@ -5,11 +5,13 @@ Live at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 
 ## Features
 
-- Search across names and categories (`/` or `⌘K` to focus)
+- Search across names, categories and search tags (`/` or `⌘K` to focus)
 - 34 categories, switchable styles, size (16–48px) and color
 - Copy as SVG or as a React component, download SVG or a 512px PNG
 - Keyboard navigation in the grid (arrow keys, `Esc` to close details)
 - Shareable URLs (`?q=heart&style=solid&icon=heart`) and light/dark themes
+- **Download all**: every icon as SVG + 512px PNG in one ZIP, in a white or a black version
+- Version chip with the release date in the header
 
 ## Pages
 
@@ -26,12 +28,15 @@ npm run test:e2e                                # needs a build
 ```
 
 `predev`/`prebuild` run `scripts/build-data.ts`, which generates `public/data/*.json`,
-`public/svg/**` and `src/generated/ui-icons.ts` from `icons/`. Those outputs are not committed.
+`public/svg/**` and `src/generated/ui-icons.ts` from `icons/`. `prebuild` also runs
+`scripts/build-downloads.ts`, which builds the two "Download all" ZIPs in `public/downloads/`
+(about a minute the first time, then cached in `.next/cache`). Those outputs are not committed.
 
 ## Icons source
 
-`icons/<style>/<slug>.svg` and `icons/manifest.json` are the source of truth. They are
-extracted from the **RHP Icons** page in Figma:
+`icons/<style>/<slug>.svg`, `icons/manifest.json` and `icons/tags.json` (search tags) are the source of
+truth. They come from the **⤷ Lite Icons** page in Figma (Rahman HP): icons from the *Version 0.0.0*
+section, tags from the *Icon List 0.0.0* table. Icons are extracted like this:
 
 1. Export the `All Categories` frame as SVG (layer names included).
 2. Run `npm run icons:extract -- <export.svg> scripts/figma-offsets.txt`.

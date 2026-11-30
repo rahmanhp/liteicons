@@ -43,6 +43,7 @@ next-env.d.ts
 # generated from icons/ by scripts/build-data.ts
 /public/data
 /public/svg
+/public/downloads
 /src/generated
 
 # test output

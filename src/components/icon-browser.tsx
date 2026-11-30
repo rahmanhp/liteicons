@@ -1,6 +1,5 @@
 "use client";
 
-import Fuse from "fuse.js";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
   CATEGORIES,
@@ -13,6 +12,7 @@ import {
   type IconStyle,
   type StyleData,
 } from "@/lib/icons";
+import { createIconSearch } from "@/lib/search";
 import { Glyph } from "./glyph";
 import { IconSvg } from "./icon-svg";
 import { IconDetail } from "./icon-detail";
@@ -22,16 +22,7 @@ import { Toast, useToast } from "./toast";
 const SIZES = [16, 20, 24, 32, 40, 48];
 const DEFAULT = { style: "stroke" as IconStyle, size: 24 };
 
-const fuse = new Fuse(ICONS, {
-  keys: [
-    { name: "name", weight: 3 },
-    { name: "category", weight: 1 },
-    { name: "slug", weight: 1 },
-  ],
-  threshold: 0.25,
-  ignoreLocation: true,
-  minMatchCharLength: 2,
-});
+const searchIcons = createIconSearch(ICONS);
 
 function readUrl() {
   const p = new URLSearchParams(window.location.search);
@@ -106,7 +97,7 @@ export function IconBrowser() {
 
   const results: IconMeta[] = useMemo(() => {
     const q = deferredQuery.trim();
-    const base = q ? fuse.search(q).map((r) => r.item) : ICONS;
+    const base = q ? searchIcons(q) : ICONS;
     return category ? base.filter((i) => i.category === category) : base;
   }, [deferredQuery, category]);
 

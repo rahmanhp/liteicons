@@ -1,4 +1,5 @@
 import manifest from "../../icons/manifest.json";
+import tags from "../../icons/tags.json";
 
 export const STYLES = ["stroke", "solid", "twotone"] as const;
 export type IconStyle = (typeof STYLES)[number];
@@ -9,9 +10,12 @@ export const STYLE_LABEL: Record<IconStyle, string> = {
   twotone: "Twotone",
 };
 
-export type IconMeta = { name: string; slug: string; category: string };
+export type IconMeta = { name: string; slug: string; category: string; tags?: string[] };
 
-export const ICONS: IconMeta[] = manifest;
+const TAGS = tags as Record<string, string[]>;
+
+/** Every icon with its search tags (from the Figma Icon List, see icons/tags.json). */
+export const ICONS: IconMeta[] = manifest.map((icon) => ({ ...icon, tags: TAGS[icon.slug] ?? [] }));
 
 export const CATEGORIES: { name: string; count: number }[] = Object.entries(
   ICONS.reduce<Record<string, number>>((acc, icon) => {

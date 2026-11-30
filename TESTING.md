@@ -16,6 +16,8 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
   slugs, no leftover HTML entities, one valid 24×24 `currentColor` SVG per icon and style, and that every
   mask id is unique and referenced. Run it after re-extracting icons from Figma.
 - **`icons-lib.test.ts`** covers `src/lib/icons.ts`: category counts, component names, SVG and JSX output.
+- **`search.test.ts`**: every icon has tags, name matches come first, tags match by prefix.
+- **`release.test.ts`**: release date format and the "Released … ago" text.
 
 ## End-to-end tests — `tests/e2e`
 
@@ -31,6 +33,8 @@ npm run test:e2e
   and no horizontal overflow.
 - **`pages.spec.ts`**: icon pages (title, canonical URL, JSON-LD), 404 for unknown icons, docs and legal
   pages, sitemap size and robots.txt.
+- **`downloads.spec.ts`**: version chip, search by tag, and the Download all dialog (White left, Black
+  right, theme-matching version focused, ZIP reachable).
 
 Each test runs on a desktop and a mobile viewport. Traces are off locally; to debug a failure, run it
 again with `--trace on` and open the trace with `npx playwright show-trace`.

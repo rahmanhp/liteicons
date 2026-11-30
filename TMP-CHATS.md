@@ -6,7 +6,7 @@ File sementara buat melanjutkan kerjaan di sesi baru. Baca file ini dulu, lalu
 ## Ringkasan proyek
 
 **Lite Icons**: library icon (1.253 icon × Solid / Stroke / Twotone, 34 kategori), website Next.js,
-hosting Vercel. Warna hitam-putih, font Inter, logo kotak "L" (resmi, masih boleh diganti sebelum 1.0.0). Versi **0.0.0** (pra-rilis).
+hosting Vercel. Warna hitam-putih, font Inter, logo kotak "L" (resmi, masih boleh diganti). Versi **0.0.0** (pra-rilis).
 
 | Apa | Di mana |
 | --- | --- |
@@ -23,12 +23,7 @@ hosting Vercel. Warna hitam-putih, font Inter, logo kotak "L" (resmi, masih bole
 - **Bahasa**: Bahasa Indonesia santai, "aku-kamu".
 - **Branch**: `dev` → `staging` → `main`. Claude commit langsung ke `dev`, lalu push `dev` ke `staging`. `main` diupdate setelah semua fix di staging oke.
 - **Figma (aturan aman)**: elemen sementara hanya di page terpisah; jangan pernah menghapus node berdasarkan posisi/area.
-- **Author commit**: pakai akun GitHub user, bukan Claude (repo private di Vercel Hobby hanya deploy
-  commit dari pemilik):
-  ```bash
-  git config user.name "rahmanhp"
-  git config user.email "16033952+rahmanhp@users.noreply.github.com"
-  ```
+- **Author commit**: `rahmanhp <rahmanhape@gmail.com>` (diizinkan user 30 Nov; email pribadi boleh dicantumkan).
 - **Link GitHub di website dihapus** karena repo private. Jangan ditambahkan lagi.
 - **Lisensi**: MIT, pemegang hak cipta "Rahman HP" (`LICENSE`, `src/lib/site.ts`). User sudah edit `LICENSE` (format baris saja).
 - **Cookies**: tidak ada cookie/analytics → tidak perlu cookie banner. Kalau nanti pasang analytics, update `/privacy`.
@@ -101,6 +96,6 @@ Lanjutkan dari item review berikutnya.
 - Review 34 kategori + perbaikan icon: lihat `docs/ICON-FIX-POOL.md`. Ekspor ulang memakai
   `download_assets` node `6286:21` + `scripts/figma-offsets.txt`.
 - Icon List sudah diperbarui; font dikembalikan ke Inter Tight oleh user. **Bagian 1 checklist selesai.**
-- Versi dikembalikan ke 0.0.0 (belum rilis); rilis resmi pertama = 1.0.0. Logo kotak "L" jadi logo resmi.
+- Versi dikembalikan ke 0.0.0 (belum rilis); rilis publik pertama juga v0.0.0; versi berikutnya ditentukan user. Logo kotak "L" jadi logo resmi.
 - Google Search Console: pakai property **URL prefix** (bukan Domain), setelah `main` live — lihat `docs/SEO.md`.
 - Berikutnya: `docs/REVIEW-CHECKLIST.md` bagian 2 (file Figma "Lite Icons").

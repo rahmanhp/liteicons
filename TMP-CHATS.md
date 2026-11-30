@@ -99,3 +99,18 @@ Lanjutkan dari item review berikutnya.
 - Versi dikembalikan ke 0.0.0 (belum rilis); rilis publik pertama juga v0.0.0; versi berikutnya ditentukan user. Logo kotak "L" jadi logo resmi.
 - Google Search Console: pakai property **URL prefix** (bukan Domain), setelah `main` live — lihat `docs/SEO.md`.
 - Berikutnya: `docs/REVIEW-CHECKLIST.md` bagian 2 (file Figma "Lite Icons").
+
+### Gelombang A (selesai, 30 Nov) — commit `6783367`
+- Search tags (`icons/tags.json`, dari Icon List Figma), chip versi + tanggal rilis (`SITE.releaseDate`),
+  Download all (ZIP hitam/putih, `scripts/build-downloads.ts`, cache `.next/cache`), Vercel Analytics +
+  Speed Insights (kode; **user aktifkan di dashboard**), privacy diperbarui, author commit email pribadi.
+- Checklist bagian 4, 6 (kecuali Search Console), 7 sudah dicentang.
+
+### Rencana berikutnya
+- **Gelombang B**: snapshot website ke Figma "Lite Icons" (`I4Uv7aIETn39AecpwywG3p`, page `0:1`) sebagai
+  Section "Lite Icons — Website v0.0.0 — Desktop" dan "… — Mobile", layer editable (detached), struktur seperti
+  contoh Calcsss (`Fb9sqpeuJdFcSEMIqiLhAJ` node `8168:30234`): label frame Theme → Page → Condition, lalu frame
+  layar "Desktop — Light / <halaman>" 1440×900 (mobile 390×844), langsung di dalam Section (tanpa frame pembungkus).
+  Lalu review Foundations/Components/Application + bagian 3 & 5 bersama user.
+- **Gelombang C**: rilis v0.0.0 ke `main` (isi `releaseDate`), Vercel Authentication, domain lama, branch protection,
+  Search Console (URL prefix), lalu bersih-bersih file sementara.

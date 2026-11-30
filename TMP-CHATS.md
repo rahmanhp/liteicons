@@ -6,7 +6,7 @@ File sementara buat melanjutkan kerjaan di sesi baru. Baca file ini dulu, lalu
 ## Ringkasan proyek
 
 **Lite Icons**: library icon (1.253 icon × Solid / Stroke / Twotone, 34 kategori), website Next.js,
-hosting Vercel. Warna hitam-putih, font Inter, logo masih dummy (kotak "L").
+hosting Vercel. Warna hitam-putih, font Inter, logo kotak "L" (resmi, masih boleh diganti sebelum 1.0.0). Versi **0.0.0** (pra-rilis).
 
 | Apa | Di mana |
 | --- | --- |
@@ -76,7 +76,6 @@ hosting Vercel. Warna hitam-putih, font Inter, logo masih dummy (kotak "L").
 
 ### Keputusan yang masih terbuka
 - Email kontak untuk halaman Privacy (sekarang tidak ada kontak sama sekali)
-- Logo final (masih dummy)
 
 ### Catatan teknis di sumber icon
 - **Chat Circles** sudah dihapus (sesi 2) karena keluar area 24px.
@@ -101,5 +100,7 @@ Lanjutkan dari item review berikutnya.
   terhapus oleh Claude dan dipulihkan user dari version history.
 - Review 34 kategori + perbaikan icon: lihat `docs/ICON-FIX-POOL.md`. Ekspor ulang memakai
   `download_assets` node `6286:21` + `scripts/figma-offsets.txt`.
-- Icon List sudah diperbarui (pakai font Inter); user mengganti manual ke Inter Tight.
+- Icon List sudah diperbarui; font dikembalikan ke Inter Tight oleh user. **Bagian 1 checklist selesai.**
+- Versi dikembalikan ke 0.0.0 (belum rilis); rilis resmi pertama = 1.0.0. Logo kotak "L" jadi logo resmi.
+- Google Search Console: pakai property **URL prefix** (bukan Domain), setelah `main` live — lihat `docs/SEO.md`.
 - Berikutnya: `docs/REVIEW-CHECKLIST.md` bagian 2 (file Figma "Lite Icons").

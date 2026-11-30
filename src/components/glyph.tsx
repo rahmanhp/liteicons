@@ -23,7 +23,7 @@ export function Glyph({
   );
 }
 
-/** Placeholder brand mark until the real logo is designed. */
+/** Lite Icons logo. Official for now; it can still change before the first public release. */
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className ?? ""}`}>

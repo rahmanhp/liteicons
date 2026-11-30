@@ -14,11 +14,15 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 
 ## 1. Sumber icon (Figma: Rahman HP › RHP Icons)
 
-- [ ] Jumlah benar: 1.254 icon, 34 kategori, 3 style (Solid, Stroke, Twotone)
+- [x] Jumlah benar: 1.254 icon, 34 kategori, 3 style (Solid, Stroke, Twotone)
+  - Dicek 30 Nov: 1.254 file per style, slug unik dan valid
 - [ ] Nama icon dan kategori sudah final (nama jadi slug URL, contoh `/icons/heart`)
-- [ ] **Chat Circles** sedikit keluar dari area 24px — cek apakah memang disengaja
+- [ ] **Chat Circles** keluar dari area 24px — cek apakah memang disengaja
+  - Dicek 30 Nov: gelembung kanan sampai x=25,5 → **terpotong ±1,5px di kanan** di semua style.
+    Di Solid, gelembung kanan masih berupa garis (tidak terisi). Satu-satunya icon yang keluar batas.
 - [ ] **Arrow (Stroke & Twotone)**: frame 23px dan jarak tidak rata — bisa geser ±0,5px
-- [ ] Twotone: lapisan kedua (#D1D1D1) dirender sebagai warna utama dengan opacity 20%
+- [x] Twotone: lapisan kedua (#D1D1D1) dirender sebagai warna utama dengan opacity 20%
+  - 323 icon Twotone tidak punya lapisan kedua (panah, matematika, dll.) → tampil sama dengan Stroke
 - [ ] Solid: bentuk putih jadi "lubang" (mask) — cek beberapa icon, misalnya Smiley, Arrow Down Circle
 
 ## 2. File Figma "Lite Icons"
@@ -76,7 +80,8 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 
 ## 8. Deploy & repo
 
-- [ ] Rename repo `login-lowfi` → `lite-icons` (GitHub › Settings)
+- [x] Rename repo `login-lowfi` → `lite-icons` (GitHub › Settings)
+- [x] Default branch → `dev`, repo jadi private, author commit pakai akun user, link GitHub dihapus
 - [ ] Buat/update branch `staging` dan `main` dari `dev`
 - [ ] `liteicons.vercel.app` menampilkan versi baru setelah `main` di-update
 - [ ] Domain lama `login-lowfi.vercel.app` — hapus atau biarkan

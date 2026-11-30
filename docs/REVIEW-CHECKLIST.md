@@ -58,6 +58,7 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [ ] **Tambahan:** ganti avatar/ikon project di Vercel
 - [ ] **Tambahan:** pasang Vercel Web Analytics (Hobby: gratis 50.000 event/bulan) + update `/privacy`
 - [ ] **Tambahan:** pasang Vercel Speed Insights (tier gratis, 10.000 data point per 30 hari)
+- [ ] **Tambahan:** kembalikan email author commit ke email pribadi user (sudah diizinkan user)
 
 ## 4. Fitur (cek di dev)
 

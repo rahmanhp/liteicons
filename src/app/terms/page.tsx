@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProsePage } from "@/components/prose-page";
-import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of use",
@@ -37,12 +36,11 @@ export default function TermsPage() {
       </p>
 
       <h2>Links</h2>
-      <p>The site links to third-party services such as GitHub and Vercel. Their own terms apply when you use them.</p>
+      <p>The site is hosted on Vercel. Third-party services have their own terms.</p>
 
       <h2>Changes</h2>
       <p>
-        We may update these terms. The date at the top shows the latest version. Questions:{" "}
-        <a href={`${SITE.repo}/issues`}>open an issue on GitHub</a>.
+        We may update these terms. The date at the top shows the latest version.
       </p>
     </ProsePage>
   );

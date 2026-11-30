@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ProsePage } from "@/components/prose-page";
-import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy & cookies",
@@ -68,8 +67,7 @@ export default function PrivacyPage() {
       <h2 id="rights">Your rights</h2>
       <p>
         Because we don’t store personal data, there is nothing for us to export or delete. You can clear the theme
-        setting at any time by clearing this site’s data in your browser. Questions:{" "}
-        <a href={`${SITE.repo}/issues`}>open an issue on GitHub</a>.
+        setting at any time by clearing this site’s data in your browser.
       </p>
 
       <h2 id="changes">Changes</h2>

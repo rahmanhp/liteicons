@@ -36,7 +36,7 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 ## 3. Desain website (bandingkan Figma ↔ dev)
 
 - [ ] Hitam-putih, font Inter, tidak ada elemen dekoratif berlebihan
-- [ ] Header: logo, versi, Icons / Docs / License / GitHub, toggle tema
+- [ ] Header: logo, versi, Icons / Docs / License, toggle tema
 - [ ] Toolbar: search, style, ukuran, warna
 - [ ] Grid icon dan panel detail (desktop) / bottom sheet (mobile)
 - [ ] Dark mode di semua halaman

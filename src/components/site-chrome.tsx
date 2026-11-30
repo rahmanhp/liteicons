@@ -30,12 +30,6 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <a
-            href={SITE.repo}
-            className="hidden h-9 items-center rounded-lg px-3 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg sm:inline-flex"
-          >
-            GitHub
-          </a>
           <ThemeToggle />
         </nav>
       </div>

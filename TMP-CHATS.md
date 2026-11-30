@@ -101,5 +101,5 @@ Lanjutkan dari item review berikutnya.
   terhapus oleh Claude dan dipulihkan user dari version history.
 - Review 34 kategori + perbaikan icon: lihat `docs/ICON-FIX-POOL.md`. Ekspor ulang memakai
   `download_assets` node `6286:21` + `scripts/figma-offsets.txt`.
-- **Belum**: teks Icon List (nama/class/tags) — font Inter Tight tidak tersedia di plugin MCP; user menjalankan
-  `update-icon-list.js` lewat plugin Scripter.
+- Icon List sudah diperbarui (pakai font Inter); user mengganti manual ke Inter Tight.
+- Berikutnya: `docs/REVIEW-CHECKLIST.md` bagian 2 (file Figma "Lite Icons").

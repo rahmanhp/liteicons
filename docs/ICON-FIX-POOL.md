@@ -3,7 +3,7 @@
 Review per kategori (34 kategori, 1.253 icon × 3 style) pada 30 Nov 2026 dan hasil perbaikannya.
 Sumber: Figma Rahman HP › ⤷ Lite Icons › Version 0.0.0 (komponen) dan Icon List 0.0.0 (nama, class name, tags).
 
-Status: ✅ selesai di Figma + repo · 📝 menunggu update Icon List (lihat bagian akhir) · ⏸ tidak diubah
+Status: ✅ selesai di Figma + repo · 📝 juga diperbarui di Icon List · ⏸ tidak diubah
 
 ## A. Perbaikan
 
@@ -76,7 +76,11 @@ Desain tidak diubah. Tags dibuat lebih spesifik sesuai fungsi masing-masing (�
 
 ## Update Icon List (📝)
 
-Teks di Icon List memakai font **Inter Tight**, yang tidak tersedia untuk plugin API di sesi Claude, jadi perubahan
-teks belum bisa diterapkan otomatis. Jalankan skrip `update-icon-list.js` (dibagikan di chat) lewat plugin
-**Scripter** di file Rahman HP. Skrip mengganti nama + class name 32 baris, memperbarui tags ±55 baris, lalu
-mengurutkan ulang baris.
+Sudah diterapkan 30 Nov: 32 baris ganti nama + class name, 53 baris tags diperbarui, baris diurutkan ulang.
+Teks yang diubah memakai font **Inter** (Inter Tight tidak tersedia untuk plugin di sesi Claude) — 139 text node.
+Ganti kembali ke Inter Tight secara manual: di Icon List, pilih text dengan font Inter lalu terapkan text style
+Inter Tight. Baris yang berubah: Turtle, Scarf, Hands Clapping, Hands Praying, Hand, Hand Grab, Hand Palm,
+Arrow/Arrows/Clock Counter Clockwise, Text H1–H3, T-Shirt, Multiply, Plus, Minus, Chart Bar Horizontal/Vertical,
+Bank, Courthouse, Museum, Coupon, Ticket, Frame Corners, Pencil Line, Brackets Angle, Code, Edit, Fullscreen Enter,
+Music Note(s), Sound (Simple), 24 baris Currency/Crypto, Info, Information, Prohibit, Prohibit Sign, Warning,
+Warning Circle, No Entry, Wrong Way, Do Not Disturb, Add, Cancel, Clear, Clear Circle, Galaxy, Hurricane, Moon New, Moon Full.

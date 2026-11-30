@@ -17,10 +17,12 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [x] Jumlah benar: 1.254 icon, 34 kategori, 3 style (Solid, Stroke, Twotone)
   - Dicek 30 Nov: 1.254 file per style, slug unik dan valid
 - [ ] Nama icon dan kategori sudah final (nama jadi slug URL, contoh `/icons/heart`)
-- [ ] **Chat Circles** keluar dari area 24px — cek apakah memang disengaja
+- [x] **Chat Circles** keluar dari area 24px — cek apakah memang disengaja
   - Dicek 30 Nov: gelembung kanan sampai x=25,5 → **terpotong ±1,5px di kanan** di semua style.
     Di Solid, gelembung kanan masih berupa garis (tidak terisi). Satu-satunya icon yang keluar batas.
+  - **Keputusan: dihapus** dari library (sekarang 1.253 icon). Dikecualikan juga di `scripts/extract-icons.ts`.
 - [ ] **Arrow (Stroke & Twotone)**: frame 23px dan jarak tidak rata — bisa geser ±0,5px
+  - Dicek 30 Nov: 112 dari 125 icon Arrow versi Stroke & Twotone bergeser ±0,5px ke kiri dibanding Solid
 - [x] Twotone: lapisan kedua (#D1D1D1) dirender sebagai warna utama dengan opacity 20%
   - 323 icon Twotone tidak punya lapisan kedua (panah, matematika, dll.) → tampil sama dengan Stroke
 - [ ] Solid: bentuk putih jadi "lubang" (mask) — cek beberapa icon, misalnya Smiley, Arrow Down Circle
@@ -67,7 +69,7 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 ## 6. SEO
 
 - [ ] Title dan description tiap halaman (lihat `docs/SEO.md`)
-- [ ] `/sitemap.xml` berisi 1.259 URL, `/robots.txt` menunjuk ke sitemap
+- [ ] `/sitemap.xml` berisi 1.258 URL, `/robots.txt` menunjuk ke sitemap
 - [ ] Preview (`dev`, `staging`) otomatis `Disallow: /` supaya tidak terindeks
 - [ ] Gambar share (Open Graph) muncul saat link dibagikan
 - [ ] Daftarkan ke Google Search Console — **harus manual**, langkahnya di `docs/SEO.md`

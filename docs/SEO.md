@@ -7,7 +7,7 @@
 | Title template `%s · Lite Icons`, description, keywords, canonical URLs | `src/app/layout.tsx`, each page's `metadata` |
 | One indexable page per icon with unique title, description, H1, breadcrumbs | `src/app/icons/[slug]/page.tsx` |
 | Structured data: `WebSite` + `SearchAction` (home), `ImageObject` + `BreadcrumbList` (icon pages) | JSON-LD in the pages |
-| `sitemap.xml` with all 1,259 URLs | `src/app/sitemap.ts` |
+| `sitemap.xml` with all 1,258 URLs | `src/app/sitemap.ts` |
 | `robots.txt` — production allows crawling; Vercel previews return `Disallow: /` | `src/app/robots.ts` |
 | Open Graph / Twitter image | `src/app/opengraph-image.tsx` |
 | Favicon and web manifest | `src/app/icon.svg`, `src/app/manifest.ts` |

@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed
+
+- Chat Circles icon: it overflowed the 24px area in the Figma source. The library now has 1,253 icons.
+
 ## [0.1.0] — 2026-11-30
 
 ### Added

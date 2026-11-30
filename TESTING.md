@@ -12,7 +12,7 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
 
 ## Unit tests — `tests/unit`
 
-- **`icons-data.test.ts`** checks the files in `icons/`: 1,254 icons in 34 categories, unique URL-safe
+- **`icons-data.test.ts`** checks the files in `icons/`: 1,253 icons in 34 categories, unique URL-safe
   slugs, no leftover HTML entities, one valid 24×24 `currentColor` SVG per icon and style, and that every
   mask id is unique and referenced. Run it after re-extracting icons from Figma.
 - **`icons-lib.test.ts`** covers `src/lib/icons.ts`: category counts, component names, SVG and JSX output.

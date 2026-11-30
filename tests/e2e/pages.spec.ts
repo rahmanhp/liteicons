@@ -33,7 +33,7 @@ test.describe("content pages", () => {
 test.describe("SEO files", () => {
   test("sitemap lists every icon page", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
-    expect(xml.match(/<url>/g)?.length).toBe(1254 + 5);
+    expect(xml.match(/<url>/g)?.length).toBe(1253 + 5);
     expect(xml).toContain("https://liteicons.vercel.app/icons/heart");
   });
 

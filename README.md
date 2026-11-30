@@ -1,6 +1,6 @@
 # Lite Icons
 
-1,254 icons in three styles — Solid, Stroke and Twotone — drawn on a 24px grid.
+1,253 icons in three styles — Solid, Stroke and Twotone — drawn on a 24px grid.
 Live at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 
 ## Features

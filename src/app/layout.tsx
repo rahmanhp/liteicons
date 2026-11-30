@@ -9,7 +9,7 @@ const SITE_URL = SITE.url;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Lite Icons — 1,254 free SVG icons in three styles",
+    default: "Lite Icons — 1,253 free SVG icons in three styles",
     template: "%s · Lite Icons",
   },
   description: SITE.description,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   openGraph: {
     title: "Lite Icons",
-    description: "1,254 icons in three styles, drawn on a 24px grid.",
+    description: "1,253 icons in three styles, drawn on a 24px grid.",
     url: SITE_URL,
     siteName: "Lite Icons",
     type: "website",

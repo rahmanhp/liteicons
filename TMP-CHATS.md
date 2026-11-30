@@ -5,7 +5,7 @@ File sementara buat melanjutkan kerjaan di sesi baru. Baca file ini dulu, lalu
 
 ## Ringkasan proyek
 
-**Lite Icons**: library icon (1.254 icon × Solid / Stroke / Twotone, 34 kategori), website Next.js,
+**Lite Icons**: library icon (1.253 icon × Solid / Stroke / Twotone, 34 kategori), website Next.js,
 hosting Vercel. Warna hitam-putih, font Inter, logo masih dummy (kotak "L").
 
 | Apa | Di mana |
@@ -44,9 +44,9 @@ hosting Vercel. Warna hitam-putih, font Inter, logo masih dummy (kotak "L").
 ### Website (Next.js 15, TypeScript, Tailwind v4, Inter)
 - `/` icon browser: search (`/`, `⌘K`), kategori, style, ukuran, warna, panel detail (copy SVG/JSX,
   download SVG/PNG), navigasi keyboard, state di URL, dark mode, bottom sheet di mobile.
-- `/icons/<slug>`: 1.254 halaman statis per icon (SEO).
+- `/icons/<slug>`: 1.253 halaman statis per icon (SEO).
 - `/docs`, `/license`, `/terms`, `/privacy`, halaman 404.
-- SEO: metadata per halaman, canonical, sitemap (1.259 URL), robots (preview `Disallow: /`),
+- SEO: metadata per halaman, canonical, sitemap (1.258 URL), robots (preview `Disallow: /`),
   Open Graph image, JSON-LD, favicon, manifest, slot `GOOGLE_SITE_VERIFICATION`.
 
 ### Kualitas
@@ -78,7 +78,7 @@ hosting Vercel. Warna hitam-putih, font Inter, logo masih dummy (kotak "L").
 - Logo final (masih dummy)
 
 ### Catatan teknis di sumber icon
-- **Chat Circles** sedikit keluar dari area 24px.
+- **Chat Circles** sudah dihapus (sesi 2) karena keluar area 24px.
 - **Arrow Stroke & Twotone**: frame 23px dan jarak tidak rata → bisa geser ±0,5px.
 
 ## Status review

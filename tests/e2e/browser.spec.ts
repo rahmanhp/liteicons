@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("icon browser", () => {
   test("loads the grid with real icons", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("1,254 icons");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("1,253 icons");
     await expect(page.locator('[data-slug="heart"] svg')).toBeVisible();
   });
 

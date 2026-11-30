@@ -173,7 +173,10 @@ for (const m of svg.matchAll(tagRe)) {
   }
 }
 
-const list = [...icons.values()].sort(
+// Icons left out of the library on purpose (broken in the Figma source).
+const EXCLUDED = new Set(["chat-circles"]);
+
+const list = [...icons.values()].filter((icon) => !EXCLUDED.has(icon.slug)).sort(
   (a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name),
 );
 

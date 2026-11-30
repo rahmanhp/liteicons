@@ -5,7 +5,7 @@ const heart = ICON_BY_SLUG.get("heart")!;
 
 describe("icon helpers", () => {
   it("indexes icons and categories", () => {
-    expect(ICONS.length).toBe(1254);
+    expect(ICONS.length).toBe(1253);
     expect(CATEGORIES.reduce((n, c) => n + c.count, 0)).toBe(ICONS.length);
     expect(heart.category).toBe("Health");
   });

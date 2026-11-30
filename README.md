@@ -51,10 +51,11 @@ source are cut-outs; the extractor converts them to SVG masks so icons work in a
 | Branch    | Purpose                   | Deploys to                         |
 | --------- | ------------------------- | ---------------------------------- |
 | `dev`     | Day-to-day integration    | Vercel preview                     |
-| `staging` | Release candidate         | CI only (no Vercel build, see `vercel.json`) |
+| `staging` | Release candidate         | https://liteicons-staging.vercel.app (preview) |
 | `main`    | Production                | https://liteicons.vercel.app       |
 
-Flow: `dev` → `staging` → `main`.
+Flow: `dev` → `staging` → `main`. Each finished task is pushed to `dev`; `staging` is updated only once a
+whole batch of tasks is done, and `main` at release.
 
 ## More
 

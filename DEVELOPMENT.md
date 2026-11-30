@@ -14,11 +14,12 @@ dev ──▶ staging ──▶ main
 | Branch    | Purpose                | Deploys to |
 | --------- | ---------------------- | ---------- |
 | `dev`     | Integration            | https://liteicons-dev.vercel.app (preview) |
-| `staging` | Release candidate      | CI only; Vercel builds are off in `vercel.json` (same commits as `dev`) |
+| `staging` | Release candidate      | https://liteicons-staging.vercel.app (preview) |
 | `main`    | Production             | https://liteicons.vercel.app |
 
-Work happens on `dev`, which is pushed to `staging` for the release candidate. CI must pass on `staging`
-before it is promoted to `main`.
+Each finished task is committed and pushed to `dev`. Once a whole batch of tasks is done and checked on the
+`dev` preview, `dev` is pushed to `staging` as the release candidate; `staging` is not updated after every
+task. CI must pass on `staging` before it is promoted to `main`.
 
 ## Setup
 

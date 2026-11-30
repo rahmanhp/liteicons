@@ -21,7 +21,8 @@ hosting Vercel. Warna hitam-putih, font Inter, logo kotak "L" (resmi, masih bole
 ## Aturan kerja yang sudah disepakati
 
 - **Bahasa**: Bahasa Indonesia santai, "aku-kamu".
-- **Branch**: `dev` → `staging` → `main`. Claude commit langsung ke `dev`, lalu push `dev` ke `staging`. `main` diupdate setelah semua fix di staging oke.
+- **Branch**: `dev` → `staging` → `main`. Claude commit + push ke `dev` tiap task selesai; `staging` baru di-push setelah satu batch task selesai
+  (bukan tiap task). Preview: liteicons-dev.vercel.app (dev), liteicons-staging.vercel.app (staging). `main` diupdate setelah semua fix di staging oke.
 - **Figma (aturan aman)**: elemen sementara hanya di page terpisah; jangan pernah menghapus node berdasarkan posisi/area.
 - **Author commit**: `rahmanhp <rahmanhape@gmail.com>` (diizinkan user 30 Nov; email pribadi boleh dicantumkan).
 - **Link GitHub di website dihapus** karena repo private. Jangan ditambahkan lagi.

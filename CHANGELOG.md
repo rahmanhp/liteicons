@@ -3,10 +3,11 @@
 All notable changes to Lite Icons. The format follows [Keep a Changelog](https://keepachangelog.com/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-The current version is **0.0.0**. The first public release ships as 0.0.0; later version numbers are decided per
-release.
+The current version is **0.0.0**, the first public release. Later version numbers are decided per release.
 
-## [Unreleased] — 0.0.0
+## [0.0.0] — 2026-11-30
+
+First public release.
 
 ### Added
 
@@ -40,4 +41,4 @@ release.
 - Swapped the names of Quotes Left/Right and Chart Bar Horizontal/Vertical to match their shapes.
 - Cloud Warning and Excavator are re-centered; Map Twotone no longer has a white layer.
 
-Full review notes: `docs/ICON-FIX-POOL.md`.
+Full review notes: `docs/history/ICON-FIX-POOL.md`.

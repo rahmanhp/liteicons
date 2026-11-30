@@ -84,7 +84,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="mx-auto max-w-[1440px] border-t border-line px-4 py-4 text-[12px] text-fg-subtle sm:px-6">
-        © {new Date().getFullYear()} {SITE.author}. Lite Icons is open source.
+        © {new Date().getFullYear()} {SITE.author}. Free lightweight icons for everyone.
       </div>
     </footer>
   );

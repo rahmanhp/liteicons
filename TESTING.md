@@ -1,0 +1,42 @@
+# Testing
+
+| Layer      | Tool       | Command            | What it covers |
+| ---------- | ---------- | ------------------ | -------------- |
+| Lint       | ESLint     | `npm run lint`     | Next.js and React rules |
+| Types      | TypeScript | `npm run typecheck`| Whole project |
+| Unit       | Vitest     | `npm test`         | Icon data integrity and helper functions |
+| End-to-end | Playwright | `npm run test:e2e` | Browser flows, content pages, SEO files (desktop + mobile) |
+
+CI runs all of them on every push and pull request to `dev`, `staging` and `main`
+(`.github/workflows/ci.yml`).
+
+## Unit tests — `tests/unit`
+
+- **`icons-data.test.ts`** checks the files in `icons/`: 1,254 icons in 34 categories, unique URL-safe
+  slugs, no leftover HTML entities, one valid 24×24 `currentColor` SVG per icon and style, and that every
+  mask id is unique and referenced. Run it after re-extracting icons from Figma.
+- **`icons-lib.test.ts`** covers `src/lib/icons.ts`: category counts, component names, SVG and JSX output.
+
+## End-to-end tests — `tests/e2e`
+
+Playwright starts the production server (`npm run start`), so build first:
+
+```bash
+npm run build
+npm run test:e2e
+```
+
+- **`browser.spec.ts`**: the grid loads real icons, search and the empty state, opening details,
+  switching style, copying SVG to the clipboard, restoring state from the URL, closing with Escape,
+  and no horizontal overflow.
+- **`pages.spec.ts`**: icon pages (title, canonical URL, JSON-LD), 404 for unknown icons, docs and legal
+  pages, sitemap size and robots.txt.
+
+Each test runs on a desktop and a mobile viewport. Traces are off locally; to debug a failure, run it
+again with `--trace on` and open the trace with `npx playwright show-trace`.
+
+## Manual checks before promoting to `main`
+
+- Open the preview on a phone and on desktop, in light and dark mode.
+- Copy an icon into a real project (HTML and React) and check it renders and follows `color`.
+- Download a PNG and an SVG and open them.

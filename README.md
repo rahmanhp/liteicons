@@ -11,12 +11,18 @@ Live at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 - Keyboard navigation in the grid (arrow keys, `Esc` to close details)
 - Shareable URLs (`?q=heart&style=solid&icon=heart`) and light/dark themes
 
+## Pages
+
+`/` icon browser · `/icons/<slug>` one page per icon · `/docs` · `/license` · `/terms` · `/privacy`
+
 ## Development
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
 npm run build
+npm run lint && npm run typecheck && npm test   # see TESTING.md
+npm run test:e2e                                # needs a build
 ```
 
 `predev`/`prebuild` run `scripts/build-data.ts`, which generates `public/data/*.json`,
@@ -43,3 +49,12 @@ source are cut-outs; the extractor converts them to SVG masks so icons work in a
 | `main`    | Production                | https://liteicons.vercel.app       |
 
 Flow: feature branch → `dev` → `staging` → `main`.
+
+## More
+
+- [TESTING.md](TESTING.md) — test layers and commands
+- [CONTRIBUTING.md](CONTRIBUTING.md) — branches, icon workflow, PR checklist
+- [CHANGELOG.md](CHANGELOG.md)
+- [docs/SEO.md](docs/SEO.md) — SEO setup and Google Search Console steps
+- [docs/REVIEW-CHECKLIST.md](docs/REVIEW-CHECKLIST.md) — review list from design to deploy
+- License: [MIT](LICENSE)

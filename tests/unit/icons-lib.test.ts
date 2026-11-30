@@ -1,0 +1,38 @@
+import { describe, expect, it } from "vitest";
+import { CATEGORIES, ICONS, ICON_BY_SLUG, componentName, toJsx, toSvg } from "@/lib/icons";
+
+const heart = ICON_BY_SLUG.get("heart")!;
+
+describe("icon helpers", () => {
+  it("indexes icons and categories", () => {
+    expect(ICONS.length).toBe(1254);
+    expect(CATEGORIES.reduce((n, c) => n + c.count, 0)).toBe(ICONS.length);
+    expect(heart.category).toBe("Health");
+  });
+
+  it("builds PascalCase component names", () => {
+    expect(componentName(heart)).toBe("HeartIcon");
+    expect(componentName({ name: "Arrow Up Right", slug: "arrow-up-right", category: "Arrow" })).toBe("ArrowUpRightIcon");
+    expect(componentName({ name: "3D", slug: "3d", category: "Design" })).toBe("Icon3dIcon");
+  });
+
+  it("wraps a body in a sized, colored SVG", () => {
+    const svg = toSvg('<path d="M0 0"/>', { size: 32, color: "#ff0000" });
+    expect(svg).toContain('width="32" height="32"');
+    expect(svg).toContain('fill="#ff0000"');
+    expect(svg).toContain('viewBox="0 0 24 24"');
+  });
+
+  it("defaults to currentColor at 24px", () => {
+    expect(toSvg("")).toContain('width="24" height="24" viewBox="0 0 24 24" fill="currentColor"');
+  });
+
+  it("converts SVG attributes to JSX", () => {
+    const jsx = toJsx(heart, '<path d="M1 1" fill-rule="evenodd" clip-rule="evenodd"/>');
+    expect(jsx).toContain("export function HeartIcon(props)");
+    expect(jsx).toContain('fillRule="evenodd"');
+    expect(jsx).toContain('clipRule="evenodd"');
+    expect(jsx).not.toContain("fill-rule");
+    expect(jsx).toContain("{...props}");
+  });
+});

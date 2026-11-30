@@ -1,7 +1,6 @@
 "use client";
 
 import Fuse from "fuse.js";
-import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
   CATEGORIES,
@@ -14,10 +13,9 @@ import {
   type IconStyle,
   type StyleData,
 } from "@/lib/icons";
-import { Glyph, Logo } from "./glyph";
+import { Glyph } from "./glyph";
 import { IconSvg } from "./icon-svg";
 import { IconDetail } from "./icon-detail";
-import { ThemeToggle } from "./theme-toggle";
 import { Segmented } from "./segmented";
 import { Toast, useToast } from "./toast";
 
@@ -167,26 +165,7 @@ export function IconBrowser() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur supports-[backdrop-filter]:bg-bg/75">
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-4 px-4 sm:px-6">
-          <Link href="/" aria-label="Lite Icons home" className="rounded-md">
-            <Logo />
-          </Link>
-          <span className="hidden rounded-full border border-line px-2 py-0.5 text-[11px] font-medium text-fg-muted sm:inline">
-            v0.1 · {ICONS.length.toLocaleString("en-US")} icons
-          </span>
-          <div className="ml-auto flex items-center gap-1">
-            <a
-              href="https://github.com/rahmanhp/lite-icons"
-              className="hidden h-9 items-center rounded-lg px-3 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg sm:inline-flex"
-            >
-              GitHub
-            </a>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+    <div className="flex flex-1 flex-col">
 
       <section className="border-b border-line">
         <div className="mx-auto max-w-[1440px] px-4 pb-8 pt-10 sm:px-6 sm:pb-10 sm:pt-14">
@@ -358,12 +337,6 @@ export function IconBrowser() {
         )}
       </div>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-6 text-[13px] text-fg-muted sm:px-6">
-          <Logo className="text-fg" />
-          <p>Free for personal and commercial use.</p>
-        </div>
-      </footer>
 
       <Toast message={toast.message} />
     </div>

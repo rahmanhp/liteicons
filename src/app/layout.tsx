@@ -2,16 +2,24 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import "./globals.css";
 
-const SITE_URL = "https://liteicons.vercel.app";
+import { SITE } from "@/lib/site";
+
+const SITE_URL = SITE.url;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Lite Icons",
+    default: "Lite Icons — 1,254 free SVG icons in three styles",
     template: "%s · Lite Icons",
   },
-  description:
-    "1,254 open icons in Solid, Stroke and Twotone, drawn on a 24px grid. Search, customize and copy as SVG or React.",
+  description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.author }],
+  keywords: ["icons", "svg icons", "free icons", "react icons", "icon library", "stroke icons", "solid icons", "twotone icons"],
+  alternates: { canonical: "/" },
+  twitter: { card: "summary_large_image", title: "Lite Icons", description: SITE.description },
+  // Set GOOGLE_SITE_VERIFICATION in Vercel to verify the site in Google Search Console.
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   openGraph: {
     title: "Lite Icons",
     description: "1,254 icons in three styles, drawn on a 24px grid.",

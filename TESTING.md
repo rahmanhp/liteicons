@@ -5,7 +5,7 @@
 | Lint       | ESLint     | `npm run lint`     | Next.js and React rules |
 | Types      | TypeScript | `npm run typecheck`| Whole project |
 | Unit       | Vitest     | `npm test`         | Icon data integrity and helper functions |
-| End-to-end | Playwright | `npm run test:e2e` | Browser flows, content pages, SEO files (desktop + mobile) |
+| End-to-end | Playwright | `npm run test:e2e` | Browser flows, content pages, SEO files, accessibility (desktop + mobile) |
 
 CI runs all of them on every push and pull request to `dev`, `staging` and `main`
 (`.github/workflows/ci.yml`).
@@ -16,6 +16,9 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
   slugs, no leftover HTML entities, one valid 24×24 `currentColor` SVG per icon and style, and that every
   mask id is unique and referenced. Run it after re-extracting icons from Figma.
 - **`icons-lib.test.ts`** covers `src/lib/icons.ts`: category counts, component names, SVG and JSX output.
+- **`icons-audit.test.ts`** audits icon geometry: every shape stays inside the 24px frame with at least
+  1.5px padding, and Solid, Stroke and Twotone of one icon stay within 1px of each other. It caught the
+  Solid Spray Bottle losing its spray dots (they were white in Figma, so they became cut-outs).
 - **`search.test.ts`**: every icon has tags, name matches come first, tags match by prefix.
 - **`release.test.ts`**: release date format and the "Released … ago" text.
 
@@ -33,6 +36,9 @@ npm run test:e2e
   and no horizontal overflow.
 - **`pages.spec.ts`**: icon pages (title, canonical URL, JSON-LD), 404 for unknown icons, docs and legal
   pages, sitemap size and robots.txt.
+- **`a11y.spec.ts`**: axe-core checks for WCAG 2.1 A/AA on every page type (home, detail panel, icon page,
+  docs, legal pages, 404) in light and dark.
+- **`favicon.spec.ts`**: the favicon follows the theme, including after a reload in dark mode.
 - **`downloads.spec.ts`**: version chip, search by tag, and the Download all dialog (White left, Black
   right, theme-matching version focused, ZIP reachable).
 

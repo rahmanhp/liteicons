@@ -205,10 +205,7 @@ export default function DocsPage() {
       <h3>Is there a Figma library?</h3>
       <p>The icons are maintained in Figma. A public community file is planned.</p>
       <h3>Can I request an icon?</h3>
-      <p>
-        Yes. Open an issue on <a href={`${SITE.repo}/issues`}>GitHub</a> with the name, a short use case and, if you
-        have one, a reference.
-      </p>
+      <p>Icon requests aren’t open yet. New icons are added in batches and listed in the changelog below.</p>
 
       <h2 id="changelog">Changelog</h2>
       <h3>0.1.0 — November 2026</h3>

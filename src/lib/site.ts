@@ -1,7 +1,6 @@
 export const SITE = {
   name: "Lite Icons",
   url: "https://liteicons.vercel.app",
-  repo: "https://github.com/rahmanhp/lite-icons",
   author: "Rahman HP",
   version: "0.1.0",
   description:

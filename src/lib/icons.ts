@@ -1,0 +1,109 @@
+import manifest from "../../icons/manifest.json";
+
+export const STYLES = ["stroke", "solid", "twotone"] as const;
+export type IconStyle = (typeof STYLES)[number];
+
+export const STYLE_LABEL: Record<IconStyle, string> = {
+  stroke: "Stroke",
+  solid: "Solid",
+  twotone: "Twotone",
+};
+
+export type IconMeta = { name: string; slug: string; category: string };
+
+export const ICONS: IconMeta[] = manifest;
+
+export const CATEGORIES: { name: string; count: number }[] = Object.entries(
+  ICONS.reduce<Record<string, number>>((acc, icon) => {
+    acc[icon.category] = (acc[icon.category] ?? 0) + 1;
+    return acc;
+  }, {}),
+)
+  .map(([name, count]) => ({ name, count }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+export const ICON_BY_SLUG = new Map(ICONS.map((icon) => [icon.slug, icon]));
+
+export type StyleData = Record<string, string>;
+const cache = new Map<IconStyle, Promise<StyleData>>();
+
+/** Loads the SVG bodies for one style; each style is fetched once per session. */
+export function loadStyle(style: IconStyle): Promise<StyleData> {
+  let pending = cache.get(style);
+  if (!pending) {
+    pending = fetch(`/data/${style}.json`).then((res) => {
+      if (!res.ok) throw new Error(`Failed to load ${style} icons (${res.status})`);
+      return res.json();
+    });
+    pending.catch(() => cache.delete(style));
+    cache.set(style, pending);
+  }
+  return pending;
+}
+
+export function toSvg(body: string, { size = 24, color = "currentColor" } = {}) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}">${body}</svg>`;
+}
+
+export function componentName(icon: IconMeta) {
+  const pascal = icon.slug
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("");
+  return `${/^\d/.test(pascal) ? "Icon" : ""}${pascal}Icon`;
+}
+
+export function toJsx(icon: IconMeta, body: string, { size = 24, color = "currentColor" } = {}) {
+  const jsxBody = body
+    .replace(/fill-rule=/g, "fillRule=")
+    .replace(/clip-rule=/g, "clipRule=")
+    .replace(/><\//g, ">\n      </")
+    .replace(/(<(?:path|g|mask|rect|defs)\b)/g, "\n      $1")
+    .trim();
+  return `export function ${componentName(icon)}(props) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={${size}}
+      height={${size}}
+      viewBox="0 0 24 24"
+      fill="${color}"
+      {...props}
+    >
+      ${jsxBody}
+    </svg>
+  );
+}
+`;
+}
+
+export function downloadBlob(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export async function svgToPng(svg: string, px: number): Promise<Blob> {
+  const img = new Image();
+  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+  try {
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error("Could not render the icon"));
+      img.src = url;
+    });
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = px;
+    canvas.getContext("2d")!.drawImage(img, 0, 0, px, px);
+    return await new Promise<Blob>((resolve, reject) =>
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("PNG export failed"))), "image/png"),
+    );
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}

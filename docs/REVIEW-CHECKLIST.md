@@ -1,6 +1,6 @@
 # Review checklist — Lite Icons 0.0.0 (pra-rilis)
 
-Versi tetap **0.0.0** selama pengembangan. Rilis resmi pertama nanti **1.0.0** (lihat bagian 8).
+Versi **0.0.0** — rilis publik pertama juga 0.0.0. Nomor versi berikutnya ditentukan user.
 
 Daftar yang perlu dicek, berurutan dari desain sampai deploy. Centang `[x]` kalau sudah oke,
 tulis catatan di bawah item kalau ada yang perlu diubah.
@@ -47,7 +47,7 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [ ] Page **Application**: Desktop (panel detail terbuka), Mobile browse, Mobile detail sheet,
       halaman Docs / Icon / Legal
 - [ ] Page **Thumbnail**: set sebagai thumbnail file (klik kanan frame › Set as thumbnail)
-- [x] Logo: kotak "L" ditetapkan sebagai **logo resmi** (30 Nov). Masih boleh diganti sebelum rilis 1.0.0
+- [x] Logo: kotak "L" ditetapkan sebagai **logo resmi** (30 Nov). Masih boleh diganti nanti
 
 ## 3. Desain website (bandingkan Figma ↔ dev)
 
@@ -57,21 +57,27 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [ ] Toolbar: search, style, ukuran, warna
 - [ ] Grid icon dan panel detail (desktop) / bottom sheet (mobile)
 - [ ] Dark mode di semua halaman
-- [ ] **Tambahan (30 Nov):** search tags dari Figma Icon List dipakai untuk pencarian di website
-- [ ] **Tambahan:** ganti avatar/ikon project di Vercel
-- [ ] **Tambahan:** pasang Vercel Web Analytics (Hobby: gratis 50.000 event/bulan) + update `/privacy`
-- [ ] **Tambahan:** pasang Vercel Speed Insights (tier gratis, 10.000 data point per 30 hari)
-- [ ] **Tambahan:** kembalikan email author commit ke email pribadi user (sudah diizinkan user)
+- [x] **Tambahan (30 Nov):** search tags dari Figma Icon List dipakai untuk pencarian di website
+  - `icons/tags.json` (1.253 icon); tags tampil di halaman icon dan jadi `keywords`
+- [ ] **Tambahan:** ganti avatar/ikon project di Vercel — tidak ada di API, **manual di dashboard**
+- [x] **Tambahan:** pasang Vercel Web Analytics (Hobby: gratis 50.000 event/bulan) + update `/privacy`
+  - Kode terpasang; **aktifkan di dashboard** Vercel › liteicons › Analytics › Enable
+- [x] **Tambahan:** pasang Vercel Speed Insights (tier gratis, 10.000 data point per 30 hari)
+  - Kode terpasang; **aktifkan di dashboard** Vercel › liteicons › Speed Insights › Enable
+- [x] **Tambahan:** chip versi `v0.0.0 · Nov 30, 2026` + tooltip "Released … ago" (HP: ketuk chip)
+- [x] **Tambahan:** kembalikan email author commit ke email pribadi user (sudah diizinkan user)
 
 ## 4. Fitur (cek di dev)
 
-- [ ] Search (`/` atau `⌘K` untuk fokus), hasil kosong menampilkan pesan + tombol "Clear search"
-- [ ] Filter kategori (sidebar di desktop, chip di mobile)
-- [ ] Ganti style, ukuran 16–48px, warna (dan reset warna)
-- [ ] Klik icon → panel detail: Copy SVG, Copy JSX, download SVG, download PNG 512
-- [ ] Navigasi keyboard: panah untuk pindah icon, `Esc` untuk menutup panel
-- [ ] URL bisa dibagikan, contoh `/?q=arrow&style=solid&icon=arrow-right`
-- [ ] Halaman per icon: `/icons/heart` — 3 style, copy/download, "More … icons"
+- [x] Search (`/` atau `⌘K` untuk fokus), hasil kosong menampilkan pesan + tombol "Clear search" — juga cari lewat tags
+- [x] Filter kategori (sidebar di desktop, chip di mobile)
+- [x] Ganti style, ukuran 16–48px, warna (dan reset warna)
+- [x] Klik icon → panel detail: Copy SVG, Copy JSX, download SVG, download PNG 512
+- [x] Navigasi keyboard: panah untuk pindah icon, `Esc` untuk menutup panel
+- [x] URL bisa dibagikan, contoh `/?q=arrow&style=solid&icon=arrow-right`
+- [x] Halaman per icon: `/icons/heart` — 3 style, copy/download, tags, "More … icons"
+- [x] **Tambahan:** Download all — `lite-icons-v0.0.0.zip` (SVG + PNG 512, 3 style), tombol White Version (kiri) /
+      Black Version (kanan), versi sesuai tema aktif disorot. ±28 MB per ZIP; kuota transfer Hobby ±100 GB/bulan
 
 ## 5. Konten & legal
 
@@ -79,25 +85,25 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
   - Riwayat versi di `/docs` sekarang **0.0.0 — Pre-release**
 - [ ] `/license` — **keputusan: MIT License** (gratis untuk komersial, atribusi tidak wajib). Ganti kalau mau lisensi lain
 - [ ] `/terms` — syarat penggunaan website
-- [ ] `/privacy` — tidak ada cookie/analytics, jadi **tidak perlu cookie banner**. Kalau nanti pasang
-      analytics, halaman ini dan consent perlu diperbarui
+- [ ] `/privacy` — tanpa cookie, jadi **tidak perlu cookie banner**. Sudah diperbarui dengan bagian Analytics
+      (Vercel Web Analytics + Speed Insights, anonim)
 - [ ] Nama pemegang hak cipta: "Rahman HP" (`src/lib/site.ts`, `LICENSE`)
 
 ## 6. SEO
 
-- [ ] Title dan description tiap halaman (lihat `docs/SEO.md`)
-- [ ] `/sitemap.xml` berisi 1.258 URL, `/robots.txt` menunjuk ke sitemap
-- [ ] Preview (`dev`, `staging`) otomatis `Disallow: /` supaya tidak terindeks
-- [ ] Gambar share (Open Graph) muncul saat link dibagikan
+- [x] Title dan description tiap halaman (lihat `docs/SEO.md`)
+- [x] `/sitemap.xml` berisi 1.258 URL, `/robots.txt` menunjuk ke sitemap
+- [x] Preview (`dev`, `staging`) otomatis `Disallow: /` supaya tidak terindeks (dicek di liteicons-dev)
+- [x] Gambar share (Open Graph) muncul saat link dibagikan
 - [ ] Daftarkan ke Google Search Console — **harus manual**, langkahnya di `docs/SEO.md`
   - 30 Nov: user sempat menambah property tipe **Domain** (butuh DNS, tidak bisa untuk `vercel.app`). Hapus,
     lalu pakai **URL prefix** + metode **HTML tag** setelah `main` live
 
 ## 7. Kode & kualitas
 
-- [ ] `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e` lolos (lihat `TESTING.md`)
-- [ ] GitHub Actions hijau di tab Actions (CI jalan di push/PR ke `dev`, `staging`, `main`)
-- [ ] Dependabot aktif (update mingguan ke `dev`)
+- [x] `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e` lolos (lihat `TESTING.md`)
+- [x] GitHub Actions hijau di tab Actions (CI jalan di push/PR ke `dev`, `staging`, `main`)
+- [x] Dependabot aktif (update mingguan ke `dev`) — konfigurasi ada; PR pertama muncul setelah jadwal mingguan
 
 ## 8. Deploy & repo
 
@@ -108,5 +114,5 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [ ] Domain lama `login-lowfi.vercel.app` — hapus atau biarkan
 - [ ] Vercel Authentication untuk preview — matikan kalau `liteicons-dev` mau dibuka publik
 - [ ] Branch protection di GitHub untuk `main` (wajib CI hijau sebelum merge)
-- [ ] Rilis resmi pertama: naikkan versi **0.0.0 → 1.0.0** (`package.json`, `src/lib/site.ts`, `/docs`, `CHANGELOG.md`)
-      saat `main` di-update. Sejak 1.0.0 nama icon (= URL) dijaga stabil; perubahan nama berarti versi mayor
+- [ ] Rilis publik pertama sebagai **v0.0.0**: isi `releaseDate` di `src/lib/site.ts` dengan tanggal rilis saat `main`
+      di-update. Versi berikutnya ditentukan user (update `package.json`, `src/lib/site.ts`, `/docs`, `CHANGELOG.md`)

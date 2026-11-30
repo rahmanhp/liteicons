@@ -3,8 +3,8 @@
 All notable changes to Lite Icons. The format follows [Keep a Changelog](https://keepachangelog.com/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-Lite Icons has not been released yet. The current version is **0.0.0**; the first public release will be **1.0.0**,
-from which icon names (and their URLs) are kept stable.
+The current version is **0.0.0**. The first public release ships as 0.0.0; later version numbers are decided per
+release.
 
 ## [Unreleased] — 0.0.0
 
@@ -17,6 +17,10 @@ from which icon names (and their URLs) are kept stable.
 - Documentation, license (MIT), terms of use, and privacy & cookies pages.
 - SEO: per-page metadata, canonical URLs, sitemap, robots, Open Graph image, JSON-LD.
 - Unit tests (Vitest), end-to-end tests (Playwright) and GitHub Actions CI.
+- Search tags for every icon (from the Figma Icon List), shown on icon pages and used by search.
+- Download all: every icon as SVG and 512px PNG in one ZIP, in a white and a black version.
+- Version chip next to the logo with the release date ("Released 2 days ago").
+- Anonymous, cookieless page views and Core Web Vitals with Vercel Web Analytics and Speed Insights.
 
 ### Icon review (30 Nov 2026)
 

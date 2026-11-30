@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title,
     description,
+    keywords: [icon.name.toLowerCase(), ...(icon.tags ?? [])],
     alternates: { canonical: `/icons/${slug}` },
     openGraph: { title: `${icon.name} icon · ${SITE.name}`, description, url: `/icons/${slug}`, type: "article" },
     twitter: { card: "summary_large_image", title: `${icon.name} icon · ${SITE.name}`, description },
@@ -45,6 +46,7 @@ export default async function IconPage({ params }: { params: Promise<Params> }) 
       "@context": "https://schema.org",
       "@type": "ImageObject",
       name: `${icon.name} icon`,
+      keywords: (icon.tags ?? []).join(", "),
       description: `${icon.name} icon in Solid, Stroke and Twotone styles.`,
       contentUrl: `${SITE.url}/svg/stroke/${slug}.svg`,
       encodingFormat: "image/svg+xml",
@@ -100,6 +102,24 @@ export default async function IconPage({ params }: { params: Promise<Params> }) 
         </div>
 
         <IconActions icon={icon} bodies={bodies} />
+
+        {icon.tags && icon.tags.length > 0 && (
+          <section className="mt-10" aria-labelledby="tags">
+            <h2 id="tags" className="text-[13px] font-medium text-fg-muted">Tags</h2>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {icon.tags.map((tag) => (
+                <li key={tag}>
+                  <Link
+                    href={`/?q=${encodeURIComponent(tag)}`}
+                    className="inline-flex h-7 items-center rounded-full border border-line px-2.5 text-[12px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
+                  >
+                    {tag}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="mt-12" aria-labelledby="usage">
           <h2 id="usage" className="text-[20px] font-semibold tracking-[-0.02em]">How to use</h2>

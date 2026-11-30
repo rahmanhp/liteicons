@@ -3,7 +3,7 @@ import { ProsePage } from "@/components/prose-page";
 
 export const metadata: Metadata = {
   title: "Privacy & cookies",
-  description: "Lite Icons does not use cookies, analytics or trackers. The only thing stored is your theme choice, in your own browser.",
+  description: "Lite Icons uses no cookies and no advertising trackers. It counts anonymous page views and page speed with Vercel, without identifying you.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -12,10 +12,11 @@ export default function PrivacyPage() {
     <ProsePage
       eyebrow="Legal"
       title="Privacy & cookies"
-      intro={<p>Lite Icons does not use cookies, analytics or advertising trackers, and it has no accounts. You don’t need to accept anything to use it.</p>}
+      intro={<p>Lite Icons uses no cookies and no advertising trackers, and it has no accounts. It counts anonymous page views and measures page speed so we can improve the site. You don’t need to accept anything to use it.</p>}
       updated="November 30, 2026"
       toc={[
         { id: "data", label: "What we collect" },
+        { id: "analytics", label: "Analytics" },
         { id: "cookies", label: "Cookies & storage" },
         { id: "hosting", label: "Hosting" },
         { id: "rights", label: "Your rights" },
@@ -24,8 +25,19 @@ export default function PrivacyPage() {
     >
       <h2 id="data">What we collect</h2>
       <p>
-        Nothing that identifies you. The site has no sign-up, no forms and no analytics. Searches, filters and copied
-        icons stay in your browser and are never sent to us.
+        Nothing that identifies you. The site has no sign-up and no forms. Searches, filters and copied icons stay in
+        your browser and are never sent to us. We only collect anonymous, aggregated statistics about page views and
+        page speed, described below.
+      </p>
+
+      <h2 id="analytics">Analytics</h2>
+      <p>
+        We use <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a> to count page views
+        and <a href="https://vercel.com/docs/speed-insights/privacy-policy">Vercel Speed Insights</a> to measure how fast
+        pages load (Core Web Vitals). Both are cookieless and don’t follow you across sites. They record the page you
+        visit, the referring site, your country, and your browser, operating system and device type. Visitors are
+        counted with a hash of the request that changes every day, so you can’t be recognized later and no profile is
+        built. We only see totals.
       </p>
 
       <h2 id="cookies">Cookies & storage</h2>
@@ -72,8 +84,8 @@ export default function PrivacyPage() {
 
       <h2 id="changes">Changes</h2>
       <p>
-        If we add analytics or anything that uses cookies, we will update this page first and ask for consent where the
-        law requires it.
+        If we add anything that uses cookies or collects more data, we will update this page first and ask for consent
+        where the law requires it.
       </p>
     </ProsePage>
   );

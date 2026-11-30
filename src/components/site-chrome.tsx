@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ICONS } from "@/lib/icons";
 import { SITE } from "@/lib/site";
+import { DownloadAll } from "./download-all";
 import { Logo } from "./glyph";
 import { ThemeToggle } from "./theme-toggle";
+import { VersionChip } from "./version-chip";
 
 const NAV = [
   { href: "/", label: "Icons" },
@@ -17,9 +19,7 @@ export function SiteHeader() {
         <Link href="/" aria-label="Lite Icons home" className="rounded-md">
           <Logo />
         </Link>
-        <span className="hidden rounded-full border border-line px-2 py-0.5 text-[11px] font-medium text-fg-muted md:inline">
-          v{SITE.version} · {ICONS.length.toLocaleString("en-US")} icons
-        </span>
+        <VersionChip />
         <nav aria-label="Main" className="ml-auto flex items-center gap-1">
           {NAV.map((item) => (
             <Link
@@ -30,6 +30,7 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <DownloadAll />
           <ThemeToggle />
         </nav>
       </div>

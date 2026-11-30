@@ -9,6 +9,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 - Chat Circles icon: it overflowed the 24px area in the Figma source. The library now has 1,253 icons.
 
+### Fixed
+
+- Arrow icons in Stroke and Twotone were 0.5px off-center; eight more icons (Store, Airplay,
+  Presentation, Currency IDR, Share, Battery Warning, File Arrow Down, Arrow Down) now line up across
+  Solid, Stroke and Twotone. Icons were re-exported from Figma.
+
 ## [0.1.0] — 2026-11-30
 
 ### Added

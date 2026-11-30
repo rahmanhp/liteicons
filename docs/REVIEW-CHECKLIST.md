@@ -59,11 +59,14 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [ ] Dark mode di semua halaman
 - [x] **Tambahan (30 Nov):** search tags dari Figma Icon List dipakai untuk pencarian di website
   - `icons/tags.json` (1.253 icon); tags tampil di halaman icon dan jadi `keywords`
-- [ ] **Tambahan:** ganti avatar/ikon project di Vercel — tidak ada di API, **manual di dashboard**
+- [ ] **Tambahan:** ganti avatar/ikon project di Vercel — file SVG + PNG 512 sudah dikirim, **user ganti manual**
 - [x] **Tambahan:** pasang Vercel Web Analytics (Hobby: gratis 50.000 event/bulan) + update `/privacy`
   - Kode terpasang; **aktifkan di dashboard** Vercel › liteicons › Analytics › Enable
 - [x] **Tambahan:** pasang Vercel Speed Insights (tier gratis, 10.000 data point per 30 hari)
   - Kode terpasang; **aktifkan di dashboard** Vercel › liteicons › Speed Insights › Enable
+- [x] **Tambahan:** favicon ikut tema (tema light → logo gelap, tema dark → logo terang)
+- [x] **Tambahan:** footer "Free lightweight icons for everyone", proyek closed source satu author
+      (`CONTRIBUTING.md` → `DEVELOPMENT.md`)
 - [x] **Tambahan:** chip versi `v0.0.0 · Nov 30, 2026` + tooltip "Released … ago" (HP: ketuk chip)
 - [x] **Tambahan:** kembalikan email author commit ke email pribadi user (sudah diizinkan user)
 
@@ -110,7 +113,13 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 
 - [x] Rename repo `login-lowfi` → `lite-icons` (GitHub › Settings)
 - [x] Default branch → `dev`, repo jadi private, author commit pakai akun user, link GitHub dihapus
-- [ ] Buat/update branch `staging` dan `main` dari `dev`
+- [x] Branch `staging` dibuat; preview di https://liteicons-staging.vercel.app (1 Des)
+- [x] Alur push: tiap task → `dev`; `staging` hanya setelah satu batch selesai; `main` saat rilis
+- [x] Storage deployment: halaman icon diperkecil (263 → 169 MB per build); retention diset user
+      (canceled/errored/preview 1 hari, production 1 minggu)
+- [ ] Pembersih preview harian (GitHub Action, sisakan 1 deploy terakhir per branch) — menunggu secret
+      `VERCEL_TOKEN` dari user
+- [ ] Update branch `main` dari `staging`
 - [ ] `liteicons.vercel.app` menampilkan versi baru setelah `main` di-update
 - [ ] Domain lama `login-lowfi.vercel.app` — hapus atau biarkan
 - [ ] Vercel Authentication untuk preview — matikan kalau `liteicons-dev` mau dibuka publik

@@ -71,7 +71,7 @@ export function IconActions({ icon, bodies }: { icon: IconMeta; bodies: Record<I
           ]}
         />
       </div>
-      <pre className="max-h-72 overflow-auto p-4 font-mono text-[12px] leading-relaxed text-fg-muted scrollbar-thin">
+      <pre tabIndex={0} className="max-h-72 overflow-auto p-4 font-mono text-[12px] leading-relaxed text-fg-muted scrollbar-thin">
         <code>{tab === "svg" ? svg.replace(/></g, ">\n<") : jsx}</code>
       </pre>
       <Toast message={toast.message} />

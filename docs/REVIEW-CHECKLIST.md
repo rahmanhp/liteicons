@@ -109,6 +109,10 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 
 - [x] `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e` lolos (lihat `TESTING.md`)
 - [x] GitHub Actions hijau di tab Actions (CI jalan di push/PR ke `dev`, `staging`, `main`)
+- [x] **Audit icon otomatis** (`tests/unit/icons-audit.test.ts`) — menemukan Spray Bottle Solid tanpa titik semprot
+      (di Figma titiknya putih); sudah diperbaiki di Figma dan repo
+- [x] **Audit aksesibilitas** (axe-core, WCAG 2.1 AA, light + dark) — warna teks sekunder disesuaikan:
+      light `#8f8f8f` → `#6b6b6b`, dark `#737373` → `#888888`; blok kode bisa difokus keyboard
 - [x] Dependabot aktif (update mingguan ke `dev`) — konfigurasi ada; PR pertama muncul setelah jadwal mingguan
 
 ## 8. Deploy & repo

@@ -61,12 +61,12 @@ export default function LicensePage() {
         Required wherever the icons are used or shared, in a place where credits normally appear: an about or credits
         page, documentation, a README, a description or the end credits. For example:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`Icons by Lite Icons (${SITE.author}), ${SITE.url}`}</code>
       </pre>
 
       <h2>License text</h2>
-      <pre>
+      <pre tabIndex={0}>
         <code>{LICENSE_TEXT}</code>
       </pre>
 

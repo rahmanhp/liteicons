@@ -21,6 +21,8 @@ release.
 - Search tags for every icon (from the Figma Icon List), shown on icon pages and used by search.
 - Download all: every icon as SVG and 512px PNG in one ZIP, in a white and a black version.
 - Version chip next to the logo with the release date ("Released 2 days ago").
+- Automated icon geometry audit and WCAG 2.1 AA accessibility checks in CI. Secondary text color darkened
+  (light) and lightened (dark) to meet contrast, and code blocks are keyboard-focusable.
 - Favicon follows the theme: the dark logo on the light theme and the light logo on the dark theme.
 - Anonymous, cookieless page views and Core Web Vitals with Vercel Web Analytics and Speed Insights.
 

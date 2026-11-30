@@ -77,7 +77,7 @@ export default function DocsPage() {
 
       <h2 id="svg">Using SVG</h2>
       <p>Copied SVG looks like this:</p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
      viewBox="0 0 24 24" fill="currentColor">
   <path d="…"/>
@@ -98,7 +98,7 @@ export default function DocsPage() {
         <strong>Copy JSX</strong> gives you a self-contained component. Paste it into a file, export it, and use it like
         any other component:
       </p>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`import { HeartIcon } from "./icons/heart";
 
 <button aria-label="Like">

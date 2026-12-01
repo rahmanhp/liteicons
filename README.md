@@ -12,7 +12,8 @@ Live at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 - Keyboard navigation in the grid (arrow keys, `Esc` to close details)
 - Shareable URLs (`?q=heart&style=solid&icon=heart`) and light/dark themes
 - **Download all**: every icon as SVG + 512px PNG in one ZIP, in a white or a black version
-- Version chip with the release date in the header
+- **Bundle**: add icons one by one (own style and color each) and download them as one ZIP
+- Version chip with the release date in the header, hamburger menu on small screens, Support this link
 
 ## Pages
 

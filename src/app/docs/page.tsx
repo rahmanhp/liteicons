@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProsePage } from "@/components/prose-page";
 import { CATEGORIES, ICONS } from "@/lib/icons";
+import { formatReleaseDate } from "@/lib/release";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 
 const TOC = [
   { id: "getting-started", label: "Getting started" },
+  { id: "bundle", label: "Bundle" },
   { id: "styles", label: "Styles" },
   { id: "svg", label: "Using SVG" },
   { id: "react", label: "Using React" },
@@ -48,6 +50,24 @@ export default function DocsPage() {
       <p>
         Every icon also has its own page, for example <Link href="/icons/heart">/icons/heart</Link>, with all three
         styles and the code ready to copy.
+      </p>
+
+      <h2 id="bundle">Bundle</h2>
+      <p>
+        Need a handful of icons, each in its own style and color? Collect them in a bundle and download them together.
+      </p>
+      <ol>
+        <li>Open an icon, pick its style and color, and select <strong>Add to bundle</strong>.</li>
+        <li>Repeat for every icon you need. The same icon can be added once per style.</li>
+        <li>
+          Open <strong>Bundle</strong> in the header to review the list, change a color, or remove icons, then select{" "}
+          <strong>Download ZIP</strong>.
+        </li>
+      </ol>
+      <p>
+        <code>lite-icons-bundle.zip</code> holds an SVG and a 512px PNG of every icon, in the colors you picked, plus a
+        README and the license. Icons left on automatic color use <code>currentColor</code> in the SVG. The bundle is
+        kept in this browser only, up to 300 icons. To get every icon at once, use <strong>Download all</strong>.
       </p>
 
       <h2 id="styles">Styles</h2>
@@ -208,7 +228,8 @@ export default function DocsPage() {
       <p>Icon requests aren’t open yet. New icons are added in batches and listed in the changelog below.</p>
 
       <h2 id="changelog">Changelog</h2>
-      <h3>0.0.0 — First release · Nov 30, 2026</h3>
+      <h3>0.0.0 — Pre-release · updated {formatReleaseDate(SITE.releaseDate)}</h3>
+      <p>Live and still growing: new features land in 0.0.0 until every planned piece is in.</p>
       <ul>
         <li>
           {ICONS.length.toLocaleString("en-US")} icons in 34 categories and three styles: Solid, Stroke and
@@ -217,6 +238,8 @@ export default function DocsPage() {
         <li>Icon browser with search, filters, size and color controls, and copy or download as SVG, React and PNG.</li>
         <li>A page for every icon, plus documentation, license and legal pages.</li>
         <li>Download all: every icon as SVG and 512px PNG in one ZIP, in a white and a black version.</li>
+        <li>Bundle: pick icons one by one, each in its own style and color, and download them as one ZIP.</li>
+        <li>Menu on small screens, and a Support this link.</li>
       </ul>
     </ProsePage>
   );

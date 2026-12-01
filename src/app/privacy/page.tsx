@@ -13,12 +13,13 @@ export default function PrivacyPage() {
       eyebrow="Legal"
       title="Privacy & cookies"
       intro={<p>Lite Icons uses no cookies and no advertising trackers, and it has no accounts. It counts anonymous page views and measures page speed so we can improve the site. You don’t need to accept anything to use it.</p>}
-      updated="November 30, 2026"
+      updated="December 1, 2026"
       toc={[
         { id: "data", label: "What we collect" },
         { id: "analytics", label: "Analytics" },
         { id: "cookies", label: "Cookies & storage" },
         { id: "hosting", label: "Hosting" },
+        { id: "support", label: "Support link" },
         { id: "rights", label: "Your rights" },
         { id: "changes", label: "Changes" },
       ]}
@@ -43,7 +44,7 @@ export default function PrivacyPage() {
       <h2 id="cookies">Cookies & storage</h2>
       <p>
         We set <strong>no cookies</strong>. That is why there is no cookie banner. The site uses your browser’s local
-        storage for one setting:
+        storage for these two things:
       </p>
       <table>
         <thead>
@@ -61,6 +62,13 @@ export default function PrivacyPage() {
             <td>Remembers light or dark mode. Strictly necessary for a setting you chose.</td>
             <td>You clear site data</td>
           </tr>
+          <tr>
+            <td>
+              <code>lite-icons-bundle</code>
+            </td>
+            <td>The icons you added to your bundle, with their style and color. Never sent to us.</td>
+            <td>You clear the bundle or site data</td>
+          </tr>
         </tbody>
       </table>
       <p>
@@ -76,10 +84,17 @@ export default function PrivacyPage() {
       </p>
       <p>Fonts are bundled with the site, so no request goes to a third-party font service.</p>
 
+      <h2 id="support">Support link</h2>
+      <p>
+        <strong>Support this</strong> opens PayPal in a new tab. Any payment happens on PayPal, under{" "}
+        <a href="https://www.paypal.com/myaccount/privacy/privacyhub">PayPal’s privacy policy</a>. This site never sees
+        or stores payment details.
+      </p>
+
       <h2 id="rights">Your rights</h2>
       <p>
         Because we don’t store personal data, there is nothing for us to export or delete. You can clear the theme
-        setting at any time by clearing this site’s data in your browser.
+        setting and your bundle at any time by clearing this site’s data in your browser.
       </p>
 
       <h2 id="changes">Changes</h2>

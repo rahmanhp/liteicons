@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ICONS } from "@/lib/icons";
 import { SITE } from "@/lib/site";
+import { BundleButton } from "./bundle-dialog";
 import { DownloadAll } from "./download-all";
-import { Logo } from "./glyph";
+import { Glyph, Logo } from "./glyph";
+import { MobileMenu } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
 import { VersionChip } from "./version-chip";
 
@@ -25,26 +27,39 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="hidden h-9 items-center rounded-lg px-3 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg sm:inline-flex"
+              className="hidden h-9 items-center rounded-lg px-3 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg md:inline-flex"
             >
               {item.label}
             </Link>
           ))}
+          <a
+            href={SITE.supportUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg md:inline-flex"
+          >
+            <Glyph name="heart" size={16} />
+            Support this
+            <span className="sr-only">(opens PayPal in a new tab)</span>
+          </a>
+          <BundleButton />
           <DownloadAll />
           <ThemeToggle />
+          <MobileMenu />
         </nav>
       </div>
     </header>
   );
 }
 
-const FOOTER = [
+const FOOTER: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
   {
     title: "Product",
     links: [
       { href: "/", label: "Browse icons" },
       { href: "/docs", label: "Documentation" },
       { href: "/docs#changelog", label: "Changelog" },
+      { href: SITE.supportUrl, label: "Support this", external: true },
     ],
   },
   {
@@ -74,9 +89,22 @@ export function SiteFooter() {
             <ul className="mt-3 space-y-2">
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-[13px] text-fg-muted transition-colors hover:text-fg">
-                    {link.label}
-                  </Link>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[13px] text-fg-muted transition-colors hover:text-fg"
+                    >
+                      {link.label}
+                      <Glyph name="arrow-line-up-right" size={12} />
+                      <span className="sr-only">(opens PayPal in a new tab)</span>
+                    </a>
+                  ) : (
+                    <Link href={link.href} className="text-[13px] text-fg-muted transition-colors hover:text-fg">
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

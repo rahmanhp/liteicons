@@ -2,6 +2,7 @@
  * Generates the static data the site loads at runtime from icons/:
  *   public/data/<style>.json   { [slug]: "<path …/>…" }  (one fetch per style)
  *   public/svg/<style>/<slug>.svg                         (direct download links)
+ *   public/LICENSE.txt                                    (added to bundle ZIPs built in the browser)
  * Runs automatically before `dev` and `build`.
  */
 import fs from "node:fs";
@@ -38,6 +39,7 @@ for (const style of STYLES) {
 const UI_ICONS = [
   "magnifying", "sun", "moon", "copy", "download-simple", "check", "cancel",
   "chevron-down", "code", "image", "link", "sidebar-simple", "arrow-right", "file-code",
+  "heart", "shopping-bag", "menu", "plus", "trash", "arrow-line-up-right",
 ] as const;
 const ui: Record<string, string> = {};
 for (const slug of UI_ICONS) {
@@ -45,6 +47,7 @@ for (const slug of UI_ICONS) {
   if (!fs.existsSync(file)) throw new Error(`UI icon missing: ${slug}`);
   ui[slug] = fs.readFileSync(file, "utf8").replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
 }
+fs.copyFileSync(path.join(root, "LICENSE"), path.join(root, "public/LICENSE.txt"));
 fs.mkdirSync(path.join(root, "src/generated"), { recursive: true });
 fs.writeFileSync(
   path.join(root, "src/generated/ui-icons.ts"),

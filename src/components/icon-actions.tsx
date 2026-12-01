@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { STYLES, STYLE_LABEL, downloadBlob, toJsx, toSvg, type IconMeta, type IconStyle } from "@/lib/icons";
+import { AddToBundle } from "./add-to-bundle";
 import { Glyph } from "./glyph";
 import { Segmented } from "./segmented";
 import { Toast, useToast } from "./toast";
@@ -57,6 +58,7 @@ export function IconActions({ icon, bodies }: { icon: IconMeta; bodies: Record<I
           >
             <Glyph name="download-simple" size={16} /> Download
           </button>
+          <AddToBundle slug={icon.slug} style={style} color="" onToast={toast.show} className="bg-bg px-4" />
         </div>
       </div>
       <div className="flex items-center justify-between border-b border-line px-3 py-2">

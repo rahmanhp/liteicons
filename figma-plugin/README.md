@@ -27,9 +27,9 @@ site and stays small. It works once the site with `/data/icons.json` is live on 
 ## Publish to Figma Community
 
 1. In Figma Desktop: **Plugins → Development → Manage plugins in development**, find **Lite Icons**, then
-   **⋯ → Publish**. If Figma asks for a plugin ID, create one with **Plugins → Development → New plugin…**, copy the
-   `id` from the manifest it generates into `figma-plugin/manifest.json` (replacing `REPLACE_WITH_PLUGIN_ID`),
-   import again and publish. Commit the real `id` so later updates go to the same listing.
+   **⋯ → Publish**. The plugin ID is `1709631631139769940` (already in `manifest.json`); keep it so every update
+   goes to the same Community listing. Don't move or rename the local plugin folder while publishing: Figma
+   remembers where the imported manifest lives.
 2. Fill in the listing:
    - **Name:** Lite Icons
    - **Tagline:** 1,253 free icons in Stroke, Solid and Twotone. Search and insert in one click.

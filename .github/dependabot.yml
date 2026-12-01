@@ -13,3 +13,6 @@ updates:
     target-branch: dev
     schedule:
       interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]

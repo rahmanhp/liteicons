@@ -6,6 +6,16 @@ and versions follow [Semantic Versioning](https://semver.org/).
 The current version is **0.0.0**. Next: **0.0.1** adds the Figma plugin (after Figma's review) and the Figma
 Community file. The date is the push to `main` (Asia/Jakarta).
 
+## [Unreleased] — 0.0.1
+
+### Changed
+
+- Tooltips are centered on their button and slide inward near the edge of the screen (8px gap), moving above
+  the button when there's no room below. The stats chart tooltip stays inside its card.
+- Code blocks and install commands wrap long lines instead of scrolling sideways.
+- The Open Graph image uses Inter, the site's font.
+- npm packages are published with npm Trusted Publishing instead of a token.
+
 ## [0.0.0] — 2026-12-01
 
 First full release.

@@ -215,7 +215,7 @@ export function IconDetail({ icon, style, size, color, data, onStyleChange, onSe
               {copied?.startsWith("code") ? "Copied" : "Copy"}
             </button>
           </div>
-          <pre tabIndex={0} className="max-h-56 overflow-auto p-3 font-mono text-[11.5px] leading-relaxed text-fg-muted scrollbar-thin">
+          <pre tabIndex={0} className="max-h-56 overflow-y-auto whitespace-pre-wrap p-3 font-mono [overflow-wrap:anywhere] text-[11.5px] leading-relaxed text-fg-muted scrollbar-thin">
             <code>{tab === "svg" ? svg.replace(/></g, ">\n<") : jsx}</code>
           </pre>
           {tab === "jsx" && (

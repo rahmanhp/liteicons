@@ -76,8 +76,10 @@ Write commit messages in the imperative ("Add icon page metadata"), one change p
   `npm run package:pack` shows what would be published. Unit tests build both, render, require(), type-check and
   check tree-shaking.
 - Publish from GitHub: Actions → **Publish npm packages** → Run workflow. Leave *Dry run* on to check first, then
-  run it again with *Dry run* off. It needs the `NPM_TOKEN` secret and publishes `lite-icons`, then
-  `lite-icons-react`.
+  run it again with *Dry run* off. It publishes `lite-icons`, then `lite-icons-react`.
+- No token: publishing uses npm **Trusted Publishing**. On npmjs.com, each package has a trusted publisher set to
+  GitHub Actions, `rahmanhp/lite-icons`, workflow `publish-npm.yml`. The repository is private, so packages are
+  published without provenance.
 - npm never accepts the same version twice: bump `version` in both `package.json` files before publishing again.
 
 ## Figma plugin (`figma-plugin/`)

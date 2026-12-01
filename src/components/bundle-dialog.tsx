@@ -6,6 +6,7 @@ import { bundle, useBundle } from "@/lib/bundle";
 import { ICON_BY_SLUG, STYLE_LABEL, loadStyle, type IconStyle, type StyleData } from "@/lib/icons";
 import { track } from "@/lib/track";
 import { Glyph } from "./glyph";
+import { Tooltip } from "./tooltip";
 import { IconSvg } from "./icon-svg";
 
 /** Header button with the bundle count; opens the bundle ("cart") to review, recolor and download it. */
@@ -83,12 +84,7 @@ export function BundleButton() {
             </span>
           )}
         </button>
-        <span
-          aria-hidden
-          className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg bg-fg px-2.5 py-1.5 text-[12px] font-medium text-bg opacity-0 shadow-sm transition-opacity md:group-hover:opacity-100 md:group-has-[:focus-visible]:opacity-100 nav:hidden"
-        >
-          Bundle
-        </span>
+        <Tooltip className="nav:hidden">Bundle</Tooltip>
       </span>
 
       <dialog

@@ -98,7 +98,7 @@ export default function DocsPage() {
 
       <h2 id="svg">Using SVG</h2>
       <p>Copied SVG looks like this:</p>
-      <pre tabIndex={0}>
+      <pre>
         <code>{`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
      viewBox="0 0 24 24" fill="currentColor">
   <path d="…"/>
@@ -120,10 +120,10 @@ export default function DocsPage() {
         Every icon is SVG data (<code>heartIcon</code>, <code>heartSolidIcon</code>, <code>heartTwotoneIcon</code>) that{" "}
         <code>toSvg</code> turns into markup and <code>createSvgElement</code> into a DOM element.
       </p>
-      <pre tabIndex={0}>
+      <pre>
         <code>{`npm install lite-icons`}</code>
       </pre>
-      <pre tabIndex={0}>
+      <pre>
         <code>{`import { heartIcon, toSvg, createSvgElement } from "lite-icons";
 
 button.innerHTML = toSvg(heartIcon, { size: 20, title: "Like" });
@@ -135,10 +135,10 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
         Install <a href="https://www.npmjs.com/package/lite-icons-react">lite-icons-react</a>. Each icon comes in three
         components: <code>HeartIcon</code> (Stroke), <code>HeartSolidIcon</code> and <code>HeartTwotoneIcon</code>.
       </p>
-      <pre tabIndex={0}>
+      <pre>
         <code>{`npm install lite-icons-react`}</code>
       </pre>
-      <pre tabIndex={0}>
+      <pre>
         <code>{`import { HeartIcon, StarSolidIcon } from "lite-icons-react";
 
 <button aria-label="Like">
@@ -155,7 +155,7 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
         Prefer no dependency? <strong>Copy JSX</strong> gives you a self-contained component. Paste it into a file,
         export it, and use it like any other component:
       </p>
-      <pre tabIndex={0}>
+      <pre>
         <code>{`import { HeartIcon } from "./icons/heart";
 
 <button aria-label="Like">

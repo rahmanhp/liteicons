@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ICON_BY_SLUG, STYLES, STYLE_LABEL } from "@/lib/icons";
 import { EVENTS, type StatEvent } from "@/lib/stats-events";
 import type { StatsSummary } from "@/lib/stats-server";
@@ -266,6 +266,7 @@ function Shares({ rows, total }: { rows: { label: string; value: number }[]; tot
 /** 30 bars, one per day, with a tooltip on hover or focus. */
 function DailyChart({ days }: { days: StatsSummary["days"] }) {
   const [hover, setHover] = useState<number | null>(null);
+  const tip = useRef<HTMLDivElement>(null);
   const max = Math.max(1, ...days.map((d) => d.total));
   const W = 900;
   const H = 180;
@@ -273,6 +274,16 @@ function DailyChart({ days }: { days: StatsSummary["days"] }) {
   const T = 8; // top room so the highest label isn't cut off
   const slot = (W - L) / days.length;
   const bar = slot - 2; // 2px gap between bars
+
+  // Centered over its bar, but slid inward near the chart's ends so it never runs off the card or the screen.
+  useLayoutEffect(() => {
+    const el = tip.current;
+    const box = el?.parentElement;
+    if (!el || !box || hover === null) return;
+    const bw = box.clientWidth;
+    const center = ((L + (hover + 0.5) * slot) / W) * bw;
+    el.style.left = `${Math.max(0, Math.min(center - el.offsetWidth / 2, bw - el.offsetWidth))}px`;
+  });
   const ticks = [0, Math.ceil(max / 2), max];
   const active = hover !== null ? days[hover] : null;
   return (
@@ -327,8 +338,8 @@ function DailyChart({ days }: { days: StatsSummary["days"] }) {
       {active && hover !== null && (
         <div
           role="tooltip"
-          className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-lg bg-fg px-2.5 py-1.5 text-[12px] text-bg shadow-sm"
-          style={{ left: `${((L + (hover + 0.5) * slot) / W) * 100}%` }}
+          ref={tip}
+          className="pointer-events-none absolute top-0 z-10 whitespace-nowrap rounded-lg bg-fg px-2.5 py-1.5 text-[12px] text-bg shadow-sm"
         >
           <p className="font-semibold">{dayLabel(active.day)}</p>
           <p className="tabular-nums">{fmt(active.total)} actions</p>

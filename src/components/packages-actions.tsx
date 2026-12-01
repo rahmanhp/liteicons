@@ -10,7 +10,7 @@ export function CopyCommand({ command }: { command: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="flex items-center justify-between gap-2 rounded-lg border border-line bg-surface py-1 pl-3 pr-1">
-      <code className="truncate font-mono text-[12.5px]">{command}</code>
+      <code className="min-w-0 py-1.5 font-mono text-[12.5px] [overflow-wrap:anywhere]">{command}</code>
       <button
         type="button"
         onClick={async () => {

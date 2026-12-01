@@ -9,6 +9,7 @@ import { Glyph } from "./glyph";
 const MAIN = [
   { href: "/", label: "Icons" },
   { href: "/docs", label: "Docs" },
+  { href: "/packages", label: "Packages" },
   { href: "/license", label: "License" },
 ];
 const MORE = [

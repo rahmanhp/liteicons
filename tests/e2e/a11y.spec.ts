@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/", "/?icon=heart", "/icons/heart", "/docs", "/license", "/terms", "/privacy", "/not-a-page"];
+const PAGES = ["/", "/?icon=heart", "/icons/heart", "/docs", "/packages", "/license", "/terms", "/privacy", "/not-a-page"];
 
 for (const theme of ["light", "dark"] as const) {
   test.describe(`accessibility (${theme})`, () => {

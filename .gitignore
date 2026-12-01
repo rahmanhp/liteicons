@@ -44,7 +44,6 @@ next-env.d.ts
 /public/data
 /public/svg
 /public/downloads
-/public/LICENSE.txt
 /src/generated
 
 # test output

@@ -1,6 +1,7 @@
 import { strToU8, zip, type Zippable } from "fflate";
 import { BUNDLE_FILE, bundleFileName, bundleReadme, type BundleItem } from "./bundle";
 import { downloadBlob, loadStyle, svgToPng, toSvg, type IconStyle } from "./icons";
+import { LICENSE_TEXT } from "@/generated/license";
 import { SITE } from "./site";
 
 /**
@@ -24,8 +25,8 @@ export async function downloadBundle(items: BundleItem[], autoInk: string, onPro
     onProgress?.(++done, items.length);
   }
   files[`${root}/README.txt`] = strToU8(bundleReadme(items, SITE.url, SITE.author));
-  const license = await fetch("/LICENSE.txt").then((r) => (r.ok ? r.text() : ""));
-  if (license) files[`${root}/LICENSE.txt`] = strToU8(license);
+  // The license always travels with the icons (it's compiled in, so it can't go missing).
+  files[`${root}/LICENSE.txt`] = strToU8(LICENSE_TEXT);
 
   const bytes = await new Promise<Uint8Array>((resolve, reject) =>
     zip(files, { level: 6 }, (err, out) => (err ? reject(err) : resolve(out))),

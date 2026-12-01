@@ -166,6 +166,7 @@ body {
   font-weight: 600;
 }
 .prose-lite code {
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: 0.86em;
   padding: 2px 5px;
@@ -174,7 +175,9 @@ body {
   color: var(--fg);
 }
 .prose-lite pre {
-  overflow-x: auto;
+  /* Long lines wrap instead of scrolling sideways. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 12px;

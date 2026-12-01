@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { formatReleaseDate, releasedAgo } from "@/lib/release";
 import { SITE } from "@/lib/site";
+import { Tooltip } from "./tooltip";
 
 /** "v0.0.0 · Nov 30, 2026" with a "Released … ago" tooltip. On small screens only the version shows; tap to see the date. */
 export function VersionChip() {
@@ -39,16 +40,10 @@ export function VersionChip() {
         v{SITE.version}
         <span className="hidden md:inline">&nbsp;·&nbsp;{date}</span>
       </button>
-      <span
-        id={tipId}
-        role="tooltip"
-        className={`pointer-events-none absolute left-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg bg-fg px-2.5 py-1.5 text-[12px] font-medium text-bg shadow-sm transition-opacity ${
-          open ? "opacity-100" : "opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100"
-        }`}
-      >
+      <Tooltip id={tipId} open={open}>
         <span className="md:hidden">{date} · </span>
         {ago ?? `Released ${date}`}
-      </span>
+      </Tooltip>
     </span>
   );
 }

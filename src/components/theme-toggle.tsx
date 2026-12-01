@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { Glyph } from "./glyph";
+import { Tooltip } from "./tooltip";
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
@@ -42,13 +43,7 @@ export function ThemeToggle() {
       >
         <Glyph name={theme === "dark" ? "sun" : "moon"} size={18} />
       </button>
-      <span
-        id={tipId}
-        role="tooltip"
-        className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg bg-fg px-2.5 py-1.5 text-[12px] font-medium text-bg opacity-0 shadow-sm transition-opacity md:group-hover:opacity-100 md:group-has-[:focus-visible]:opacity-100"
-      >
-        {theme === "dark" ? "Light mode" : "Dark mode"}
-      </span>
+      <Tooltip id={tipId}>{theme === "dark" ? "Light mode" : "Dark mode"}</Tooltip>
     </span>
   );
 }

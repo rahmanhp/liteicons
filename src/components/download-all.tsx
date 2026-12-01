@@ -5,6 +5,7 @@ import { ICONS } from "@/lib/icons";
 import { SITE } from "@/lib/site";
 import { track } from "@/lib/track";
 import { Glyph } from "./glyph";
+import { Tooltip } from "./tooltip";
 
 type Variant = "white" | "black";
 type Info = Record<Variant, { file: string; bytes: number }>;
@@ -64,12 +65,7 @@ export function DownloadAll() {
           <span className="hidden nav:inline">Download all</span>
           <span className="sr-only nav:hidden">Download all icons</span>
         </button>
-        <span
-          aria-hidden
-          className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg bg-fg px-2.5 py-1.5 text-[12px] font-medium text-bg opacity-0 shadow-sm transition-opacity md:group-hover:opacity-100 md:group-has-[:focus-visible]:opacity-100 nav:hidden"
-        >
-          Download all
-        </span>
+        <Tooltip className="nav:hidden">Download all</Tooltip>
       </span>
 
       <dialog

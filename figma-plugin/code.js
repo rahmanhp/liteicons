@@ -34,24 +34,35 @@ function place(node) {
 
 figma.ui.onmessage = (msg) => {
   if (msg && msg.type === "insert") {
-    const node = create(msg.svg, msg.name);
-    place(node);
-    figma.currentPage.selection = [node];
-    figma.notify(`${msg.name} inserted`, { timeout: 1200 });
+    try {
+      const node = create(msg.svg, msg.name);
+      place(node);
+      figma.currentPage.selection = [node];
+      figma.notify(`${msg.name} inserted`, { timeout: 1200 });
+    } catch (e) {
+      figma.notify("Couldn’t insert the icon. Please try again.", { error: true });
+    }
   } else if (msg && msg.type === "notify") {
     figma.notify(String(msg.text), { error: Boolean(msg.error) });
   }
 };
 
 // Drag an icon from the panel onto the canvas.
+// event.node is what the icon was dropped on, and event.x / event.y are relative to it. Dropped on the empty
+// canvas, event.node is the page: use figma.currentPage (with "dynamic-page" access, that's the loaded one).
 figma.on("drop", (event) => {
   const item = event.dropMetadata;
   if (!item || !item.svg) return false;
-  const node = create(item.svg, item.name);
-  const parent = event.node && "appendChild" in event.node ? event.node : figma.currentPage;
-  parent.appendChild(node);
-  node.x = Math.round(event.x - node.width / 2);
-  node.y = Math.round(event.y - node.height / 2);
-  figma.currentPage.selection = [node];
+  try {
+    const target = event.node;
+    const intoFrame = target && target.type !== "PAGE" && CONTAINERS.includes(target.type) && target.type !== "GROUP";
+    const node = create(item.svg, item.name);
+    (intoFrame ? target : figma.currentPage).appendChild(node);
+    node.x = Math.round(event.x - node.width / 2);
+    node.y = Math.round(event.y - node.height / 2);
+    figma.currentPage.selection = [node];
+  } catch (e) {
+    figma.notify("Couldn’t place the icon. Try clicking it instead.", { error: true });
+  }
   return false;
 });

@@ -1,14 +1,16 @@
 /**
- * Builds the npm package `lite-icons` (React components) into packages/lite-icons/dist from icons/.
+ * Builds the two npm packages from icons/:
  *
- *   lite-icons            HeartIcon (Stroke), HeartSolidIcon, HeartTwotoneIcon, … + createIcon, icons (metadata)
- *   lite-icons/stroke     HeartIcon … (Stroke only)
- *   lite-icons/solid      HeartIcon … (Solid only)
- *   lite-icons/twotone    HeartIcon … (Twotone only)
- *   lite-icons/icons.json metadata: name, slug, category, tags, component names
+ *   lite-icons (packages/lite-icons/dist)            plain JavaScript, any framework
+ *     heartIcon (Stroke), heartSolidIcon, heartTwotoneIcon … SVG data, plus toSvg() and createSvgElement()
+ *     lite-icons/stroke | /solid | /twotone             one style per entry, same names (heartIcon …)
+ *   lite-icons-react (packages/lite-icons-react/dist) React components
+ *     HeartIcon (Stroke), HeartSolidIcon, HeartTwotoneIcon …, createIcon
+ *     lite-icons-react/stroke | /solid | /twotone
  *
- * Every file is generated in ESM (.js) and CommonJS (.cjs) with TypeScript declarations. Run with
- * `npm run package:build`; `npm run package:pack` makes a tarball to inspect.
+ * Both also ship icons.json (name, slug, category, tags, export names). Every module is generated as ESM (.js)
+ * and CommonJS (.cjs) with TypeScript declarations. Run `npm run package:build`; `npm run package:pack` shows
+ * what would be published.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -136,7 +138,7 @@ function toCjs(esm: string) {
   );
 }
 
-export function buildPackage(outDir = path.join(root, "packages/lite-icons/dist")) {
+export function buildReact(outDir = path.join(root, "packages/lite-icons-react/dist")) {
   const manifest: Meta[] = JSON.parse(fs.readFileSync(path.join(root, "icons/manifest.json"), "utf8"));
   const tags: Record<string, string[]> = JSON.parse(fs.readFileSync(path.join(root, "icons/tags.json"), "utf8"));
   fs.rmSync(outDir, { recursive: true, force: true });
@@ -208,7 +210,124 @@ export function buildPackage(outDir = path.join(root, "packages/lite-icons/dist"
   return { icons: manifest.length, exports: names.stroke.length * 3 };
 }
 
+const HELPERS_ESM = `const SVG_NS = "http://www.w3.org/2000/svg";
+let counter = 0;
+
+const escape = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+/**
+ * Returns the icon as SVG markup.
+ * Options: size (default 24), color (default "currentColor"), title (accessible name), className.
+ * Mask ids are made unique per call, so the same icon can be used many times on a page.
+ */
+export function toSvg(icon, options = {}) {
+  const { size = 24, color = "currentColor", title, className } = options;
+  const prefix = "li" + (++counter).toString(36) + "-";
+  const body = icon.replace(/id="([^"]+)"/g, 'id="' + prefix + '$1"').replace(/url\\(#/g, "url(#" + prefix);
+  const attrs = ['xmlns="' + SVG_NS + '"', 'width="' + escape(size) + '"', 'height="' + escape(size) + '"', 'viewBox="0 0 24 24"', 'fill="' + escape(color) + '"'];
+  if (className) attrs.push('class="' + escape(className) + '"');
+  attrs.push(title ? 'role="img"' : 'aria-hidden="true"', 'focusable="false"');
+  return "<svg " + attrs.join(" ") + ">" + (title ? "<title>" + escape(title) + "</title>" : "") + body + "</svg>";
+}
+
+/** Returns the icon as an SVG element (browser only). Same options as toSvg. */
+export function createSvgElement(icon, options = {}) {
+  const template = document.createElement("template");
+  template.innerHTML = toSvg(icon, options);
+  return template.content.firstElementChild;
+}
+`;
+
+const HELPERS_DTS = `export interface ToSvgOptions {
+  /** Width and height. Default 24. */
+  size?: number | string;
+  /** Icon color. Default "currentColor", so it follows the text color. */
+  color?: string;
+  /** Accessible name. Without it the icon is decorative (aria-hidden). */
+  title?: string;
+  /** Added as the class attribute. */
+  className?: string;
+}
+
+/** SVG data for one icon in one style (the inside of a 24 × 24 svg). */
+export type LiteIconData = string;
+
+export declare function toSvg(icon: LiteIconData, options?: ToSvgOptions): string;
+export declare function createSvgElement(icon: LiteIconData, options?: ToSvgOptions): SVGSVGElement;
+`;
+
+export function coreName(slug: string) {
+  const camel = slug.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
+  return /^\d/.test(camel) ? `icon${camel}` : camel;
+}
+
+export function buildCore(outDir = path.join(root, "packages/lite-icons/dist")) {
+  const manifest: Meta[] = JSON.parse(fs.readFileSync(path.join(root, "icons/manifest.json"), "utf8"));
+  const tags: Record<string, string[]> = JSON.parse(fs.readFileSync(path.join(root, "icons/tags.json"), "utf8"));
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+
+  fs.writeFileSync(path.join(outDir, "helpers.js"), HELPERS_ESM);
+  fs.writeFileSync(
+    path.join(outDir, "helpers.cjs"),
+    `"use strict";\n${HELPERS_ESM.replace(/^export function (\w+)/gm, "function $1")}\nexports.toSvg = toSvg;\nexports.createSvgElement = createSvgElement;\n`,
+  );
+  fs.writeFileSync(path.join(outDir, "helpers.d.ts"), HELPERS_DTS);
+  fs.writeFileSync(path.join(outDir, "helpers.d.cts"), HELPERS_DTS);
+
+  const names: Record<Style, string[]> = { stroke: [], solid: [], twotone: [] };
+  for (const style of STYLES) {
+    const esm: string[] = [];
+    const dts = ['import type { LiteIconData } from "./helpers.js";', ""];
+    for (const icon of manifest) {
+      const svg = fs.readFileSync(path.join(root, "icons", style, `${icon.slug}.svg`), "utf8");
+      const body = svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+      const name = `${coreName(icon.slug)}Icon`;
+      names[style].push(name);
+      esm.push(`/** ${icon.name} (${style}) */`, `export const ${name} = ${JSON.stringify(body)};`);
+      dts.push(`/** ${icon.name} (${style}) — https://liteicons.vercel.app/icons/${icon.slug} */`, `export declare const ${name}: LiteIconData;`);
+    }
+    const code = esm.join("\n") + "\n";
+    fs.writeFileSync(path.join(outDir, `${style}.js`), code);
+    fs.writeFileSync(path.join(outDir, `${style}.cjs`), '"use strict";\n' + code.replace(/^export const (\w+) = /gm, "exports.$1 = "));
+    fs.writeFileSync(path.join(outDir, `${style}.d.ts`), dts.join("\n") + "\n");
+    fs.writeFileSync(path.join(outDir, `${style}.d.cts`), dts.join("\n").replace('"./helpers.js"', '"./helpers.cjs"') + "\n");
+  }
+
+  const meta = manifest.map((icon) => {
+    const base = coreName(icon.slug);
+    return {
+      name: icon.name,
+      slug: icon.slug,
+      category: icon.category,
+      tags: tags[icon.slug] ?? [],
+      exports: { stroke: `${base}Icon`, solid: `${base}SolidIcon`, twotone: `${base}TwotoneIcon` },
+    };
+  });
+  fs.writeFileSync(path.join(outDir, "icons.json"), JSON.stringify(meta));
+
+  const esmIndex = ['export { toSvg, createSvgElement } from "./helpers.js";'];
+  const cjsIndex = ['"use strict";', 'const helpers = require("./helpers.cjs");', "exports.toSvg = helpers.toSvg;", "exports.createSvgElement = helpers.createSvgElement;"];
+  const dtsIndex = ['export { toSvg, createSvgElement } from "./helpers.js";', 'export type { ToSvgOptions, LiteIconData } from "./helpers.js";'];
+  for (const style of STYLES) {
+    const pairs = names[style].map((n) => [n, n.replace(/Icon$/, `${SUFFIX[style]}Icon`)]);
+    const list = pairs.map(([a, b]) => (a === b ? a : `${a} as ${b}`)).join(", ");
+    esmIndex.push(`export { ${list} } from "./${style}.js";`);
+    dtsIndex.push(`export { ${list} } from "./${style}.js";`);
+    cjsIndex.push(`const ${style} = require("./${style}.cjs");`);
+    for (const [a, b] of pairs) cjsIndex.push(`exports.${b} = ${style}.${a};`);
+  }
+  fs.writeFileSync(path.join(outDir, "index.js"), esmIndex.join("\n") + "\n");
+  fs.writeFileSync(path.join(outDir, "index.cjs"), cjsIndex.join("\n") + "\n");
+  fs.writeFileSync(path.join(outDir, "index.d.ts"), dtsIndex.join("\n") + "\n");
+  fs.writeFileSync(path.join(outDir, "index.d.cts"), dtsIndex.join("\n").replace(/"\.\/(\w[\w-]*)\.js"/g, '"./$1.cjs"') + "\n");
+  fs.copyFileSync(path.join(root, "LICENSE"), path.join(outDir, "..", "LICENSE"));
+  return { icons: manifest.length, exports: names.stroke.length * 3 };
+}
+
 if (require.main === module) {
-  const r = buildPackage();
-  console.log(`lite-icons: ${r.icons} icons, ${r.exports} components`);
+  const core = buildCore();
+  const react = buildReact();
+  console.log(`lite-icons: ${core.icons} icons, ${core.exports} exports`);
+  console.log(`lite-icons-react: ${react.icons} icons, ${react.exports} components`);
 }

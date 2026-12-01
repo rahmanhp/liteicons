@@ -17,6 +17,7 @@ const TOC = [
   { id: "bundle", label: "Bundle" },
   { id: "styles", label: "Styles" },
   { id: "svg", label: "Using SVG" },
+  { id: "javascript", label: "Using JavaScript" },
   { id: "react", label: "Using React" },
   { id: "size-color", label: "Size & color" },
   { id: "accessibility", label: "Accessibility" },
@@ -113,16 +114,32 @@ export default function DocsPage() {
         slug).
       </p>
 
-      <h2 id="react">Using React</h2>
+      <h2 id="javascript">Using JavaScript</h2>
       <p>
-        Install the <a href="https://www.npmjs.com/package/lite-icons">lite-icons</a> package. Each icon comes in three
-        components: <code>HeartIcon</code> (Stroke), <code>HeartSolidIcon</code> and <code>HeartTwotoneIcon</code>.
+        For plain JavaScript or any framework, install <a href="https://www.npmjs.com/package/lite-icons">lite-icons</a>.
+        Every icon is SVG data (<code>heartIcon</code>, <code>heartSolidIcon</code>, <code>heartTwotoneIcon</code>) that{" "}
+        <code>toSvg</code> turns into markup and <code>createSvgElement</code> into a DOM element.
       </p>
       <pre tabIndex={0}>
         <code>{`npm install lite-icons`}</code>
       </pre>
       <pre tabIndex={0}>
-        <code>{`import { HeartIcon, StarSolidIcon } from "lite-icons";
+        <code>{`import { heartIcon, toSvg, createSvgElement } from "lite-icons";
+
+button.innerHTML = toSvg(heartIcon, { size: 20, title: "Like" });
+document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code>
+      </pre>
+
+      <h2 id="react">Using React</h2>
+      <p>
+        Install <a href="https://www.npmjs.com/package/lite-icons-react">lite-icons-react</a>. Each icon comes in three
+        components: <code>HeartIcon</code> (Stroke), <code>HeartSolidIcon</code> and <code>HeartTwotoneIcon</code>.
+      </p>
+      <pre tabIndex={0}>
+        <code>{`npm install lite-icons-react`}</code>
+      </pre>
+      <pre tabIndex={0}>
+        <code>{`import { HeartIcon, StarSolidIcon } from "lite-icons-react";
 
 <button aria-label="Like">
   <HeartIcon size={20} className="text-red-600" />
@@ -132,7 +149,7 @@ export default function DocsPage() {
       <p>
         Props: <code>size</code> (default 24), <code>color</code> (default <code>currentColor</code>), <code>title</code>{" "}
         (makes the icon an accessible image), plus any SVG attribute. Only the icons you import end up in your bundle.
-        One style per import path also works: <code>import {"{ HeartIcon }"} from &quot;lite-icons/solid&quot;</code>.
+        One style per import path also works: <code>import {"{ HeartIcon }"} from &quot;lite-icons-react/solid&quot;</code>.
       </p>
       <p>
         Prefer no dependency? <strong>Copy JSX</strong> gives you a self-contained component. Paste it into a file,
@@ -260,8 +277,9 @@ export default function DocsPage() {
         <li>Bundle: pick icons one by one, each in its own style and color, and download them as one ZIP.</li>
         <li>Menu on small screens, and a Support this link.</li>
         <li>
-          React package on npm: <code>npm install lite-icons</code>.
+          npm packages: <code>lite-icons</code> (JavaScript, any framework) and <code>lite-icons-react</code>.
         </li>
+        <li>A Packages page listing packages and tools, and Get started / Explore buttons on the home page.</li>
       </ul>
     </ProsePage>
   );

@@ -1,11 +1,11 @@
 {
   "name": "lite-icons",
   "version": "0.0.0",
-  "description": "1,253 free React icons in Solid, Stroke and Twotone, drawn on a 24px grid. Free with credit.",
+  "description": "1,253 free SVG icons in Solid, Stroke and Twotone for any JavaScript app or framework. Free with credit.",
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://liteicons.vercel.app",
-  "keywords": ["icons", "react", "svg", "react-icons", "icon-library", "stroke", "solid", "twotone", "lite-icons"],
+  "keywords": ["icons", "svg", "javascript", "icon-library", "stroke", "solid", "twotone", "lite-icons"],
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.cjs",
@@ -32,9 +32,6 @@
     "./package.json": "./package.json"
   },
   "files": ["dist", "LICENSE", "README.md"],
-  "peerDependencies": {
-    "react": ">=18"
-  },
   "publishConfig": {
     "access": "public"
   }

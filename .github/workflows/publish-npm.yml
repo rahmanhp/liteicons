@@ -1,7 +1,7 @@
-name: Publish npm package
+name: Publish npm packages
 
-# Manual only: Actions → "Publish npm package" → Run workflow. Needs the NPM_TOKEN secret (npm granular token
-# with read and write access to the lite-icons package, allowed to bypass 2FA for publishing).
+# Manual only: Actions → "Publish npm packages" → Run workflow. Publishes lite-icons (core) and lite-icons-react.
+# Needs the NPM_TOKEN secret (npm granular token with read and write access, allowed to bypass 2FA for publishing).
 on:
   workflow_dispatch:
     inputs:
@@ -28,22 +28,25 @@ jobs:
       - run: npm run icons:data
       - run: npm test
       - run: npm run package:build
-      - name: Check the version isn't published yet
-        working-directory: packages/lite-icons
+      - name: Check the versions aren't published yet
         run: |
-          name=$(node -p "require('./package.json').name")
-          version=$(node -p "require('./package.json').version")
-          if npm view "$name@$version" version >/dev/null 2>&1; then
-            echo "::error::$name@$version is already on npm. Bump the version in packages/lite-icons/package.json first."
-            exit 1
-          fi
+          for dir in packages/lite-icons packages/lite-icons-react; do
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "::error::$name@$version is already on npm. Bump the version in $dir/package.json first."
+              exit 1
+            fi
+          done
       - name: Pack (dry run)
         if: ${{ inputs.dry_run }}
-        working-directory: packages/lite-icons
-        run: npm publish --dry-run
+        run: |
+          (cd packages/lite-icons && npm publish --dry-run)
+          (cd packages/lite-icons-react && npm publish --dry-run)
       - name: Publish
         if: ${{ !inputs.dry_run }}
-        working-directory: packages/lite-icons
-        run: npm publish
+        run: |
+          (cd packages/lite-icons && npm publish)
+          (cd packages/lite-icons-react && npm publish)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

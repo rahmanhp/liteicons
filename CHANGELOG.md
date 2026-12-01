@@ -3,9 +3,8 @@
 All notable changes to Lite Icons. The format follows [Keep a Changelog](https://keepachangelog.com/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-The current version is **0.0.0**, a pre-release that is live and still growing: every planned objective (bundle,
-front-end packages, Figma plugin, private stats) ships inside 0.0.0 before the version moves on. The date is the
-latest push to `main` (Asia/Jakarta).
+The current version is **0.0.0**. Next: **0.0.1** adds the Figma plugin (after Figma's review) and the Figma
+Community file. The date is the push to `main` (Asia/Jakarta).
 
 ## [0.0.0] — Pre-release (in progress) — last updated 2026-11-30
 
@@ -26,10 +25,11 @@ latest push to `main` (Asia/Jakarta).
   (light) and lightened (dark) to meet contrast, and code blocks are keyboard-focusable.
 - Bundle ("add to cart"): add icons one by one, each in its own style and color, then download them together as
   `lite-icons-bundle.zip` (SVG + 512px PNG, README, license). Kept in the browser only, up to 300 icons.
-- Figma plugin (for Figma Community): search, pick style, size and color, then click or drag to insert editable
-  vectors. Loads the icons from the website (`/data/icons.json` adds names, categories and tags).
-- React package on npm, `lite-icons`: `HeartIcon`, `HeartSolidIcon`, `HeartTwotoneIcon` for every icon, per-style
-  entry points, `size`/`color`/`title` props, tree-shakable ESM and CommonJS with TypeScript types.
+- npm packages: `lite-icons` (SVG data for plain JavaScript and any framework, with `toSvg` and `createSvgElement`)
+  and `lite-icons-react` (`HeartIcon`, `HeartSolidIcon`, `HeartTwotoneIcon` for every icon). Per-style entry
+  points, tree-shakable ESM and CommonJS with TypeScript types.
+- Packages page (`/packages`) with the packages and tools, Get started / Explore buttons on the home page, and a
+  simpler Open Graph image.
 - Private `/stats` page (password, not indexed): anonymous counts of copies, downloads, bundles, Download all and
   searches with no results, stored in Upstash Redis and refreshed live every 15 seconds. Skipped for visitors with
   Do Not Track or Global Privacy Control.

@@ -1,6 +1,7 @@
 /**
  * Generates the static data the site loads at runtime from icons/:
  *   public/data/<style>.json   { [slug]: "<path …/>…" }  (one fetch per style)
+ *   public/data/icons.json     [{ slug, name, category, tags }]  (Figma plugin)
  *   public/svg/<style>/<slug>.svg                         (direct download links)
  *   src/generated/license.ts                              (LICENSE text for bundle ZIPs built in the browser)
  * Runs automatically before `dev` and `build`.
@@ -16,6 +17,20 @@ const manifest: { slug: string }[] = JSON.parse(
 
 const dataDir = path.join(root, "public/data");
 fs.mkdirSync(dataDir, { recursive: true });
+
+// Names, categories and search tags, for the Figma plugin (it loads icons from the live site).
+const tagsBySlug: Record<string, string[]> = JSON.parse(fs.readFileSync(path.join(root, "icons/tags.json"), "utf8"));
+fs.writeFileSync(
+  path.join(dataDir, "icons.json"),
+  JSON.stringify(
+    (manifest as { slug: string; name: string; category: string }[]).map((i) => ({
+      slug: i.slug,
+      name: i.name,
+      category: i.category,
+      tags: tagsBySlug[i.slug] ?? [],
+    })),
+  ),
+);
 
 for (const style of STYLES) {
   const srcDir = path.join(root, "icons", style);

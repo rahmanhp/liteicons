@@ -146,4 +146,10 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [x] Aturan versi: tetap **0.0.0** sampai semua obyektif masuk; `releaseDate` = tanggal push terakhir ke `main` (WIB)
 - [x] Figma: snapshot diambil ulang (46 frame, tambah kondisi **Bundle** dan **Menu open**); section lama dipindah
       ke page Trash. Komponen baru: **Support Link**, **Bundle Button** (property Count / Show count)
-- [ ] Obyektif lain (package front-end, plugin Figma, `/stats`) — menunggu akun/registrasi dari user
+- [x] **`/stats`** privat (password, noindex): hitungan anonim copy/download/bundle/Download all/pencarian kosong di
+      Upstash, dashboard live tiap 15 detik
+- [x] **Package npm `lite-icons`** siap publish (React, ESM + CJS + types, tree-shakable); workflow publish manual
+- [x] **Plugin Figma** siap (cari, pilih style/ukuran/warna, klik atau drag); aset listing Community di `figma-plugin/assets`
+- [ ] Publish npm: buat token, simpan `NPM_TOKEN`, jalankan workflow (dry run dulu)
+- [ ] Rilis gabungan `dev` → `staging` → `main` (tanggal rilis hari itu)
+- [ ] Publish plugin ke Figma Community dan file Figma Community (setelah rilis)

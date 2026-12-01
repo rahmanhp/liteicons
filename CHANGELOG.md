@@ -26,6 +26,8 @@ latest push to `main` (Asia/Jakarta).
   (light) and lightened (dark) to meet contrast, and code blocks are keyboard-focusable.
 - Bundle ("add to cart"): add icons one by one, each in its own style and color, then download them together as
   `lite-icons-bundle.zip` (SVG + 512px PNG, README, license). Kept in the browser only, up to 300 icons.
+- Figma plugin (for Figma Community): search, pick style, size and color, then click or drag to insert editable
+  vectors. Loads the icons from the website (`/data/icons.json` adds names, categories and tags).
 - React package on npm, `lite-icons`: `HeartIcon`, `HeartSolidIcon`, `HeartTwotoneIcon` for every icon, per-style
   entry points, `size`/`color`/`title` props, tree-shakable ESM and CommonJS with TypeScript types.
 - Private `/stats` page (password, not indexed): anonymous counts of copies, downloads, bundles, Download all and

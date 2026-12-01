@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        font: 12px/1.4 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--figma-color-bg, #fff);
+        color: var(--figma-color-text, #0a0a0a);
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+      .bar {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        border-bottom: 1px solid var(--figma-color-border, #e8e8e8);
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      input[type="search"] {
+        flex: 1;
+        height: 32px;
+        padding: 0 10px;
+        border: 1px solid var(--figma-color-border, #e8e8e8);
+        border-radius: 6px;
+        background: var(--figma-color-bg-secondary, #fafafa);
+        color: inherit;
+        font: inherit;
+        outline: none;
+      }
+      input[type="search"]:focus {
+        border-color: var(--figma-color-border-selected, #0a0a0a);
+      }
+      .seg {
+        display: inline-flex;
+        padding: 2px;
+        border: 1px solid var(--figma-color-border, #e8e8e8);
+        border-radius: 6px;
+      }
+      .seg button {
+        height: 24px;
+        padding: 0 8px;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--figma-color-text-secondary, #616161);
+        font: inherit;
+        cursor: pointer;
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--figma-color-bg-selected, #f2f2f2);
+        color: var(--figma-color-text, #0a0a0a);
+        font-weight: 600;
+      }
+      select,
+      .swatch {
+        height: 28px;
+        border: 1px solid var(--figma-color-border, #e8e8e8);
+        border-radius: 6px;
+        background: var(--figma-color-bg, #fff);
+        color: inherit;
+        font: inherit;
+      }
+      .swatch {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 8px;
+        cursor: pointer;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 11px;
+      }
+      .swatch span {
+        width: 14px;
+        height: 14px;
+        border-radius: 3px;
+        border: 1px solid var(--figma-color-border, #e8e8e8);
+      }
+      .swatch input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 12px 0;
+        color: var(--figma-color-text-secondary, #616161);
+      }
+      #grid {
+        flex: 1;
+        overflow-y: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+        gap: 2px;
+        align-content: start;
+        padding: 8px 12px 12px;
+      }
+      #grid button {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--figma-color-icon, #0a0a0a);
+        cursor: grab;
+      }
+      #grid button:hover,
+      #grid button:focus-visible {
+        background: var(--figma-color-bg-hover, #f2f2f2);
+        border-color: var(--figma-color-border, #e8e8e8);
+        outline: none;
+      }
+      .state {
+        grid-column: 1 / -1;
+        padding: 32px 8px;
+        text-align: center;
+        color: var(--figma-color-text-secondary, #616161);
+      }
+      .state button {
+        margin-top: 8px;
+        height: 28px;
+        padding: 0 12px;
+        border: 1px solid var(--figma-color-border, #e8e8e8);
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      footer {
+        padding: 8px 12px;
+        border-top: 1px solid var(--figma-color-border, #e8e8e8);
+        color: var(--figma-color-text-secondary, #616161);
+      }
+      footer a {
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <div class="row">
+        <input id="q" type="search" placeholder="Search 1,253 icons" aria-label="Search icons" autofocus />
+      </div>
+      <div class="row">
+        <div class="seg" role="group" aria-label="Style">
+          <button data-style="stroke" aria-pressed="true">Stroke</button>
+          <button data-style="solid" aria-pressed="false">Solid</button>
+          <button data-style="twotone" aria-pressed="false">Twotone</button>
+        </div>
+        <select id="size" aria-label="Size">
+          <option value="16">16</option>
+          <option value="20">20</option>
+          <option value="24" selected>24</option>
+          <option value="32">32</option>
+          <option value="48">48</option>
+        </select>
+        <label class="swatch" title="Color">
+          <span id="chip"></span><b id="hex">#0E0E0E</b>
+          <input id="color" type="color" value="#0e0e0e" aria-label="Color" />
+        </label>
+      </div>
+    </div>
+    <div class="meta"><span id="count">Loading…</span><span>Click or drag to insert</span></div>
+    <div id="grid" role="list"></div>
+    <footer>
+      Free with credit · <a href="https://liteicons.vercel.app/license" target="_blank" rel="noopener">Lite Icons License</a>
+    </footer>
+
+    <script>
+      const BASE = "https://liteicons.vercel.app";
+      const LABEL = { stroke: "Stroke", solid: "Solid", twotone: "Twotone" };
+      const PAGE = 240;
+      const state = { icons: [], data: {}, style: "stroke", size: 24, color: "#0e0e0e", query: "", shown: PAGE };
+      const $ = (id) => document.getElementById(id);
+      const grid = $("grid");
+
+      const toSvg = (body, size, color) =>
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}">${body}</svg>`;
+
+      async function getJson(path) {
+        const res = await fetch(BASE + path);
+        if (!res.ok) throw new Error(res.status);
+        return res.json();
+      }
+
+      async function loadStyle(style) {
+        if (!state.data[style]) state.data[style] = await getJson(`/data/${style}.json`);
+        return state.data[style];
+      }
+
+      /** Name and tag matches; whole-name and prefix matches first. */
+      function search(q) {
+        q = q.trim().toLowerCase();
+        if (!q) return state.icons;
+        const scored = [];
+        for (const i of state.icons) {
+          const name = i.name.toLowerCase();
+          let s = 0;
+          if (name === q) s = 100;
+          else if (name.startsWith(q)) s = 80;
+          else if (name.includes(q)) s = 60;
+          else if (i.tags.some((t) => t.startsWith(q))) s = 40;
+          else if (i.category.toLowerCase().startsWith(q) || i.slug.includes(q.replace(/\s+/g, "-"))) s = 20;
+          if (s) scored.push([s, i]);
+        }
+        return scored.sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+      }
+
+      function render() {
+        const bodies = state.data[state.style];
+        const results = search(state.query);
+        $("count").textContent = `${results.length.toLocaleString("en-US")} ${results.length === 1 ? "icon" : "icons"}`;
+        grid.innerHTML = "";
+        if (!bodies) {
+          grid.innerHTML = '<p class="state">Loading icons…</p>';
+          return;
+        }
+        if (!results.length) {
+          grid.innerHTML = `<p class="state">No icons match “${state.query.replace(/[<>&"]/g, "")}”.</p>`;
+          return;
+        }
+        const frag = document.createDocumentFragment();
+        for (const icon of results.slice(0, state.shown)) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.title = icon.name;
+          b.setAttribute("role", "listitem");
+          b.setAttribute("aria-label", `Insert ${icon.name}`);
+          b.draggable = true;
+          b.dataset.slug = icon.slug;
+          b.innerHTML = toSvg(bodies[icon.slug], 20, "currentColor");
+          frag.appendChild(b);
+        }
+        grid.appendChild(frag);
+        if (results.length > state.shown) {
+          const more = document.createElement("p");
+          more.className = "state";
+          more.textContent = "Scroll for more";
+          grid.appendChild(more);
+          new IntersectionObserver((entries, obs) => {
+            if (entries[0].isIntersecting) {
+              obs.disconnect();
+              state.shown += PAGE;
+              render();
+            }
+          }, { root: grid }).observe(more);
+        }
+      }
+
+      function payload(slug) {
+        const icon = state.icons.find((i) => i.slug === slug);
+        return {
+          svg: toSvg(state.data[state.style][slug], state.size, state.color),
+          name: `${icon.name} / ${LABEL[state.style]}`,
+        };
+      }
+
+      grid.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-slug]");
+        if (b) parent.postMessage({ pluginMessage: { type: "insert", ...payload(b.dataset.slug) } }, "*");
+      });
+      grid.addEventListener("dragend", (e) => {
+        const b = e.target.closest("button[data-slug]");
+        if (!b || e.view.length === 0) return;
+        parent.postMessage({ pluginDrop: { clientX: e.clientX, clientY: e.clientY, items: [], dropMetadata: payload(b.dataset.slug) } }, "*");
+      });
+
+      $("q").addEventListener("input", (e) => {
+        state.query = e.target.value;
+        state.shown = PAGE;
+        render();
+        grid.scrollTop = 0;
+      });
+      document.querySelectorAll(".seg button").forEach((b) =>
+        b.addEventListener("click", async () => {
+          state.style = b.dataset.style;
+          document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          render();
+          try {
+            await loadStyle(state.style);
+          } catch {
+            return showError();
+          }
+          render();
+        }),
+      );
+      $("size").addEventListener("change", (e) => (state.size = Number(e.target.value)));
+      $("color").addEventListener("input", (e) => {
+        state.color = e.target.value;
+        $("chip").style.background = state.color;
+        $("hex").textContent = state.color.toUpperCase();
+      });
+      $("chip").style.background = state.color;
+
+      function showError() {
+        $("count").textContent = "Offline";
+        grid.innerHTML = '<div class="state">Couldn’t load the icons. Check your connection.<br /><button id="retry">Try again</button></div>';
+        $("retry").addEventListener("click", start);
+      }
+
+      async function start() {
+        grid.innerHTML = '<p class="state">Loading icons…</p>';
+        try {
+          [state.icons] = await Promise.all([getJson("/data/icons.json"), loadStyle(state.style)]);
+          render();
+        } catch {
+          showError();
+        }
+      }
+      start();
+    </script>
+  </body>
+</html>

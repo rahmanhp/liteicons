@@ -76,3 +76,9 @@ Write commit messages in the imperative ("Add icon page metadata"), one change p
   run it again with *Dry run* off. It needs the `NPM_TOKEN` secret.
 - npm never accepts the same version twice: after the first publish, bump `version` in
   `packages/lite-icons/package.json` before publishing again.
+
+## Figma plugin (`figma-plugin/`)
+
+- Plain files, no build: `manifest.json`, `code.js`, `ui.html`. It fetches `/data/icons.json` and
+  `/data/<style>.json` from https://liteicons.vercel.app, so publish it only after those are live on `main`.
+- Test and publish steps are in `figma-plugin/README.md`.

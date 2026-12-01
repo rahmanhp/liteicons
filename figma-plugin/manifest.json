@@ -1,0 +1,13 @@
+{
+  "name": "Lite Icons",
+  "id": "REPLACE_WITH_PLUGIN_ID",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma", "figjam"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["https://liteicons.vercel.app"],
+    "reasoning": "Loads the Lite Icons library (icon shapes, names and search tags) from the Lite Icons website."
+  }
+}

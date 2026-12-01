@@ -18,6 +18,7 @@ test.describe("content pages", () => {
 
   for (const [path, heading] of [
     ["/docs", "Using Lite Icons"],
+    ["/packages", "Packages & tools"],
     ["/license", "Lite Icons License"],
     ["/privacy", "Privacy & cookies"],
     ["/terms", "Terms of use"],
@@ -33,12 +34,34 @@ test.describe("content pages", () => {
 test.describe("SEO files", () => {
   test("sitemap lists every icon page", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
-    expect(xml.match(/<url>/g)?.length).toBe(1253 + 5);
+    expect(xml.match(/<url>/g)?.length).toBe(1253 + 6);
     expect(xml).toContain("https://liteicons.vercel.app/icons/heart");
   });
 
   test("robots points to the sitemap", async ({ request }) => {
     const txt = await (await request.get("/robots.txt")).text();
     expect(txt).toContain("Sitemap: https://liteicons.vercel.app/sitemap.xml");
+  });
+});
+
+test.describe("packages and hero", () => {
+  test("lists the npm packages, tools and what's coming", async ({ page }) => {
+    await page.goto("/packages");
+    for (const name of ["lite-icons", "lite-icons-react", "Download all", "Bundle", "Figma plugin"]) {
+      await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+    }
+    await expect(page.getByText("npm install lite-icons-react")).toBeVisible();
+    await expect(page.getByRole("link", { name: /^npm/ }).first()).toHaveAttribute("href", "https://www.npmjs.com/package/lite-icons");
+    await expect(page.getByRole("link", { name: "Black version" })).toHaveAttribute("href", "/downloads/lite-icons-v0.0.0-black.zip");
+    await expect(page.getByText("Coming in 0.0.1")).toBeVisible();
+  });
+
+  test("hero buttons lead to the docs and the icons", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Explore icons" }).click();
+    await expect(page).toHaveURL(/#icons$/);
+    await expect(page.getByRole("searchbox", { name: "Search icons" })).toBeInViewport();
+    await page.getByRole("link", { name: "Get started" }).click();
+    await expect(page).toHaveURL(/\/docs$/);
   });
 });

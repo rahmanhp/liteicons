@@ -12,6 +12,7 @@ import {
   type IconStyle,
   type StyleData,
 } from "@/lib/icons";
+import Link from "next/link";
 import { createIconSearch } from "@/lib/search";
 import { normalizeQuery } from "@/lib/stats-events";
 import { track } from "@/lib/track";
@@ -181,11 +182,26 @@ export function IconBrowser() {
             Solid, Stroke and Twotone, drawn to the same keylines. Search, set the size and color, then copy
             as SVG or React, or download a PNG.
           </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Link
+              href="/docs"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-fg px-4 text-[14px] font-medium text-inverse transition-opacity hover:opacity-90"
+            >
+              Get started
+              <Glyph name="arrow-right" size={16} />
+            </Link>
+            <a
+              href="#icons"
+              className="inline-flex h-10 items-center rounded-lg border border-line px-4 text-[14px] font-medium transition-colors hover:border-line-strong hover:bg-surface"
+            >
+              Explore icons
+            </a>
+          </div>
         </div>
       </section>
 
       {/* Toolbar */}
-      <div className="z-20 border-b border-line bg-bg/90 sm:sticky sm:top-14 backdrop-blur supports-[backdrop-filter]:bg-bg/75">
+      <div id="icons" className="z-20 scroll-mt-14 border-b border-line bg-bg/90 sm:sticky sm:top-14 backdrop-blur supports-[backdrop-filter]:bg-bg/75">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-2 px-4 py-3 sm:px-6">
           <label className="relative flex h-10 min-w-0 flex-1 basis-[240px] items-center">
             <span className="sr-only">Search icons</span>

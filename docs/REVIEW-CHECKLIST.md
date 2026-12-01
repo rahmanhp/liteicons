@@ -148,8 +148,11 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
       ke page Trash. Komponen baru: **Support Link**, **Bundle Button** (property Count / Show count)
 - [x] **`/stats`** privat (password, noindex): hitungan anonim copy/download/bundle/Download all/pencarian kosong di
       Upstash, dashboard live tiap 15 detik
-- [x] **Package npm `lite-icons`** siap publish (React, ESM + CJS + types, tree-shakable); workflow publish manual
+- [x] **Package npm** siap publish: `lite-icons` (inti, JavaScript/framework apa saja) dan `lite-icons-react` (React);
+      workflow publish manual untuk keduanya
+- [x] Halaman **/packages**, tombol hero **Get started** / **Explore icons**, link Packages di navbar/menu/footer,
+      OG image yang lebih simpel
 - [x] **Plugin Figma** siap (cari, pilih style/ukuran/warna, klik atau drag); aset listing Community di `figma-plugin/assets`
 - [ ] Publish npm: buat token, simpan `NPM_TOKEN`, jalankan workflow (dry run dulu)
 - [ ] Rilis gabungan `dev` → `staging` → `main` (tanggal rilis hari itu)
-- [ ] Publish plugin ke Figma Community dan file Figma Community (setelah rilis)
+- [ ] **0.0.1:** publish plugin ke Figma Community dan file Figma Community

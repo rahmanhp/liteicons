@@ -11,6 +11,7 @@ import { VersionChip } from "./version-chip";
 const NAV = [
   { href: "/", label: "Icons" },
   { href: "/docs", label: "Docs" },
+  { href: "/packages", label: "Packages" },
   { href: "/license", label: "License" },
 ];
 
@@ -58,6 +59,7 @@ const FOOTER: { title: string; links: { href: string; label: string; external?: 
     links: [
       { href: "/", label: "Browse icons" },
       { href: "/docs", label: "Documentation" },
+      { href: "/packages", label: "Packages & tools" },
       { href: "/docs#changelog", label: "Changelog" },
       { href: SITE.supportUrl, label: "Support this", external: true },
     ],

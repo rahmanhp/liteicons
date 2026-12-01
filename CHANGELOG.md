@@ -28,6 +28,7 @@ latest push to `main` (Asia/Jakarta).
   `lite-icons-bundle.zip` (SVG + 512px PNG, README, license). Kept in the browser only, up to 300 icons.
 - Hamburger menu on small screens with every page, so nothing needs a scroll to the footer.
 - "Support this" link to PayPal (paypal.me) in the header, menu and footer.
+- Switching theme is instant, without the color flicker from every element animating at once.
 - Favicon follows the theme: the dark logo on the light theme and the light logo on the dark theme.
 - Anonymous, cookieless page views and Core Web Vitals with Vercel Web Analytics and Speed Insights.
 

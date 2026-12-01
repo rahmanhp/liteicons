@@ -31,6 +31,11 @@
   color-scheme: dark;
 }
 
+/* Header switch point: below 1080px the text links don't fit next to the logo, so they move into the menu. */
+@theme {
+  --breakpoint-nav: 67.5rem;
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);

@@ -153,6 +153,7 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [x] Halaman **/packages**, tombol hero **Get started** / **Explore icons**, link Packages di navbar/menu/footer,
       OG image yang lebih simpel
 - [x] **Plugin Figma** siap (cari, pilih style/ukuran/warna, klik atau drag); aset listing Community di `figma-plugin/assets`
-- [ ] Publish npm: buat token, simpan `NPM_TOKEN`, jalankan workflow (dry run dulu)
-- [ ] Rilis gabungan `dev` → `staging` → `main` (tanggal rilis hari itu)
+- [x] Publish npm 1 Des: `lite-icons@0.0.0` dan `lite-icons-react@0.0.0` (dicek install dari npm)
+- [x] Navbar: teks lengkap mulai 1080px; di bawahnya ikon (tooltip) + menu ☰
+- [x] Rilis 0.0.0 `dev` → `staging` → `main` (tanggal rilis 2026-12-01)
 - [ ] **0.0.1:** publish plugin ke Figma Community dan file Figma Community

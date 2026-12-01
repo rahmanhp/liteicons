@@ -53,16 +53,24 @@ export function DownloadAll() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={open}
-        aria-haspopup="dialog"
-        className="inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg sm:px-3"
-      >
-        <Glyph name="download-simple" size={18} />
-        <span className="hidden sm:inline">Download all</span>
-        <span className="sr-only sm:hidden">Download all icons</span>
-      </button>
+      <span className="group relative inline-flex">
+        <button
+          type="button"
+          onClick={open}
+          aria-haspopup="dialog"
+          className="inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg nav:px-3"
+        >
+          <Glyph name="download-simple" size={18} />
+          <span className="hidden nav:inline">Download all</span>
+          <span className="sr-only nav:hidden">Download all icons</span>
+        </button>
+        <span
+          aria-hidden
+          className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg bg-fg px-2.5 py-1.5 text-[12px] font-medium text-bg opacity-0 shadow-sm transition-opacity md:group-hover:opacity-100 md:group-has-[:focus-visible]:opacity-100 nav:hidden"
+        >
+          Download all
+        </span>
+      </span>
 
       <dialog
         ref={dialog}

@@ -6,7 +6,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 The current version is **0.0.0**. Next: **0.0.1** adds the Figma plugin (after Figma's review) and the Figma
 Community file. The date is the push to `main` (Asia/Jakarta).
 
-## [0.0.0] — Pre-release (in progress) — last updated 2026-11-30
+## [0.0.0] — 2026-12-01
+
+First full release.
 
 ### Added
 
@@ -33,7 +35,8 @@ Community file. The date is the push to `main` (Asia/Jakarta).
 - Private `/stats` page (password, not indexed): anonymous counts of copies, downloads, bundles, Download all and
   searches with no results, stored in Upstash Redis and refreshed live every 15 seconds. Skipped for visitors with
   Do Not Track or Global Privacy Control.
-- Hamburger menu on small screens with every page, so nothing needs a scroll to the footer.
+- Hamburger menu below 1080px with every page, so nothing needs a scroll to the footer; Bundle and Download all
+  become icons with tooltips there.
 - "Support this" link to PayPal (paypal.me) in the header, menu and footer.
 - Switching theme is instant, without the color flicker from every element animating at once.
 - Favicon follows the device color scheme: the dark logo on light systems and the light logo on dark ones.

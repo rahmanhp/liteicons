@@ -78,3 +78,31 @@ test.describe("bundle", () => {
     await expect(dialog).toContainText("Your bundle is empty");
   });
 });
+
+test.describe("header at every width", () => {
+  test.skip(({ isMobile }) => isMobile, "uses its own viewport sizes");
+  for (const width of [768, 900, 1024, 1079, 1080, 1280, 1440]) {
+    test(`fits on one row at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/docs");
+      const row = page.locator("header > div");
+      const box = (await row.boundingBox())!;
+      expect(box.height).toBeLessThanOrEqual(57);
+      const overflow = await row.evaluate((el) => el.scrollWidth - el.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+      const items = await row.locator("nav > *").evaluateAll((els) =>
+        els.filter((e) => e.getBoundingClientRect().width > 0).map((e) => e.getBoundingClientRect().top),
+      );
+      expect(new Set(items.map(Math.round)).size).toBe(1); // nothing wraps to a second line
+      const menu = page.locator('button[aria-controls="mobile-menu"]');
+      const packages = page.getByRole("banner").getByRole("link", { name: "Packages" });
+      if (width < 1080) {
+        await expect(menu).toBeVisible();
+        await expect(packages).toBeHidden();
+      } else {
+        await expect(menu).toBeHidden();
+        await expect(packages).toBeVisible();
+      }
+    });
+  }
+});

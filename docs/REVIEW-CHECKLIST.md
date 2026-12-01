@@ -142,6 +142,7 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [x] Link **Support this** → https://paypal.me/rahmanhape (navbar desktop, menu mobile, footer; catatan di Privacy)
 - [x] **Hamburger menu** di layar kecil (< 768px): Icons, Docs, License, Support this, Changelog, Terms, Privacy
 - [x] **Bundle (add-to-cart)**: tambah icon satu per satu (style + warna masing-masing), unduh `lite-icons-bundle.zip`
+- [x] Bug review user: favicon ikut tema **device** (bukan tema website); tooltip "Dark mode / Light mode" di tombol tema
 - [x] Aturan versi: tetap **0.0.0** sampai semua obyektif masuk; `releaseDate` = tanggal push terakhir ke `main` (WIB)
 - [x] Figma: snapshot diambil ulang (46 frame, tambah kondisi **Bundle** dan **Menu open**); section lama dipindah
       ke page Trash. Komponen baru: **Support Link**, **Bundle Button** (property Count / Show count)

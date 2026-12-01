@@ -50,7 +50,7 @@ export function MobileMenu() {
   const item = "flex h-11 items-center rounded-lg px-3 text-[15px] font-medium transition-colors hover:bg-muted";
 
   return (
-    <div ref={root} className="md:hidden">
+    <div ref={root} className="nav:hidden">
       <button
         ref={toggle}
         type="button"

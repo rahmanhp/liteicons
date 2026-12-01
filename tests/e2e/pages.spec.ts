@@ -61,6 +61,8 @@ test.describe("packages and hero", () => {
     await page.getByRole("link", { name: "Explore icons" }).click();
     await expect(page).toHaveURL(/#icons$/);
     await expect(page.getByRole("searchbox", { name: "Search icons" })).toBeInViewport();
+    // Start again from the top: after scrolling, the sticky header can sit over the hero.
+    await page.goto("/");
     await page.getByRole("link", { name: "Get started" }).click();
     await expect(page).toHaveURL(/\/docs$/);
   });

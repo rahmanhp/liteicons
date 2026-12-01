@@ -264,8 +264,8 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
       <p>Icon requests aren’t open yet. New icons are added in batches and listed in the changelog below.</p>
 
       <h2 id="changelog">Changelog</h2>
-      <h3>0.0.0 — Pre-release · updated {formatReleaseDate(SITE.releaseDate)}</h3>
-      <p>Live and still growing: new features land in 0.0.0 until every planned piece is in.</p>
+      <h3>0.0.0 — {formatReleaseDate(SITE.releaseDate)}</h3>
+      <p>First full release. Next, 0.0.1 brings the Figma plugin.</p>
       <ul>
         <li>
           {ICONS.length.toLocaleString("en-US")} icons in 34 categories and three styles: Solid, Stroke and

@@ -28,7 +28,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="hidden h-9 items-center rounded-lg px-3 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg md:inline-flex"
+              className="hidden h-9 items-center rounded-lg px-3 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg nav:inline-flex"
             >
               {item.label}
             </Link>
@@ -37,7 +37,7 @@ export function SiteHeader() {
             href={SITE.supportUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg md:inline-flex"
+            className="hidden h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg nav:inline-flex"
           >
             <Glyph name="heart" size={16} />
             Support this

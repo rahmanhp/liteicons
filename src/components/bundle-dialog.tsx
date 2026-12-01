@@ -62,25 +62,34 @@ export function BundleButton() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => dialog.current?.showModal()}
-        aria-haspopup="dialog"
-        aria-label={`Bundle, ${count} ${count === 1 ? "icon" : "icons"}`}
-        className="relative inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg sm:px-3"
-      >
-        <Glyph name="shopping-bag" size={18} />
-        <span className="hidden sm:inline">Bundle</span>
-        {count > 0 && (
-          <span
-            aria-hidden
-            data-testid="bundle-count"
-            className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-fg px-1 text-[10px] font-semibold tabular-nums text-inverse sm:static sm:h-5 sm:min-w-5 sm:text-[11px]"
-          >
-            {count}
-          </span>
-        )}
-      </button>
+      {/* Icon-only between 768 and 1080px: a tooltip names it, like the theme button. */}
+      <span className="group relative inline-flex">
+        <button
+          type="button"
+          onClick={() => dialog.current?.showModal()}
+          aria-haspopup="dialog"
+          aria-label={`Bundle, ${count} ${count === 1 ? "icon" : "icons"}`}
+          className="relative inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg nav:px-3"
+        >
+          <Glyph name="shopping-bag" size={18} />
+          <span className="hidden nav:inline">Bundle</span>
+          {count > 0 && (
+            <span
+              aria-hidden
+              data-testid="bundle-count"
+              className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-fg px-1 text-[10px] font-semibold tabular-nums text-inverse nav:static nav:h-5 nav:min-w-5 nav:text-[11px]"
+            >
+              {count}
+            </span>
+          )}
+        </button>
+        <span
+          aria-hidden
+          className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg bg-fg px-2.5 py-1.5 text-[12px] font-medium text-bg opacity-0 shadow-sm transition-opacity md:group-hover:opacity-100 md:group-has-[:focus-visible]:opacity-100 nav:hidden"
+        >
+          Bundle
+        </span>
+      </span>
 
       <dialog
         ref={dialog}

@@ -15,6 +15,7 @@ site and stays small. It works once the site with `/data/icons.json` is live on 
 | `code.js` | Runs inside Figma: places the SVG the panel sends, and handles drag-and-drop. |
 | `ui.html` | The panel: search, style, size, color, grid. Plain HTML, no build step. |
 | `assets/icon.png`, `assets/cover.png` | Community listing images (128 × 128 and 1920 × 1080). Rebuild with `npx tsx scripts/build-plugin-assets.ts`. |
+| `assets/carousel/` | 7 carousel slides (1920 × 1080) for the listing, in order. Rebuild with `node scripts/build-plugin-carousel.mjs . figma-plugin/assets/carousel`. |
 
 ## Try it in Figma (Desktop app)
 
@@ -40,7 +41,7 @@ site and stays small. It works once the site with `/data/icons.json` is live on 
      > Free for personal and commercial use with credit under the Lite Icons License:
      > https://liteicons.vercel.app/license — browse the full set at https://liteicons.vercel.app
    - **Tags:** icons, icon set, svg, ui, stroke, solid, twotone, free
-   - **Icon:** `assets/icon.png` · **Cover:** `assets/cover.png`
+   - **Icon:** `assets/icon.png` · **Cover:** `assets/cover.png` · **Carousel:** `assets/carousel/carousel-01…07.png`, in order
    - **Support contact:** https://liteicons.vercel.app (or an email address you want to show publicly)
    - **Network access:** the reason is already in the manifest (loads the icon library from liteicons.vercel.app).
 3. Submit for review. Figma reviews new Community plugins before they appear (usually a few days).

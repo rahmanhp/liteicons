@@ -6,7 +6,7 @@ test.describe("version, tags and download all", () => {
     const chip = page.getByRole("button", { name: /^v0\.0\.0/ });
     await expect(chip).toBeVisible();
     await chip.click();
-    await expect(page.getByRole("tooltip")).toContainText(/Released/);
+    await expect(page.getByRole("tooltip").filter({ hasText: /Released/ })).toBeVisible();
   });
 
   test("finds icons by search tag", async ({ page }) => {

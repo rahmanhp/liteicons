@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Glyph } from "./glyph";
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
+  const tipId = useId();
 
   useEffect(() => {
     setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
@@ -27,14 +28,27 @@ export function ThemeToggle() {
     setTheme(next);
   };
 
+  const label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+
+  // Tooltip like the version chip's: on hover and keyboard focus (pointer devices). On touch, a tap just switches.
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      className="grid size-9 place-items-center rounded-lg text-fg-muted transition-colors hover:bg-muted hover:text-fg"
-    >
-      <Glyph name={theme === "dark" ? "sun" : "moon"} size={18} />
-    </button>
+    <span className="group relative inline-flex">
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={label}
+        aria-describedby={tipId}
+        className="grid size-9 place-items-center rounded-lg text-fg-muted transition-colors hover:bg-muted hover:text-fg"
+      >
+        <Glyph name={theme === "dark" ? "sun" : "moon"} size={18} />
+      </button>
+      <span
+        id={tipId}
+        role="tooltip"
+        className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg bg-fg px-2.5 py-1.5 text-[12px] font-medium text-bg opacity-0 shadow-sm transition-opacity md:group-hover:opacity-100 md:group-has-[:focus-visible]:opacity-100"
+      >
+        {theme === "dark" ? "Light mode" : "Dark mode"}
+      </span>
+    </span>
   );
 }

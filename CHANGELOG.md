@@ -29,7 +29,8 @@ latest push to `main` (Asia/Jakarta).
 - Hamburger menu on small screens with every page, so nothing needs a scroll to the footer.
 - "Support this" link to PayPal (paypal.me) in the header, menu and footer.
 - Switching theme is instant, without the color flicker from every element animating at once.
-- Favicon follows the theme: the dark logo on the light theme and the light logo on the dark theme.
+- Favicon follows the device color scheme: the dark logo on light systems and the light logo on dark ones.
+- The theme button shows a "Dark mode" / "Light mode" tooltip on hover, like the version chip.
 - Anonymous, cookieless page views and Core Web Vitals with Vercel Web Analytics and Speed Insights.
 
 ### Icon review (30 Nov 2026)

@@ -15,6 +15,8 @@ Community file. The date is the push to `main` (Asia/Jakarta).
 - Code blocks and install commands wrap long lines instead of scrolling sideways.
 - The Open Graph image uses Inter, the site's font.
 - npm packages are published with npm Trusted Publishing instead of a token.
+- CI uses the current GitHub Actions (checkout 7, setup-node 7, cache 6, upload-artifact 7, download-artifact 8).
+  Dependabot groups Actions updates into one monthly pull request, and Vercel skips Dependabot branches.
 
 ## [0.0.0] — 2026-12-01
 

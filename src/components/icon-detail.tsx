@@ -16,6 +16,7 @@ import {
   type IconStyle,
   type StyleData,
 } from "@/lib/icons";
+import { track } from "@/lib/track";
 import { AddToBundle } from "./add-to-bundle";
 import { Glyph } from "./glyph";
 import { IconSvg } from "./icon-svg";
@@ -70,6 +71,7 @@ export function IconDetail({ icon, style, size, color, data, onStyleChange, onSe
   const copy = async (id: string, text: string, label: string) => {
     try {
       await navigator.clipboard.writeText(text);
+      track({ e: id.endsWith("jsx") ? "copy_jsx" : "copy_svg", slug: icon.slug, style });
       setCopied(id);
       onToast(`${label} copied`);
       setTimeout(() => setCopied((c) => (c === id ? null : c)), 1400);
@@ -85,6 +87,7 @@ export function IconDetail({ icon, style, size, color, data, onStyleChange, onSe
       const ink = color || getComputedStyle(document.documentElement).getPropertyValue("--fg").trim() || "#0a0a0a";
       const blob = await svgToPng(toSvg(body, { size: 512, color: ink }), 512);
       downloadBlob(blob, `${icon.slug}-${style}.png`);
+      track({ e: "download_png", slug: icon.slug, style });
       onToast("PNG downloaded");
     } catch {
       onToast("PNG export failed. Try downloading the SVG instead.", "error");
@@ -176,6 +179,7 @@ export function IconDetail({ icon, style, size, color, data, onStyleChange, onSe
             disabled={!body}
             onClick={() => {
               downloadBlob(new Blob([svg], { type: "image/svg+xml" }), `${icon.slug}-${style}.svg`);
+              track({ e: "download_svg", slug: icon.slug, style });
               onToast("SVG downloaded");
             }}
             icon="download-simple"

@@ -22,6 +22,8 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
 - **`search.test.ts`**: every icon has tags, name matches come first, tags match by prefix.
 - **`bundle.test.ts`**: the bundle keeps only valid icons, styles and colors, one entry per icon and style, a
   size cap, file names with the custom color, and the README credit line.
+- **`stats.test.ts`**: event validation, Basic Auth, and the counters against an in-memory Redis (daily totals,
+  top icons, styles, downloads, bundles, missed searches, rate limit).
 - **`release.test.ts`**: release date format and the "Released … ago" text.
 
 ## End-to-end tests — `tests/e2e`
@@ -43,6 +45,8 @@ npm run test:e2e
 - **`menu-bundle.spec.ts`**: Support this links to PayPal (header, mobile menu, footer); the mobile menu opens,
   navigates and closes with Escape; the bundle adds icons with their own style and color, survives a reload, and
   downloads a ZIP whose files and colors are checked.
+- **`stats.spec.ts`**: `/stats` needs the password and is noindex; the tracking endpoint accepts only valid,
+  same-site events; copying an icon sends one.
 - **`favicon.spec.ts`**: the favicon follows the theme, including after a reload in dark mode.
 - **`downloads.spec.ts`**: version chip, search by tag, and the Download all dialog (White left, Black
   right, theme-matching version focused, ZIP reachable).

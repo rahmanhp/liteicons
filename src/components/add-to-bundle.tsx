@@ -2,6 +2,7 @@
 
 import { BUNDLE_MAX, bundle, useBundle } from "@/lib/bundle";
 import type { IconStyle } from "@/lib/icons";
+import { track } from "@/lib/track";
 import { Glyph } from "./glyph";
 
 /**
@@ -37,6 +38,7 @@ export function AddToBundle({
       onToast?.(`Your bundle is full (${BUNDLE_MAX} icons). Download it or remove some icons first.`, "error");
       return;
     }
+    if (state === "add") track({ e: "add_bundle", slug, style });
     onToast?.(state === "update" ? "Bundle color updated" : `Added to bundle (${items.length + 1})`);
   };
 

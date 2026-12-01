@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { STYLES, STYLE_LABEL, downloadBlob, toJsx, toSvg, type IconMeta, type IconStyle } from "@/lib/icons";
+import { track } from "@/lib/track";
 import { AddToBundle } from "./add-to-bundle";
 import { Glyph } from "./glyph";
 import { Segmented } from "./segmented";
@@ -18,6 +19,7 @@ export function IconActions({ icon, bodies }: { icon: IconMeta; bodies: Record<I
   const copy = async (text: string, label: string) => {
     try {
       await navigator.clipboard.writeText(text);
+      track({ e: label === "SVG" ? "copy_svg" : "copy_jsx", slug: icon.slug, style });
       toast.show(`${label} copied`);
     } catch {
       toast.show("Couldn’t access the clipboard. Select the code and copy it manually.", "error");
@@ -52,6 +54,7 @@ export function IconActions({ icon, bodies }: { icon: IconMeta; bodies: Record<I
             type="button"
             onClick={() => {
               downloadBlob(new Blob([svg], { type: "image/svg+xml" }), `${icon.slug}-${style}.svg`);
+              track({ e: "download_svg", slug: icon.slug, style });
               toast.show("SVG downloaded");
             }}
             className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-bg px-4 text-[13px] font-medium hover:border-line-strong"

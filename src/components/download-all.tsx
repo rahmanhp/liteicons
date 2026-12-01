@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ICONS } from "@/lib/icons";
 import { SITE } from "@/lib/site";
+import { track } from "@/lib/track";
 import { Glyph } from "./glyph";
 
 type Variant = "white" | "black";
@@ -95,7 +96,10 @@ export function DownloadAll() {
                   href={info?.[v.id].file ?? `/downloads/lite-icons-v${SITE.version}-${v.id}.zip`}
                   download={FILE_NAME}
                   data-variant={v.id}
-                  onClick={() => setTimeout(() => dialog.current?.close(), 0)}
+                  onClick={() => {
+                    track({ e: "download_all", v: v.id });
+                    setTimeout(() => dialog.current?.close(), 0);
+                  }}
                   className={`flex flex-col items-center gap-1 rounded-xl border px-3 py-3 text-center transition-colors ${
                     primary
                       ? "border-fg bg-fg text-bg hover:opacity-90"

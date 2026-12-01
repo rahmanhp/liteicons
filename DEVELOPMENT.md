@@ -58,3 +58,11 @@ Write commit messages in the imperative ("Add icon page metadata"), one change p
   private stats). New features are added under 0.0.0 in `CHANGELOG.md` and the Docs changelog.
 - `releaseDate` in `src/lib/site.ts` is the date of the **latest push to `main`**, in Asia/Jakarta time. Update it,
   and the "last updated" date in `CHANGELOG.md`, in the commit that is pushed to `main`.
+
+## Private stats (`/stats`)
+
+- Counts are stored in Upstash Redis (Vercel → Storage → `liteicons-stats`), which sets `KV_REST_API_URL` and
+  `KV_REST_API_TOKEN`. Keys are prefixed with the Vercel environment, so preview numbers never mix with production.
+- `/stats` and `/api/stats` use HTTP Basic Auth with `STATS_PASSWORD` (Vercel env, Sensitive). Any user name works.
+  Without `STATS_PASSWORD` both return 404.
+- Events, validation and the Redis layout are documented in `src/lib/stats-events.ts` and `src/lib/stats-server.ts`.

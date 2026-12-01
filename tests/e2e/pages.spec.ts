@@ -45,7 +45,7 @@ test.describe("SEO files", () => {
 });
 
 test.describe("packages and hero", () => {
-  test("lists the npm packages, tools and what's coming", async ({ page }) => {
+  test("lists the npm packages and tools", async ({ page }) => {
     await page.goto("/packages");
     for (const name of ["lite-icons", "lite-icons-react", "Download all", "Bundle", "Figma plugin"]) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
@@ -53,7 +53,10 @@ test.describe("packages and hero", () => {
     await expect(page.getByText("npm install lite-icons-react")).toBeVisible();
     await expect(page.getByRole("link", { name: /^npm/ }).first()).toHaveAttribute("href", "https://www.npmjs.com/package/lite-icons");
     await expect(page.getByRole("link", { name: "Black version" })).toHaveAttribute("href", "/downloads/lite-icons-v0.0.0-black.zip");
-    await expect(page.getByText("Coming in 0.0.1")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Open in Figma Community/ })).toHaveAttribute(
+      "href",
+      "https://www.figma.com/community/plugin/1709631631139769940",
+    );
   });
 
   test("hero buttons lead to the docs and the icons", async ({ page }) => {

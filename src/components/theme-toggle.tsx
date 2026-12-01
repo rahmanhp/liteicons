@@ -12,7 +12,13 @@ export function ThemeToggle() {
 
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
+    // Switch instantly: without this, every element's color transition runs at once and the page flickers.
+    const freeze = document.createElement("style");
+    freeze.textContent = "*,*::before,*::after{transition:none!important}";
+    document.head.appendChild(freeze);
     document.documentElement.dataset.theme = next;
+    void document.body.offsetHeight; // apply the new colors while transitions are off
+    requestAnimationFrame(() => requestAnimationFrame(() => freeze.remove()));
     try {
       localStorage.setItem("theme", next);
     } catch {}

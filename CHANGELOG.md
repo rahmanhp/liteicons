@@ -26,6 +26,8 @@ latest push to `main` (Asia/Jakarta).
   (light) and lightened (dark) to meet contrast, and code blocks are keyboard-focusable.
 - Bundle ("add to cart"): add icons one by one, each in its own style and color, then download them together as
   `lite-icons-bundle.zip` (SVG + 512px PNG, README, license). Kept in the browser only, up to 300 icons.
+- React package on npm, `lite-icons`: `HeartIcon`, `HeartSolidIcon`, `HeartTwotoneIcon` for every icon, per-style
+  entry points, `size`/`color`/`title` props, tree-shakable ESM and CommonJS with TypeScript types.
 - Private `/stats` page (password, not indexed): anonymous counts of copies, downloads, bundles, Download all and
   searches with no results, stored in Upstash Redis and refreshed live every 15 seconds. Skipped for visitors with
   Do Not Track or Global Privacy Control.

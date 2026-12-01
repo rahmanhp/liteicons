@@ -1,0 +1,49 @@
+name: Publish npm package
+
+# Manual only: Actions → "Publish npm package" → Run workflow. Needs the NPM_TOKEN secret (npm granular token
+# with read and write access to the lite-icons package, allowed to bypass 2FA for publishing).
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (build, test and pack, but don't publish)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run icons:data
+      - run: npm test
+      - run: npm run package:build
+      - name: Check the version isn't published yet
+        working-directory: packages/lite-icons
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "::error::$name@$version is already on npm. Bump the version in packages/lite-icons/package.json first."
+            exit 1
+          fi
+      - name: Pack (dry run)
+        if: ${{ inputs.dry_run }}
+        working-directory: packages/lite-icons
+        run: npm publish --dry-run
+      - name: Publish
+        if: ${{ !inputs.dry_run }}
+        working-directory: packages/lite-icons
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

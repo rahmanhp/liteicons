@@ -66,3 +66,13 @@ Write commit messages in the imperative ("Add icon page metadata"), one change p
 - `/stats` and `/api/stats` use HTTP Basic Auth with `STATS_PASSWORD` (Vercel env, Sensitive). Any user name works.
   Without `STATS_PASSWORD` both return 404.
 - Events, validation and the Redis layout are documented in `src/lib/stats-events.ts` and `src/lib/stats-server.ts`.
+
+## npm package (`packages/lite-icons`)
+
+- `npm run package:build` generates `packages/lite-icons/dist` from `icons/` (ESM, CommonJS, types, `icons.json`);
+  `npm run package:pack` shows what would be published. Unit tests build it, render icons, require() it,
+  type-check it and check tree-shaking.
+- Publish from GitHub: Actions → **Publish npm package** → Run workflow. Leave *Dry run* on to check first, then
+  run it again with *Dry run* off. It needs the `NPM_TOKEN` secret.
+- npm never accepts the same version twice: after the first publish, bump `version` in
+  `packages/lite-icons/package.json` before publishing again.

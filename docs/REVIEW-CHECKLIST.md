@@ -43,25 +43,25 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [x] Update konten desain agar sama dengan website terbaru: `color/fg-subtle` → `gray/650` (#6b6b6b, light) dan
       `gray/550` (#888888, dark); komponen baru **Logo**, **Version Chip**, **Download Option** (Default/Primary);
       jumlah icon 1,254 → 1,253 di Search Input, Foundations dan Thumbnail
-- [ ] Page **Design Systems › Foundations**: warna Light/Dark, tipografi Inter, spacing, radius
-  - [ ] Bandingkan dengan Foundations asli di file Rahman HP; paste yang asli kalau mau disertakan
-- [ ] Page **Design Systems › Components**: Button, Search Input, Segment, Segmented Control,
+- [x] Page **Design Systems › Foundations**: warna Light/Dark, tipografi Inter, spacing, radius
+  - [x] Bandingkan dengan Foundations asli di file Rahman HP; paste yang asli kalau mau disertakan
+- [x] Page **Design Systems › Components**: Button, Search Input, Segment, Segmented Control,
       Icon Tile, Category Item, Toast — cek variant dan property
 - [x] Page **Application**: snapshot website v0.0.0 dalam 2 Section — "Lite Icons — Website v0.0.0 — Desktop" dan
       "— Mobile", tema Light + Dark, 40 frame (Home: Default, Icon detail, Download all, No results; Pages: Icon page,
       Docs, License, Terms, Privacy, Not found). Layer bisa diedit (teks, kotak, icon vektor), tidak ada instance.
       Mockup lama (v0.1, 1,254 icon, MIT) dipindah ke page **Trash**
-- [ ] Page **Thumbnail**: set sebagai thumbnail file (klik kanan frame › Set as thumbnail)
+- [ ] Page **Thumbnail**: set sebagai thumbnail file (klik kanan frame › Set as thumbnail) — manual oleh user, opsional
 - [x] Logo: kotak "L" ditetapkan sebagai **logo resmi** (30 Nov). Masih boleh diganti nanti
 
-## 3. Desain website (bandingkan Figma ↔ dev)
+## 3. Desain website (bandingkan Figma ↔ dev) — ✅ direview user 1 Des
 
-- [ ] Hitam-putih, font Inter, tidak ada elemen dekoratif berlebihan
-- [ ] Header: logo, versi, Icons / Docs / License, toggle tema
+- [x] Hitam-putih, font Inter, tidak ada elemen dekoratif berlebihan
+- [x] Header: logo, versi, Icons / Docs / License, toggle tema
   - Versi di header **0.0.0**, logo kotak "L" resmi
-- [ ] Toolbar: search, style, ukuran, warna
-- [ ] Grid icon dan panel detail (desktop) / bottom sheet (mobile)
-- [ ] Dark mode di semua halaman
+- [x] Toolbar: search, style, ukuran, warna
+- [x] Grid icon dan panel detail (desktop) / bottom sheet (mobile)
+- [x] Dark mode di semua halaman
 - [x] **Tambahan (30 Nov):** search tags dari Figma Icon List dipakai untuk pencarian di website
   - `icons/tags.json` (1.253 icon); tags tampil di halaman icon dan jadi `keywords`
 - [x] **Tambahan:** ganti avatar/ikon project di Vercel — sudah diganti user (1 Des)
@@ -88,16 +88,16 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [x] **Tambahan:** Download all — `lite-icons-v0.0.0.zip` (SVG + PNG 512, 3 style), tombol White Version (kiri) /
       Black Version (kanan), versi sesuai tema aktif disorot. ±28 MB per ZIP; kuota transfer Hobby ±100 GB/bulan
 
-## 5. Konten & legal
+## 5. Konten & legal — ✅ direview user 1 Des
 
-- [ ] `/docs` — isi dan contoh kode sudah sesuai
+- [x] `/docs` — isi dan contoh kode sudah sesuai
   - Riwayat versi di `/docs` sekarang **0.0.0 — Pre-release**
-- [ ] `/license` — **keputusan: Lite Icons License** (lisensi sendiri: boleh pakai, ubah, bagikan, termasuk komersial;
+- [x] `/license` — **keputusan: Lite Icons License** (lisensi sendiri: boleh pakai, ubah, bagikan, termasuk komersial;
       wajib credit; ikon tidak boleh dijual ulang atau dibagikan berbayar)
-- [ ] `/terms` — syarat penggunaan website
-- [ ] `/privacy` — tanpa cookie, jadi **tidak perlu cookie banner**. Sudah diperbarui dengan bagian Analytics
+- [x] `/terms` — syarat penggunaan website
+- [x] `/privacy` — tanpa cookie, jadi **tidak perlu cookie banner**. Sudah diperbarui dengan bagian Analytics
       (Vercel Web Analytics + Speed Insights, anonim)
-- [ ] Nama pemegang hak cipta: "Rahman HP" (`src/lib/site.ts`, `LICENSE`)
+- [x] Nama pemegang hak cipta: "Rahman HP" (`src/lib/site.ts`, `LICENSE`)
 
 ## 6. SEO
 
@@ -105,7 +105,7 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [x] `/sitemap.xml` berisi 1.258 URL, `/robots.txt` menunjuk ke sitemap
 - [x] Preview (`dev`, `staging`) otomatis `Disallow: /` supaya tidak terindeks (dicek di liteicons-dev)
 - [x] Gambar share (Open Graph) muncul saat link dibagikan
-- [ ] Daftarkan ke Google Search Console — **harus manual**, langkahnya di `docs/SEO.md`
+- [x] Google Search Console — terverifikasi 1 Des (URL prefix + file HTML), sitemap dikirim; lihat `docs/SEO.md`
   - 30 Nov: user sempat menambah property tipe **Domain** (butuh DNS, tidak bisa untuk `vercel.app`). Hapus,
     lalu pakai **URL prefix** + metode **HTML tag** setelah `main` live
 
@@ -127,8 +127,6 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [x] Alur push: tiap task → `dev`; `staging` hanya setelah satu batch selesai; `main` saat rilis
 - [x] Storage deployment: halaman icon diperkecil (263 → 169 MB per build); retention diset user
       (canceled/errored/preview 1 hari, production 1 minggu)
-- [ ] Pembersih preview harian (GitHub Action, sisakan 1 deploy terakhir per branch) — menunggu secret
-      `VERCEL_TOKEN` dari user
 - [x] Update branch `main` dari `staging` (fast-forward, CI hijau dulu di `dev`)
 - [x] `liteicons.vercel.app` menampilkan versi baru setelah `main` di-update
 - [x] Domain lama `login-lowfi.vercel.app` — sudah tidak terpasang di project (cuma alias deployment lama
@@ -138,3 +136,11 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [x] ~~Branch protection di GitHub untuk `main`~~ — tidak tersedia untuk repo private di GitHub Free (perlu Pro).
       Pengganti: CI jalan di setiap push, dan `main` hanya di-update setelah CI `dev` hijau
 - [x] Rilis publik pertama sebagai **v0.0.0** (`releaseDate` 2026-11-30). Versi berikutnya ditentukan user (update `package.json`, `src/lib/site.ts`, `/docs`, `CHANGELOG.md`)
+
+## Setelah review (1 Des)
+
+- [x] Link **Support this** → https://paypal.me/rahmanhape (navbar desktop, menu mobile, footer; catatan di Privacy)
+- [x] **Hamburger menu** di layar kecil (< 768px): Icons, Docs, License, Support this, Changelog, Terms, Privacy
+- [x] **Bundle (add-to-cart)**: tambah icon satu per satu (style + warna masing-masing), unduh `lite-icons-bundle.zip`
+- [x] Aturan versi: tetap **0.0.0** sampai semua obyektif masuk; `releaseDate` = tanggal push terakhir ke `main` (WIB)
+- [ ] Obyektif lain (package front-end, plugin Figma, `/stats`) — menunggu akun/registrasi dari user

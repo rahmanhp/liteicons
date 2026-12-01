@@ -16,6 +16,7 @@ import {
   type IconStyle,
   type StyleData,
 } from "@/lib/icons";
+import { AddToBundle } from "./add-to-bundle";
 import { Glyph } from "./glyph";
 import { IconSvg } from "./icon-svg";
 import { Segmented } from "./segmented";
@@ -185,6 +186,7 @@ export function IconDetail({ icon, style, size, color, data, onStyleChange, onSe
             PNG 512
           </ActionButton>
         </div>
+        <AddToBundle slug={icon.slug} style={style} color={color} onToast={onToast} className="mt-2 w-full" />
 
         {/* Code */}
         <div className="mt-6 overflow-hidden rounded-xl border border-line">

@@ -51,3 +51,10 @@ npm run build && npm run test:e2e
 ```
 
 Write commit messages in the imperative ("Add icon page metadata"), one change per commit.
+
+## Version and release date
+
+- The version stays **0.0.0** until every planned objective is in (bundle, front-end packages, Figma plugin,
+  private stats). New features are added under 0.0.0 in `CHANGELOG.md` and the Docs changelog.
+- `releaseDate` in `src/lib/site.ts` is the date of the **latest push to `main`**, in Asia/Jakarta time. Update it,
+  and the "last updated" date in `CHANGELOG.md`, in the commit that is pushed to `main`.

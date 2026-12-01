@@ -84,6 +84,13 @@ body {
   }
 }
 
+@keyframes menu-in {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+
 @keyframes sheet-in {
   from {
     transform: translateY(24px);

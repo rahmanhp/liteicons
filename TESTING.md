@@ -20,6 +20,8 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
   1.5px padding, and Solid, Stroke and Twotone of one icon stay within 1px of each other. It caught the
   Solid Spray Bottle losing its spray dots (they were white in Figma, so they became cut-outs).
 - **`search.test.ts`**: every icon has tags, name matches come first, tags match by prefix.
+- **`bundle.test.ts`**: the bundle keeps only valid icons, styles and colors, one entry per icon and style, a
+  size cap, file names with the custom color, and the README credit line.
 - **`release.test.ts`**: release date format and the "Released … ago" text.
 
 ## End-to-end tests — `tests/e2e`
@@ -37,7 +39,10 @@ npm run test:e2e
 - **`pages.spec.ts`**: icon pages (title, canonical URL, JSON-LD), 404 for unknown icons, docs and legal
   pages, sitemap size and robots.txt.
 - **`a11y.spec.ts`**: axe-core checks for WCAG 2.1 A/AA on every page type (home, detail panel, icon page,
-  docs, legal pages, 404) in light and dark.
+  docs, legal pages, 404) in light and dark, plus the open mobile menu and the bundle dialog.
+- **`menu-bundle.spec.ts`**: Support this links to PayPal (header, mobile menu, footer); the mobile menu opens,
+  navigates and closes with Escape; the bundle adds icons with their own style and color, survives a reload, and
+  downloads a ZIP whose files and colors are checked.
 - **`favicon.spec.ts`**: the favicon follows the theme, including after a reload in dark mode.
 - **`downloads.spec.ts`**: version chip, search by tag, and the Download all dialog (White left, Black
   right, theme-matching version focused, ZIP reachable).

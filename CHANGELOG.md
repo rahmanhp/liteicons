@@ -3,11 +3,11 @@
 All notable changes to Lite Icons. The format follows [Keep a Changelog](https://keepachangelog.com/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-The current version is **0.0.0**, the first public release. Later version numbers are decided per release.
+The current version is **0.0.0**, a pre-release that is live and still growing: every planned objective (bundle,
+front-end packages, Figma plugin, private stats) ships inside 0.0.0 before the version moves on. The date is the
+latest push to `main` (Asia/Jakarta).
 
-## [0.0.0] — 2026-11-30
-
-First public release.
+## [0.0.0] — Pre-release (in progress) — last updated 2026-11-30
 
 ### Added
 
@@ -24,6 +24,10 @@ First public release.
 - Version chip next to the logo with the release date ("Released 2 days ago").
 - Automated icon geometry audit and WCAG 2.1 AA accessibility checks in CI. Secondary text color darkened
   (light) and lightened (dark) to meet contrast, and code blocks are keyboard-focusable.
+- Bundle ("add to cart"): add icons one by one, each in its own style and color, then download them together as
+  `lite-icons-bundle.zip` (SVG + 512px PNG, README, license). Kept in the browser only, up to 300 icons.
+- Hamburger menu on small screens with every page, so nothing needs a scroll to the footer.
+- "Support this" link to PayPal (paypal.me) in the header, menu and footer.
 - Favicon follows the theme: the dark logo on the light theme and the light logo on the dark theme.
 - Anonymous, cookieless page views and Core Web Vitals with Vercel Web Analytics and Speed Insights.
 

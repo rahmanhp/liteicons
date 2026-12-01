@@ -26,6 +26,9 @@ latest push to `main` (Asia/Jakarta).
   (light) and lightened (dark) to meet contrast, and code blocks are keyboard-focusable.
 - Bundle ("add to cart"): add icons one by one, each in its own style and color, then download them together as
   `lite-icons-bundle.zip` (SVG + 512px PNG, README, license). Kept in the browser only, up to 300 icons.
+- Private `/stats` page (password, not indexed): anonymous counts of copies, downloads, bundles, Download all and
+  searches with no results, stored in Upstash Redis and refreshed live every 15 seconds. Skipped for visitors with
+  Do Not Track or Global Privacy Control.
 - Hamburger menu on small screens with every page, so nothing needs a scroll to the footer.
 - "Support this" link to PayPal (paypal.me) in the header, menu and footer.
 - Switching theme is instant, without the color flicker from every element animating at once.

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { bundle, useBundle } from "@/lib/bundle";
 import { ICON_BY_SLUG, STYLE_LABEL, loadStyle, type IconStyle, type StyleData } from "@/lib/icons";
+import { track } from "@/lib/track";
 import { Glyph } from "./glyph";
 import { IconSvg } from "./icon-svg";
 
@@ -51,6 +52,7 @@ export function BundleButton() {
     try {
       const { downloadBundle } = await import("@/lib/bundle-zip");
       await downloadBundle(items, inkForAuto(), (done, total) => setBusy(`Preparing ${done}/${total}…`));
+      track({ e: "bundle_download", n: items.length });
     } catch {
       setError("The ZIP couldn’t be created. Check your connection and try again.");
     } finally {

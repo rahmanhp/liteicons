@@ -13,6 +13,8 @@ import {
   type StyleData,
 } from "@/lib/icons";
 import { createIconSearch } from "@/lib/search";
+import { normalizeQuery } from "@/lib/stats-events";
+import { track } from "@/lib/track";
 import { Glyph } from "./glyph";
 import { IconSvg } from "./icon-svg";
 import { IconDetail } from "./icon-detail";
@@ -100,6 +102,18 @@ export function IconBrowser() {
     const base = q ? searchIcons(q) : ICONS;
     return category ? base.filter((i) => i.category === category) : base;
   }, [deferredQuery, category]);
+
+  // Count searches that find nothing (ideas for new icons): once per query, after typing pauses.
+  const missed = useRef(new Set<string>());
+  useEffect(() => {
+    const q = normalizeQuery(deferredQuery);
+    if (results.length > 0 || category || q.length < 2 || missed.current.has(q)) return;
+    const t = setTimeout(() => {
+      missed.current.add(q);
+      track({ e: "search_miss", q });
+    }, 1500);
+    return () => clearTimeout(t);
+  }, [deferredQuery, results.length, category]);
 
   const grouped = !deferredQuery.trim() && !category;
   const sections = useMemo(() => {

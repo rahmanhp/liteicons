@@ -15,6 +15,8 @@ export default defineConfig({
   ],
   webServer: {
     command: `npm run start -- -p ${PORT}`,
+    // A test password for /stats; Upstash isn't configured in tests, so nothing is stored.
+    env: { STATS_PASSWORD: "e2e-stats-password" },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

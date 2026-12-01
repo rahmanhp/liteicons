@@ -12,11 +12,12 @@ export default function PrivacyPage() {
     <ProsePage
       eyebrow="Legal"
       title="Privacy & cookies"
-      intro={<p>Lite Icons uses no cookies and no advertising trackers, and it has no accounts. It counts anonymous page views and measures page speed so we can improve the site. You don’t need to accept anything to use it.</p>}
+      intro={<p>Lite Icons uses no cookies and no advertising trackers, and it has no accounts. It counts anonymous page views, page speed and icon actions so we can improve the site. You don’t need to accept anything to use it.</p>}
       updated="December 1, 2026"
       toc={[
         { id: "data", label: "What we collect" },
         { id: "analytics", label: "Analytics" },
+        { id: "counts", label: "Usage counts" },
         { id: "cookies", label: "Cookies & storage" },
         { id: "hosting", label: "Hosting" },
         { id: "support", label: "Support link" },
@@ -26,9 +27,9 @@ export default function PrivacyPage() {
     >
       <h2 id="data">What we collect</h2>
       <p>
-        Nothing that identifies you. The site has no sign-up and no forms. Searches, filters and copied icons stay in
-        your browser and are never sent to us. We only collect anonymous, aggregated statistics about page views and
-        page speed, described below.
+        Nothing that identifies you. The site has no sign-up and no forms. Your searches, filters and bundle stay in
+        your browser. We only keep anonymous totals: page views and page speed, and counts of icon actions (for
+        example “Heart was copied 12 times”), all described below.
       </p>
 
       <h2 id="analytics">Analytics</h2>
@@ -39,6 +40,20 @@ export default function PrivacyPage() {
         visit, the referring site, your country, and your browser, operating system and device type. Visitors are
         counted with a hash of the request that changes every day, so you can’t be recognized later and no profile is
         built. We only see totals.
+      </p>
+
+      <h2 id="counts">Usage counts</h2>
+      <p>
+        To learn which icons are useful, the site counts a few actions: copying or downloading an icon, adding it to a
+        bundle, downloading a bundle or <em>Download all</em>, and searches that found no icon. Each count only holds
+        the icon, its style, the Download all version, the bundle size or the search words (lowercased, at most 40
+        characters). Nothing about you is stored: no cookie, no ID, no account.
+      </p>
+      <p>
+        Your IP address is used for a moment, scrambled with a daily value, only to stop floods of fake counts, and
+        that check is erased after two minutes. The counts are stored with{" "}
+        <a href="https://upstash.com/trust/privacy.pdf">Upstash</a> (Redis) and only the site author can see them. If
+        your browser sends <strong>Do Not Track</strong> or <strong>Global Privacy Control</strong>, nothing is counted.
       </p>
 
       <h2 id="cookies">Cookies & storage</h2>

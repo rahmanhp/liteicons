@@ -13,8 +13,10 @@ export function ThemeToggle() {
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
     // Switch instantly: without this, every element's color transition runs at once and the page flickers.
+    // Off-screen sections use content-visibility:auto and would only restyle (and animate) later, while
+    // scrolling, so they are made visible for the switch too.
     const freeze = document.createElement("style");
-    freeze.textContent = "*,*::before,*::after{transition:none!important}";
+    freeze.textContent = "*,*::before,*::after{transition:none!important;content-visibility:visible!important}";
     document.head.appendChild(freeze);
     document.documentElement.dataset.theme = next;
     void document.body.offsetHeight; // apply the new colors while transitions are off

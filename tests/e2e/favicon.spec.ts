@@ -28,6 +28,9 @@ test("switching theme is instant, without color transitions", async ({ page }) =
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: /Switch to (dark|light) theme/ }).first().click();
-  const running = await page.evaluate(() => new Promise<number>((r) => setTimeout(() => r(document.getAnimations().length), 60)));
+  // Count only CSS transitions: loading placeholders pulse with a CSS animation while the grid loads.
+  const running = await page.evaluate(
+    () => new Promise<number>((r) => setTimeout(() => r(document.getAnimations().filter((a) => a instanceof CSSTransition).length), 60)),
+  );
   expect(running).toBe(0);
 });

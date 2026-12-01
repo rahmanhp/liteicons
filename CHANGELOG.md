@@ -17,6 +17,8 @@ Community file. The date is the push to `main` (Asia/Jakarta).
 - npm packages are published with npm Trusted Publishing instead of a token.
 - CI uses the current GitHub Actions (checkout 7, setup-node 7, cache 6, upload-artifact 7, download-artifact 8).
   Dependabot groups Actions updates into one monthly pull request, and Vercel skips Dependabot branches.
+- Dependencies: React 19.3.1, Playwright 1.65.1, fflate 0.8.3. Dependabot no longer proposes major upgrades;
+  those (Next.js 16, TypeScript 7, Vitest 5) are planned separately.
 
 ## [0.0.0] — 2026-12-01
 

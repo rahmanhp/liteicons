@@ -6,24 +6,24 @@ import { createElement, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 import { beforeAll, describe, expect, it } from "vitest";
-import { buildPackage, componentBase, parseBody } from "../../scripts/build-package";
+import { buildCore, buildReact, componentBase, coreName, parseBody } from "../../scripts/build-package";
 
 // Built inside node_modules so the generated files resolve "react" like a real install.
-const pkg = path.resolve(__dirname, "../../node_modules/.cache/lite-icons-test");
+const pkg = path.resolve(__dirname, "../../node_modules/.cache/lite-icons-react-test");
 const dist = path.join(pkg, "dist");
 const root = path.resolve(__dirname, "../..");
 type Mod = Record<string, (props?: object) => unknown>;
 let esm: Mod;
 
 beforeAll(async () => {
-  buildPackage(dist);
+  buildReact(dist);
   esm = await import(pathToFileURL(path.join(dist, "index.js")).href);
 }, 120_000);
 
 const render = (name: string, props: object = {}) => renderToStaticMarkup(createElement(esm[name] as never, props));
 const paths = (svg: string) => [...svg.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
 
-describe("npm package lite-icons", () => {
+describe("npm package lite-icons-react", () => {
   it("parses the icon SVG into React-ready nodes", () => {
     expect(parseBody('<path d="M0 0" fill-rule="evenodd"/><g mask="url(#a)"><path d="M1 1"/></g>')).toEqual([
       ["path", { d: "M0 0", fillRule: "evenodd" }],
@@ -121,5 +121,90 @@ describe("npm package tree-shaking", () => {
     const code = out.outputFiles[0].text;
     expect(code.length).toBeLessThan(8_000); // the whole library is about 4.7 MB of source
     expect(code).not.toContain("AudioDescription");
+  });
+});
+
+describe("npm package lite-icons (core)", () => {
+  const corePkg = path.resolve(__dirname, "../../node_modules/.cache/lite-icons-core-test");
+  const coreDist = path.join(corePkg, "dist");
+  type Core = Record<string, string> & { toSvg: (icon: string, o?: object) => string };
+  let core: Core;
+
+  beforeAll(async () => {
+    buildCore(coreDist);
+    core = await import(pathToFileURL(path.join(coreDist, "index.js")).href);
+  }, 120_000);
+
+  it("names icons safely for JavaScript", () => {
+    expect(coreName("arrow-right")).toBe("arrowRight");
+    expect(coreName("3d-box")).toBe("icon3dBox");
+    expect(core.newIcon).toBeDefined(); // "new" is a reserved word; the suffix keeps it usable
+    const names = Object.keys(core).filter((k) => k.endsWith("Icon"));
+    expect(names).toHaveLength(1253 * 3);
+  });
+
+  it("turns icon data into the website's SVG", () => {
+    for (const [name, style] of [
+      ["heartIcon", "stroke"],
+      ["heartSolidIcon", "solid"],
+      ["heartTwotoneIcon", "twotone"],
+    ] as const) {
+      const source = fs.readFileSync(path.join(root, "icons", style, "heart.svg"), "utf8");
+      expect(paths(core.toSvg(core[name]))).toEqual(paths(source));
+    }
+  });
+
+  it("handles size, color, title, class and escaping", () => {
+    const plain = core.toSvg(core.heartIcon);
+    expect(plain).toContain('width="24"');
+    expect(plain).toContain('fill="currentColor"');
+    expect(plain).toContain('aria-hidden="true"');
+    const titled = core.toSvg(core.heartIcon, { size: 32, color: "#e11d48", title: 'Say "hi" <3', className: "a b" });
+    expect(titled).toContain('role="img"');
+    expect(titled).toContain("<title>Say &quot;hi&quot; &lt;3</title>");
+    expect(titled).toContain('class="a b"');
+    expect(titled).toContain('width="32"');
+  });
+
+  it("gives every call its own mask ids", () => {
+    const html = core.toSvg(core.smileySolidIcon) + core.toSvg(core.smileySolidIcon);
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(ids).size).toBe(2);
+    for (const id of ids) expect(html).toContain(`url(#${id})`);
+  });
+
+  it("works with require(), per-style entries and TypeScript", () => {
+    const req = createRequire(path.join(coreDist, "x.cjs"));
+    expect(req("./index.cjs").toSvg(req("./solid.cjs").heartIcon)).toContain("<svg");
+    const file = path.join(corePkg, "usage.ts");
+    fs.writeFileSync(
+      file,
+      `import { heartIcon, toSvg, createSvgElement, type ToSvgOptions } from "./dist/index.js";
+const o: ToSvgOptions = { size: 20, title: "Like" };
+export const s: string = toSvg(heartIcon, o);
+export const make = () => createSvgElement(heartIcon).setAttribute("data-x", "1");
+// @ts-expect-error wrong option
+toSvg(heartIcon, { sizes: 2 });
+`,
+    );
+    const program = ts.createProgram([file], {
+      strict: true,
+      noEmit: true,
+      module: ts.ModuleKind.ESNext,
+      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      target: ts.ScriptTarget.ES2020,
+      lib: ["lib.es2020.d.ts", "lib.dom.d.ts"],
+      skipLibCheck: true,
+      types: [],
+    });
+    expect(ts.getPreEmitDiagnostics(program).map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n"))).toEqual([]);
+  });
+
+  it("bundles only the icons you import", async () => {
+    const { build } = await import("esbuild");
+    const entry = path.join(corePkg, "entry.js");
+    fs.writeFileSync(entry, 'export { heartIcon, toSvg } from "./dist/index.js";\n');
+    const out = await build({ entryPoints: [entry], bundle: true, write: false, format: "esm", minify: true });
+    expect(out.outputFiles[0].text.length).toBeLessThan(4_000);
   });
 });

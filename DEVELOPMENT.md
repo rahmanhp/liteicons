@@ -54,8 +54,11 @@ Write commit messages in the imperative ("Add icon page metadata"), one change p
 
 ## Version and release date
 
-- The version stays **0.0.0** until every planned objective is in (bundle, front-end packages, Figma plugin,
-  private stats). New features are added under 0.0.0 in `CHANGELOG.md` and the Docs changelog.
+- **0.0.0** is the first full release: the website with bundle, packages page and private stats, plus the npm
+  packages `lite-icons` and `lite-icons-react`. **0.0.1** adds the Figma plugin (after Figma's review) and the
+  Figma Community file. Each later release bumps the version.
+- When releasing a new version, update together: `version` in `package.json`, `src/lib/site.ts`,
+  `packages/*/package.json`, the `CHANGELOG.md` entry and the Docs changelog.
 - `releaseDate` in `src/lib/site.ts` is the date of the **latest push to `main`**, in Asia/Jakarta time. Update it,
   and the "last updated" date in `CHANGELOG.md`, in the commit that is pushed to `main`.
 
@@ -67,15 +70,15 @@ Write commit messages in the imperative ("Add icon page metadata"), one change p
   Without `STATS_PASSWORD` both return 404.
 - Events, validation and the Redis layout are documented in `src/lib/stats-events.ts` and `src/lib/stats-server.ts`.
 
-## npm package (`packages/lite-icons`)
+## npm packages (`packages/lite-icons`, `packages/lite-icons-react`)
 
-- `npm run package:build` generates `packages/lite-icons/dist` from `icons/` (ESM, CommonJS, types, `icons.json`);
-  `npm run package:pack` shows what would be published. Unit tests build it, render icons, require() it,
-  type-check it and check tree-shaking.
-- Publish from GitHub: Actions → **Publish npm package** → Run workflow. Leave *Dry run* on to check first, then
-  run it again with *Dry run* off. It needs the `NPM_TOKEN` secret.
-- npm never accepts the same version twice: after the first publish, bump `version` in
-  `packages/lite-icons/package.json` before publishing again.
+- `npm run package:build` generates both `dist` folders from `icons/` (ESM, CommonJS, types, `icons.json`);
+  `npm run package:pack` shows what would be published. Unit tests build both, render, require(), type-check and
+  check tree-shaking.
+- Publish from GitHub: Actions → **Publish npm packages** → Run workflow. Leave *Dry run* on to check first, then
+  run it again with *Dry run* off. It needs the `NPM_TOKEN` secret and publishes `lite-icons`, then
+  `lite-icons-react`.
+- npm never accepts the same version twice: bump `version` in both `package.json` files before publishing again.
 
 ## Figma plugin (`figma-plugin/`)
 

@@ -24,8 +24,9 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
   size cap, file names with the custom color, and the README credit line.
 - **`stats.test.ts`**: event validation, Basic Auth, and the counters against an in-memory Redis (daily totals,
   top icons, styles, downloads, bundles, missed searches, rate limit).
-- **`package.test.ts`**: builds the npm package, renders icons with React (same paths as the website, unique mask
-  ids, props), loads it with `require()`, type-checks a TypeScript usage file, and checks tree-shaking.
+- **`package.test.ts`**: builds both npm packages; `lite-icons-react` renders icons with React (same paths as the website, unique mask
+  ids, props), loads it with `require()`, type-checks a TypeScript usage file, and checks tree-shaking; `lite-icons` checks `toSvg` output, escaping,
+  unique mask ids, require(), types and tree-shaking.
 - **`release.test.ts`**: release date format and the "Released … ago" text.
 
 ## End-to-end tests — `tests/e2e`

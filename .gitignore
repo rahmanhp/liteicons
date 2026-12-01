@@ -49,3 +49,7 @@ next-env.d.ts
 # test output
 /test-results
 /playwright-report
+
+# npm package build output
+/packages/lite-icons/dist
+/packages/lite-icons/LICENSE

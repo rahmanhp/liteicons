@@ -115,8 +115,28 @@ export default function DocsPage() {
 
       <h2 id="react">Using React</h2>
       <p>
-        <strong>Copy JSX</strong> gives you a self-contained component. Paste it into a file, export it, and use it like
-        any other component:
+        Install the <a href="https://www.npmjs.com/package/lite-icons">lite-icons</a> package. Each icon comes in three
+        components: <code>HeartIcon</code> (Stroke), <code>HeartSolidIcon</code> and <code>HeartTwotoneIcon</code>.
+      </p>
+      <pre tabIndex={0}>
+        <code>{`npm install lite-icons`}</code>
+      </pre>
+      <pre tabIndex={0}>
+        <code>{`import { HeartIcon, StarSolidIcon } from "lite-icons";
+
+<button aria-label="Like">
+  <HeartIcon size={20} className="text-red-600" />
+</button>
+<StarSolidIcon title="Favorite" color="#f59e0b" />`}</code>
+      </pre>
+      <p>
+        Props: <code>size</code> (default 24), <code>color</code> (default <code>currentColor</code>), <code>title</code>{" "}
+        (makes the icon an accessible image), plus any SVG attribute. Only the icons you import end up in your bundle.
+        One style per import path also works: <code>import {"{ HeartIcon }"} from &quot;lite-icons/solid&quot;</code>.
+      </p>
+      <p>
+        Prefer no dependency? <strong>Copy JSX</strong> gives you a self-contained component. Paste it into a file,
+        export it, and use it like any other component:
       </p>
       <pre tabIndex={0}>
         <code>{`import { HeartIcon } from "./icons/heart";
@@ -127,8 +147,7 @@ export default function DocsPage() {
       </pre>
       <p>
         The component spreads extra props onto the <code>&lt;svg&gt;</code>, so <code>className</code>,{" "}
-        <code>style</code>, <code>aria-*</code> and event handlers all work. An npm package is planned; until then,
-        copy only the icons you use.
+        <code>style</code>, <code>aria-*</code> and event handlers all work.
       </p>
 
       <h2 id="size-color">Size & color</h2>
@@ -240,6 +259,9 @@ export default function DocsPage() {
         <li>Download all: every icon as SVG and 512px PNG in one ZIP, in a white and a black version.</li>
         <li>Bundle: pick icons one by one, each in its own style and color, and download them as one ZIP.</li>
         <li>Menu on small screens, and a Support this link.</li>
+        <li>
+          React package on npm: <code>npm install lite-icons</code>.
+        </li>
       </ul>
     </ProsePage>
   );

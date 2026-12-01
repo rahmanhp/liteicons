@@ -66,14 +66,12 @@ const TOOLS: Card[] = [
       { label: "Browse icons", href: "/" },
     ],
   },
-];
-
-const SOON: Card[] = [
   {
     icon: "bezier-curve",
     name: "Figma plugin",
-    badge: "Coming in 0.0.1",
+    badge: "Figma · FigJam",
     description: "Search Lite Icons inside Figma and FigJam, pick a style, size and color, and click or drag to insert editable vectors.",
+    links: [{ label: "Open in Figma Community", href: SITE.figmaPluginUrl, primary: true, external: true }],
   },
 ];
 
@@ -91,14 +89,13 @@ export default function PackagesPage() {
 
         <Section title="npm packages" cards={PACKAGES} />
         <Section title="Tools & downloads" cards={TOOLS} />
-        <Section title="Coming soon" cards={SOON} muted />
       </main>
       <SiteFooter />
     </div>
   );
 }
 
-function Section({ title, cards, muted }: { title: string; cards: Card[]; muted?: boolean }) {
+function Section({ title, cards }: { title: string; cards: Card[] }) {
   return (
     <section className="mt-12" aria-labelledby={`h-${title}`}>
       <h2 id={`h-${title}`} className="text-[18px] font-semibold tracking-[-0.01em]">
@@ -106,7 +103,7 @@ function Section({ title, cards, muted }: { title: string; cards: Card[]; muted?
       </h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((c) => (
-          <li key={c.name} className={`flex flex-col rounded-2xl border border-line p-5 ${muted ? "bg-surface" : ""}`}>
+          <li key={c.name} className="flex flex-col rounded-2xl border border-line p-5">
             <div className="flex items-start justify-between gap-3">
               <span className="grid size-11 place-items-center rounded-xl border border-line bg-bg">
                 <span
@@ -136,7 +133,9 @@ function Section({ title, cards, muted }: { title: string; cards: Card[]; muted?
                       href={l.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-9 items-center rounded-lg border border-line px-3 text-[13px] font-medium transition-colors hover:border-line-strong hover:bg-surface"
+                      className={`inline-flex h-9 items-center rounded-lg px-3 text-[13px] font-medium transition-colors ${
+                        l.primary ? "bg-fg text-inverse hover:opacity-90" : "border border-line hover:border-line-strong hover:bg-surface"
+                      }`}
                     >
                       {l.label}
                       <span className="sr-only"> (opens in a new tab)</span>

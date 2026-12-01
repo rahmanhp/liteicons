@@ -8,6 +8,11 @@ Community file. The date is the push to `main` (Asia/Jakarta).
 
 ## [Unreleased] — 0.0.1
 
+### Added
+
+- Figma plugin on Figma Community: search the icons in Figma and FigJam, pick a style, size and color, and click
+  or drag to insert. Listed on `/packages` with a link to its Community page.
+
 ### Changed
 
 - Tooltips are centered on their button and slide inward near the edge of the screen (8px gap), moving above

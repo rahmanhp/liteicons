@@ -9,5 +9,7 @@ export const SITE = {
     "1,253 free SVG icons in Solid, Stroke and Twotone, drawn on a 24px grid. Search, customize size and color, and copy as SVG or React.",
   /** "Support this" link (PayPal.me, so no email address is published). */
   supportUrl: "https://paypal.me/rahmanhape",
+  /** The Lite Icons plugin on Figma Community. */
+  figmaPluginUrl: "https://www.figma.com/community/plugin/1709631631139769940",
   contactEmail: null as string | null,
 } as const;

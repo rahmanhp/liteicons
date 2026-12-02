@@ -329,7 +329,33 @@ import { LiteIconComponent, heartIcon } from "lite-icons-angular";
       <p>Icon requests aren’t open yet. New icons are added in batches and listed in the changelog below.</p>
 
       <h2 id="changelog">Changelog</h2>
-      <h3>0.0.0 — {formatReleaseDate(SITE.releaseDate)}</h3>
+      <h3>
+        {SITE.version} — {formatReleaseDate(SITE.releaseDate)}
+      </h3>
+      <p>The Figma plugin and Figma file, and packages for more frameworks.</p>
+      <ul>
+        <li>
+          Figma plugin: search the icons in Figma and FigJam and click or drag to insert.{" "}
+          <a href={SITE.figmaPluginUrl} target="_blank" rel="noopener noreferrer">
+            Get it on Figma Community
+          </a>
+          .
+        </li>
+        <li>
+          Figma file: every icon as a component with a Style variant.{" "}
+          <a href={SITE.figmaFileUrl} target="_blank" rel="noopener noreferrer">
+            Duplicate it on Figma Community
+          </a>
+          .
+        </li>
+        <li>
+          New npm packages: <code>lite-icons-vue</code>, <code>lite-icons-svelte</code>, <code>lite-icons-astro</code>,{" "}
+          <code>lite-icons-react-native</code> and <code>lite-icons-angular</code>.
+        </li>
+        <li>Tooltips stay on screen near the edges, and code blocks wrap instead of scrolling sideways.</li>
+        <li>The share image uses Inter, and the Support link has a shorter label.</li>
+      </ul>
+      <h3>0.0.0 — {formatReleaseDate("2026-12-01")}</h3>
       <p>First full release. Next, 0.0.1 brings the Figma plugin.</p>
       <ul>
         <li>

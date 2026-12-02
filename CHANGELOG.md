@@ -3,8 +3,8 @@
 All notable changes to Lite Icons. The format follows [Keep a Changelog](https://keepachangelog.com/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-The current version is **0.0.0**. Next: **0.0.1** adds the Figma plugin (after Figma's review) and the Figma
-Community file. The date is the push to `main` (Asia/Jakarta).
+The current version is **0.0.0**; **0.0.1** (below) is ready on `dev` and is released once Figma approves the plugin.
+The date is the push to `main` (Asia/Jakarta).
 
 ## [Unreleased] — 0.0.1
 

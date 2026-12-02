@@ -2,7 +2,7 @@ export const SITE = {
   name: "Lite Icons",
   url: "https://liteicons.vercel.app",
   author: "Rahman HP",
-  version: "0.0.0",
+  version: "0.0.1",
   /** Date of the latest push to `main` (YYYY-MM-DD, Asia/Jakarta). Updated on every push to `main`; see DEVELOPMENT.md. */
   releaseDate: "2026-12-01",
   description:

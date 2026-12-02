@@ -47,10 +47,11 @@ test.describe("SEO files", () => {
 test.describe("packages and hero", () => {
   test("lists the npm packages and tools", async ({ page }) => {
     await page.goto("/packages");
-    for (const name of ["lite-icons", "lite-icons-react", "Download all", "Bundle", "Figma plugin", "Figma file"]) {
+    for (const name of ["lite-icons", "lite-icons-react", "lite-icons-vue", "lite-icons-svelte", "lite-icons-astro", "lite-icons-react-native", "lite-icons-angular", "Download all", "Bundle", "Figma plugin", "Figma file"]) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }
-    await expect(page.getByText("npm install lite-icons-react")).toBeVisible();
+    await expect(page.getByText("npm install lite-icons-react", { exact: true })).toBeVisible();
+    await expect(page.getByText("npm install lite-icons-react-native react-native-svg", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /^npm/ }).first()).toHaveAttribute("href", "https://www.npmjs.com/package/lite-icons");
     await expect(page.getByRole("link", { name: "Black version" })).toHaveAttribute("href", "/downloads/lite-icons-v0.0.0-black.zip");
     await expect(page.getByRole("link", { name: /Open in Figma Community/ })).toHaveAttribute(
@@ -66,11 +67,12 @@ test.describe("packages and hero", () => {
   test("hero buttons lead to the docs and the icons", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "Explore icons" }).click();
-    await expect(page).toHaveURL(/#icons$/);
+    // Navigations can be slow while the whole suite runs in parallel; allow for that.
+    await expect(page).toHaveURL(/#icons$/, { timeout: 15_000 });
     await expect(page.getByRole("searchbox", { name: "Search icons" })).toBeInViewport();
     // Start again from the top: after scrolling, the sticky header can sit over the hero.
     await page.goto("/");
     await page.getByRole("link", { name: "Get started" }).click();
-    await expect(page).toHaveURL(/\/docs$/);
+    await expect(page).toHaveURL(/\/docs$/, { timeout: 15_000 });
   });
 });

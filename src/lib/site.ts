@@ -4,7 +4,7 @@ export const SITE = {
   author: "Rahman HP",
   version: "0.0.1",
   /** Date of the latest push to `main` (YYYY-MM-DD, Asia/Jakarta). Updated on every push to `main`; see DEVELOPMENT.md. */
-  releaseDate: "2026-12-01",
+  releaseDate: "2026-12-03",
   description:
     "1,253 free SVG icons in Solid, Stroke and Twotone, drawn on a 24px grid. Search, customize size and color, and copy as SVG or React.",
   /** "Support" link (PayPal.me, so no email address is published). */

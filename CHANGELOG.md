@@ -12,6 +12,9 @@ Community file. The date is the push to `main` (Asia/Jakarta).
 
 - Figma plugin on Figma Community: search the icons in Figma and FigJam, pick a style, size and color, and click
   or drag to insert. Listed on `/packages` with a link to its Community page.
+- Figma Community file "Lite Icons (Community)": all 1,253 icons as components with a Style variant (Stroke,
+  Solid, Twotone), grouped by category, with real cut-outs, plus a cover and a Getting started page. Built with
+  `scripts/figma-community/`.
 
 ### Changed
 

@@ -5,7 +5,7 @@ import { formatReleaseDate, releasedAgo } from "@/lib/release";
 import { SITE } from "@/lib/site";
 import { Tooltip } from "./tooltip";
 
-/** "v0.0.0 · Nov 30, 2026" with a "Released … ago" tooltip. On small screens only the version shows; tap to see the date. */
+/** "v0.0.1 · Dec 2, 2026" with a "Released … ago" tooltip. On small screens only the version shows; tap to see the date. */
 export function VersionChip() {
   const [ago, setAgo] = useState<string | null>(null);
   const [open, setOpen] = useState(false);

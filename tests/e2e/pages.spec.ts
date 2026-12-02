@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import pkg from "../../package.json" with { type: "json" };
+
+const { version } = pkg;
 
 test.describe("content pages", () => {
   test("icon page renders all styles and metadata", async ({ page }) => {
@@ -53,7 +56,7 @@ test.describe("packages and hero", () => {
     await expect(page.getByText("npm install lite-icons-react", { exact: true })).toBeVisible();
     await expect(page.getByText("npm install lite-icons-react-native react-native-svg", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /^npm/ }).first()).toHaveAttribute("href", "https://www.npmjs.com/package/lite-icons");
-    await expect(page.getByRole("link", { name: "Black version" })).toHaveAttribute("href", "/downloads/lite-icons-v0.0.0-black.zip");
+    await expect(page.getByRole("link", { name: "Black version" })).toHaveAttribute("href", `/downloads/lite-icons-v${version}-black.zip`);
     await expect(page.getByRole("link", { name: /Open in Figma Community/ })).toHaveAttribute(
       "href",
       "https://www.figma.com/community/plugin/1709631631139769940",

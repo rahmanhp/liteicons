@@ -55,8 +55,8 @@ Write commit messages in the imperative ("Add icon page metadata"), one change p
 ## Version and release date
 
 - **0.0.0** is the first full release: the website with bundle, packages page and private stats, plus the npm
-  packages `lite-icons` and `lite-icons-react`. **0.0.1** adds the Figma plugin (after Figma's review) and the
-  Figma Community file. Each later release bumps the version.
+  packages `lite-icons` and `lite-icons-react`. **0.0.1** adds the Figma plugin (after Figma's review), the
+  Figma Community file and npm packages for Vue, Svelte, Astro, React Native and Angular. Each later release bumps the version.
 - When releasing a new version, update together: `version` in `package.json`, `src/lib/site.ts`,
   `packages/*/package.json`, the `CHANGELOG.md` entry and the Docs changelog.
 - `releaseDate` in `src/lib/site.ts` is the date of the **latest push to `main`**, in Asia/Jakarta time. Update it,

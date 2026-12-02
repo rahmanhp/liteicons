@@ -1,9 +1,12 @@
 import { expect, test } from "@playwright/test";
+import pkg from "../../package.json" with { type: "json" };
+
+const { version } = pkg;
 
 test.describe("version, tags and download all", () => {
   test("shows the version chip with the release date", async ({ page }) => {
     await page.goto("/");
-    const chip = page.getByRole("button", { name: /^v0\.0\.0/ });
+    const chip = page.getByRole("button", { name: new RegExp(`^v${version.replace(/\./g, "\\.")}`) });
     await expect(chip).toBeVisible();
     await chip.click();
     await expect(page.getByRole("tooltip").filter({ hasText: /Released/ })).toBeVisible();
@@ -23,7 +26,7 @@ test.describe("version, tags and download all", () => {
     await expect(dialog).toBeVisible();
     const white = dialog.getByRole("link", { name: /White Version/ });
     const black = dialog.getByRole("link", { name: /Black Version/ });
-    await expect(white).toHaveAttribute("download", "lite-icons-v0.0.0.zip");
+    await expect(white).toHaveAttribute("download", `lite-icons-v${version}.zip`);
     await expect(black).toBeFocused(); // light theme by default
     const box = { white: await white.boundingBox(), black: await black.boundingBox() };
     expect(box.white!.x).toBeLessThan(box.black!.x); // White left, Black right

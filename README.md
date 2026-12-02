@@ -63,14 +63,15 @@ source are cut-outs; the extractor converts them to SVG masks so icons work in a
 | `staging` | Release candidate         | https://liteicons-staging.vercel.app (preview) |
 | `main`    | Production                | https://liteicons.vercel.app       |
 
-Flow: `dev` → `staging` → `main`. Each finished task is pushed to `dev`; `staging` is updated only once a
-whole batch of tasks is done, and `main` at release.
+Flow: `dev` → `staging` → `main`. Work happens on `dev`; `staging` and `main` are updated together by
+`node deploy.js deploy` at release (see [DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ## More
 
 - [TESTING.md](TESTING.md) — test layers and commands
-- [DEVELOPMENT.md](DEVELOPMENT.md) — branches, icon workflow, pre-push checklist
+- [DEVELOPMENT.md](DEVELOPMENT.md) — branches, icon workflow, checks, commits, release and deploy
+- [PRD.md](PRD.md) — product requirements · [NOTES.md](NOTES.md) / [CLAUDE.md](CLAUDE.md) — working notes
 - [CHANGELOG.md](CHANGELOG.md)
 - [docs/SEO.md](docs/SEO.md) — SEO setup and Google Search Console steps
-- [docs/REVIEW-CHECKLIST.md](docs/REVIEW-CHECKLIST.md) — review list from design to deploy
+- [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md) — release checklist for the next version (past ones in `docs/history/`)
 - License: [Lite Icons License](LICENSE) — free for personal and commercial use, credit required, no reselling

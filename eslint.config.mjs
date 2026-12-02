@@ -11,6 +11,13 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  // Release tooling runs as plain CommonJS Node scripts, where require() is correct.
+  {
+    files: ["scripts/**/*.js", ".versionrc.js"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
+  },
   {
     ignores: [
       "node_modules/**",
@@ -19,6 +26,7 @@ const eslintConfig = [
       "build/**",
       "next-env.d.ts",
       "packages/*/dist/**",
+      "deploy.js",
     ],
   },
 ];

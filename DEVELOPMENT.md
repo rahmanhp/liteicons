@@ -17,9 +17,10 @@ dev ──▶ staging ──▶ main
 | `staging` | Release candidate      | https://liteicons-staging.vercel.app (preview) |
 | `main`    | Production             | https://liteicons.vercel.app |
 
-Each finished task is committed and pushed to `dev`. Once a whole batch of tasks is done and checked on the
-`dev` preview, `dev` is pushed to `staging` as the release candidate; `staging` is not updated after every
-task. CI must pass on `staging` before it is promoted to `main`.
+Develop, fix and test only on `dev`; a push to `dev` only creates a Vercel preview, which is where changes get
+checked. `staging` and `main` are updated only by `deploy`, once Rahman confirms `dev` is bug-free and says to
+release. Fixes to a feature that has not reached production go into the pending release, not a separate patch
+version.
 
 ## Setup
 
@@ -50,17 +51,80 @@ npm run lint && npm run typecheck && npm test
 npm run build && npm run test:e2e
 ```
 
-Write commit messages in the imperative ("Add icon page metadata"), one change per commit.
+In the cloud sandbox, run e2e with the preinstalled browser:
+`PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:e2e`.
 
-## Version and release date
+## Commits
 
-- **0.0.0** is the first full release: the website with bundle, packages page and private stats, plus the npm
-  packages `lite-icons` and `lite-icons-react`. **0.0.1** adds the Figma plugin (after Figma's review), the
-  Figma Community file and npm packages for Vue, Svelte, Astro, React Native and Angular. Each later release bumps the version.
-- When releasing a new version, update together: `version` in `package.json`, `src/lib/site.ts`,
-  `packages/*/package.json`, the `CHANGELOG.md` entry and the Docs changelog.
-- `releaseDate` in `src/lib/site.ts` is the date of the **latest push to `main`**, in Asia/Jakarta time. Update it,
-  and the "last updated" date in `CHANGELOG.md`, in the commit that is pushed to `main`.
+Conventional Commits, checked by commitlint in a husky `commit-msg` hook (`npm install` sets it up). Commits are
+authored by `rahmanhp`, with no Claude attribution trailers. The type decides the next version:
+
+| Type | Bump | Use for |
+| ---- | ---- | ------- |
+| `fix:` | patch | Bug fixes users notice |
+| `feat:` | minor | New features users notice |
+| `feat!:` or a `BREAKING CHANGE:` footer | major | Big changes, such as a redesign |
+| `chore:`, `ci:`, `docs:`, `test:`, `refactor:`, `style:` | patch | Internal work |
+
+While Lite Icons is in 0.0.x, pass the target version to `release` (see below) instead of relying on the type.
+
+## Release and deploy
+
+`release` and `deploy` are separate: `release` only bumps the versions and tags `dev`; `deploy` only syncs
+branches and ships to production. Run `release` once, then `deploy` on the same day, only after Rahman confirms
+`dev` is bug-free and says to release. Follow [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md).
+
+```bash
+node deploy.js build
+node deploy.js push "fix:/feat:/feat!: commit message"
+node deploy.js release ["fix:/feat:/feat!: commit message"] [target-version]
+node deploy.js checkpoint ["fix:/feat:/feat!: commit message"]
+node deploy.js deploy ["fix:/feat:/feat!: commit message"]
+node deploy.js preview [target-version]
+```
+
+- `CHANGELOG.md` and the Docs changelog (`src/app/docs/page.tsx`) are written by hand (user-facing language, same
+  style as earlier entries) before `release`; `.versionrc.js` skips the generated changelog.
+- **Always run `preview` before `release`.** `scripts/prebump.js` decides the next full version, and
+  `commit-and-tag-version` always uses what it prints: its output **replaces** any `--release-as` flag. To force a
+  version, pass a full version or a bump level (handed to `prebump.js` as `RELEASE_AS`):
+
+  ```bash
+  node deploy.js preview 0.0.2
+  node deploy.js release "chore: release 0.0.2" 0.0.2
+  ```
+
+- `release` bumps every version together (`.versionrc.js`): `package.json`, `package-lock.json`, the seven
+  `packages/*/package.json` and `src/lib/site.ts`, where `scripts/version-file.js` also sets `releaseDate` to today
+  in Asia/Jakarta. `releaseDate` is the day of the push to `main`; if `deploy` runs on another day, fix it first.
+- `deploy` runs `checkpoint` (`dev` → `staging`), then merges `staging` into `main` with a merge commit and pushes
+  it; the push to `main` triggers Vercel. `main` content always equals `dev` right after a deploy. It then checks
+  the Vercel CLI login (`vercel whoami`) and runs `vercel --yes`; that step is optional, because the push already
+  deploys.
+- After the deploy, publish the npm packages (see [npm packages](#npm-packages-packages)).
+
+### History
+
+- **0.0.0** (Dec 1, 2026): first full release — the website with bundle, packages page and private stats, plus
+  `lite-icons` and `lite-icons-react`.
+- **0.0.1** (Dec 3, 2026): Figma plugin (in review at Figma), Figma Community file, and npm packages for Vue,
+  Svelte, Astro, React Native and Angular.
+
+## Troubleshooting
+
+**`deploy` fails at `git checkout main` or later.** `dev` and `staging` are already pushed and nothing needs
+cleaning up; re-run `deploy`.
+
+**Version came out wrong.** `prebump.js` output always wins, so `--release-as` passed straight to
+`commit-and-tag-version` has no effect. Check `node deploy.js preview`, then pass the target with
+`node deploy.js release "..." X.X.X`.
+
+**E2E tests fail locally with "Executable doesn't exist".** Run `npx playwright install chromium`, or point to an
+installed Chromium: `PLAYWRIGHT_CHROMIUM_PATH=/path/to/chrome npm run test:e2e`.
+
+**npm publish fails with 403 "temporarily suspended".** npm locked the account after security changes; it blocks
+token publishing too. Wait, or ask npm Support (Account), then run the publish workflow again — it skips
+versions already on npm.
 
 ## Private stats (`/stats`)
 

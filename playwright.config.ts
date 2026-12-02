@@ -1,6 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3100;
+// In the cloud sandbox the preinstalled Chromium may not match this Playwright version: set
+// PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium to use it.
+const launchOptions = process.env.PLAYWRIGHT_CHROMIUM_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } : undefined;
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -10,8 +13,8 @@ export default defineConfig({
   reporter: process.env.CI ? [["github"], ["list"]] : "list",
   use: { baseURL: `http://localhost:${PORT}`, trace: "off" },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], launchOptions } },
+    { name: "mobile", use: { ...devices["Pixel 7"], launchOptions } },
   ],
   webServer: {
     command: `npm run start -- -p ${PORT}`,

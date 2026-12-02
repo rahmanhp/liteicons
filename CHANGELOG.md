@@ -27,6 +27,7 @@ The current version is **0.0.1**. The date is the push to `main` (Asia/Jakarta).
   the button when there's no room below. The stats chart tooltip stays inside its card.
 - Code blocks and install commands wrap long lines instead of scrolling sideways.
 - The "Support this" link is now labelled "Support".
+- Footer credit line: "© 2026 Lite Icons · Created by Rahman Haryanto".
 - The Open Graph image uses Inter, the site's font.
 - npm packages are published with npm Trusted Publishing instead of a token.
 - CI uses the current GitHub Actions (checkout 7, setup-node 7, cache 6, upload-artifact 7, download-artifact 8).

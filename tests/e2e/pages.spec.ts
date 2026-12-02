@@ -54,13 +54,23 @@ test.describe("packages and hero", () => {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }
     await expect(page.getByText("npm install lite-icons-react", { exact: true })).toBeVisible();
-    await expect(page.getByText("npm install lite-icons-react-native react-native-svg", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /^npm/ }).first()).toHaveAttribute("href", "https://www.npmjs.com/package/lite-icons");
     await expect(page.getByRole("link", { name: "Black version" })).toHaveAttribute("href", `/downloads/lite-icons-v${version}-black.zip`);
-    await expect(page.getByRole("link", { name: /Open in Figma Community/ })).toHaveAttribute(
-      "href",
-      "https://www.figma.com/community/plugin/1709631631139769940",
-    );
+    // Live status: packages not on npm yet say "Coming soon"; the plugin links out only once Figma has approved it.
+    const rn = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "lite-icons-react-native", exact: true }) });
+    await expect(rn.getByText(/^(Coming soon|v\d+\.\d+\.\d+)$/)).toBeVisible();
+    if ((await rn.getByText("Coming soon", { exact: true }).count()) === 0) {
+      await expect(rn.getByText("npm install lite-icons-react-native react-native-svg", { exact: true })).toBeVisible();
+    }
+    const plugin = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Figma plugin", exact: true }) });
+    if ((await plugin.getByText("In review", { exact: true }).count()) === 0) {
+      await expect(plugin.getByRole("link", { name: /Open in Figma Community/ })).toHaveAttribute(
+        "href",
+        "https://www.figma.com/community/plugin/1709631631139769940",
+      );
+    } else {
+      await expect(plugin.getByRole("link")).toHaveCount(0);
+    }
     await expect(page.getByRole("link", { name: /Duplicate from Figma Community/ })).toHaveAttribute(
       "href",
       "https://www.figma.com/community/file/1709892085085750842/lite-icons",

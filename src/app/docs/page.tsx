@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProsePage } from "@/components/prose-page";
+import { isFigmaPluginLive } from "@/lib/availability";
 import { CATEGORIES, ICONS } from "@/lib/icons";
 import { formatReleaseDate } from "@/lib/release";
 import { SITE } from "@/lib/site";
@@ -28,7 +29,11 @@ const TOC = [
   { id: "changelog", label: "Changelog" },
 ];
 
-export default function DocsPage() {
+// Checked hourly: the plugin links switch on once the plugin has passed Figma's review.
+export const revalidate = 3600; // same as REVALIDATE_SECONDS (Next.js needs a literal here)
+
+export default async function DocsPage() {
+  const pluginLive = await isFigmaPluginLive();
   return (
     <ProsePage
       eyebrow="Documentation"
@@ -319,11 +324,18 @@ import { LiteIconComponent, heartIcon } from "lite-icons-angular";
           Lite Icons file on Figma Community
         </a>{" "}
         has every icon as a component with a Style variant (Stroke, Solid, Twotone). Duplicate it, then find icons in
-        the Assets panel. To search and insert icons while you design, use the{" "}
-        <a href={SITE.figmaPluginUrl} target="_blank" rel="noopener noreferrer">
-          Figma plugin
-        </a>
-        .
+        the Assets panel.{" "}
+        {pluginLive ? (
+          <>
+            To search and insert icons while you design, use the{" "}
+            <a href={SITE.figmaPluginUrl} target="_blank" rel="noopener noreferrer">
+              Figma plugin
+            </a>
+            .
+          </>
+        ) : (
+          <>A Figma plugin to search and insert icons while you design is coming soon: it’s in review at Figma.</>
+        )}
       </p>
       <h3>Can I request an icon?</h3>
       <p>Icon requests aren’t open yet. New icons are added in batches and listed in the changelog below.</p>
@@ -336,10 +348,16 @@ import { LiteIconComponent, heartIcon } from "lite-icons-angular";
       <ul>
         <li>
           Figma plugin: search the icons in Figma and FigJam and click or drag to insert.{" "}
-          <a href={SITE.figmaPluginUrl} target="_blank" rel="noopener noreferrer">
-            Get it on Figma Community
-          </a>
-          .
+          {pluginLive ? (
+            <>
+              <a href={SITE.figmaPluginUrl} target="_blank" rel="noopener noreferrer">
+                Get it on Figma Community
+              </a>
+              .
+            </>
+          ) : (
+            "Coming soon: it’s in review at Figma."
+          )}
         </li>
         <li>
           Figma file: every icon as a component with a Style variant.{" "}

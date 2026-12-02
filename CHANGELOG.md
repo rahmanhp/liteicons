@@ -14,13 +14,14 @@ Community file. The date is the push to `main` (Asia/Jakarta).
   or drag to insert. Listed on `/packages` with a link to its Community page.
 - Figma Community file "Lite Icons (Community)": all 1,253 icons as components with a Style variant (Stroke,
   Solid, Twotone), grouped by category, with real cut-outs, plus a cover and a Getting started page. Built with
-  `scripts/figma-community/`.
+  `scripts/figma-community/`. Linked from `/packages` and the Docs FAQ.
 
 ### Changed
 
 - Tooltips are centered on their button and slide inward near the edge of the screen (8px gap), moving above
   the button when there's no room below. The stats chart tooltip stays inside its card.
 - Code blocks and install commands wrap long lines instead of scrolling sideways.
+- The "Support this" link is now labelled "Support".
 - The Open Graph image uses Inter, the site's font.
 - npm packages are published with npm Trusted Publishing instead of a token.
 - CI uses the current GitHub Actions (checkout 7, setup-node 7, cache 6, upload-artifact 7, download-artifact 8).

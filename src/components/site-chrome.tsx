@@ -40,7 +40,7 @@ export function SiteHeader() {
             className="hidden h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg nav:inline-flex"
           >
             <Glyph name="heart" size={16} />
-            Support this
+            Support
             <span className="sr-only">(opens PayPal in a new tab)</span>
           </a>
           <BundleButton />
@@ -61,7 +61,7 @@ const FOOTER: { title: string; links: { href: string; label: string; external?: 
       { href: "/docs", label: "Documentation" },
       { href: "/packages", label: "Packages & tools" },
       { href: "/docs#changelog", label: "Changelog" },
-      { href: SITE.supportUrl, label: "Support this", external: true },
+      { href: SITE.supportUrl, label: "Support", external: true },
     ],
   },
   {

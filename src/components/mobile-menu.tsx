@@ -84,7 +84,7 @@ export function MobileMenu() {
             <li>
               <a href={SITE.supportUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className={`${item} gap-2`}>
                 <Glyph name="heart" size={18} />
-                Support this
+                Support
                 <Glyph name="arrow-line-up-right" size={14} className="text-fg-subtle" />
                 <span className="sr-only">(opens PayPal in a new tab)</span>
               </a>

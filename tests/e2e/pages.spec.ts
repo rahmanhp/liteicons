@@ -47,7 +47,7 @@ test.describe("SEO files", () => {
 test.describe("packages and hero", () => {
   test("lists the npm packages and tools", async ({ page }) => {
     await page.goto("/packages");
-    for (const name of ["lite-icons", "lite-icons-react", "Download all", "Bundle", "Figma plugin"]) {
+    for (const name of ["lite-icons", "lite-icons-react", "Download all", "Bundle", "Figma plugin", "Figma file"]) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }
     await expect(page.getByText("npm install lite-icons-react")).toBeVisible();
@@ -56,6 +56,10 @@ test.describe("packages and hero", () => {
     await expect(page.getByRole("link", { name: /Open in Figma Community/ })).toHaveAttribute(
       "href",
       "https://www.figma.com/community/plugin/1709631631139769940",
+    );
+    await expect(page.getByRole("link", { name: /Duplicate from Figma Community/ })).toHaveAttribute(
+      "href",
+      "https://www.figma.com/community/file/1709892085085750842/lite-icons",
     );
   });
 

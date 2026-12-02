@@ -38,24 +38,29 @@ jobs:
       - run: npm run icons:data
       - run: npm test
       - run: npm run package:build
-      - name: Check the versions aren't published yet
+      # Publishes only what isn't on npm yet, so a run that stopped halfway can simply be run again.
+      - name: List the packages to publish
+        id: todo
         run: |
+          todo=""
           for pkg in $PACKAGES; do
-            dir=packages/$pkg
-            name=$(node -p "require('./$dir/package.json').name")
-            version=$(node -p "require('./$dir/package.json').version")
-            if npm view "$name@$version" version >/dev/null 2>&1; then
-              echo "::error::$name@$version is already on npm. Bump the version in $dir/package.json first."
-              exit 1
+            version=$(node -p "require('./packages/$pkg/package.json').version")
+            if npm view "$pkg@$version" version >/dev/null 2>&1; then
+              echo "::notice::$pkg@$version is already on npm, skipping."
+            else
+              todo="$todo $pkg"
             fi
           done
+          if [ -z "$todo" ]; then echo "::error::Every package is already published at this version. Bump the versions first."; exit 1; fi
+          echo "Will publish:$todo"
+          echo "packages=$todo" >> "$GITHUB_OUTPUT"
       - name: Pack (dry run)
         if: ${{ inputs.dry_run }}
         run: |
-          for pkg in $PACKAGES; do (cd packages/$pkg && npm publish --dry-run); done
+          for pkg in ${{ steps.todo.outputs.packages }}; do (cd packages/$pkg && npm publish --dry-run); done
       - name: Publish
         if: ${{ !inputs.dry_run }}
         run: |
-          for pkg in $PACKAGES; do (cd packages/$pkg && npm publish); done
+          for pkg in ${{ steps.todo.outputs.packages }}; do (cd packages/$pkg && npm publish); done
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

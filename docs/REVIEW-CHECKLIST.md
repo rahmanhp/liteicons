@@ -159,7 +159,7 @@ tulis catatan di bawah item kalau ada yang perlu diubah.
 - [x] **0.0.1:** file Figma Community terbit; plugin Figma sudah di-submit (menunggu review)
 - [x] **0.0.1:** package npm Vue, Svelte, Astro, React Native, Angular (siap di `dev`)
 - [x] **0.0.1:** versi 0.0.1 dan changelog disiapkan di `dev`
-- [ ] **0.0.1:** plugin disetujui Figma → set `releaseDate`, CHANGELOG `[0.0.1] — <tanggal>`, dev → staging → main,
-  publish npm (7 package; 5 baru pakai `NPM_TOKEN`)
+- [x] **0.0.1:** dirilis 3 Des 2026 (dev → staging → main, publish npm 7 package). Kartu plugin "In review" dan
+  menyala otomatis setelah Figma menyetujui.
 - [ ] Setelah 0.0.1: Trusted Publishing untuk 7 package (setelah kunci akun npm dibuka), lalu hapus `NPM_TOKEN`
 - [ ] Setelah 0.0.1: update snapshot file Figma "Lite Icons"

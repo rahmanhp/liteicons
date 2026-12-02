@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyCommand, DownloadAllLinks } from "@/components/packages-actions";
+import { isFigmaPluginLive, npmVersion } from "@/lib/availability";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ICONS } from "@/lib/icons";
 import { SITE } from "@/lib/site";
@@ -10,6 +11,9 @@ export const metadata: Metadata = {
   description: `Use Lite Icons from npm in JavaScript, React, Vue, Svelte, Astro, React Native or Angular, download all ${ICONS.length.toLocaleString("en-US")} icons as SVG and PNG, or build your own bundle.`,
   alternates: { canonical: "/packages" },
 };
+
+// Checked hourly: npm versions, and whether the Figma plugin has passed Figma's review.
+export const revalidate = 3600; // same as REVALIDATE_SECONDS (Next.js needs a literal here)
 
 const count = ICONS.length.toLocaleString("en-US");
 
@@ -136,7 +140,26 @@ const TOOLS: Card[] = [
   },
 ];
 
-export default function PackagesPage() {
+/** Shows the live npm version; a package that isn't on npm yet is marked "Coming soon" without install links. */
+async function withNpm(cards: Card[]): Promise<Card[]> {
+  const versions = await Promise.all(cards.map((c) => npmVersion(c.name)));
+  return cards.map((c, i) =>
+    versions[i]
+      ? { ...c, badge: `v${versions[i]}` }
+      : { ...c, badge: "Coming soon", install: undefined, links: c.links?.filter((l) => !l.href.includes("npmjs.com")) },
+  );
+}
+
+/** The plugin card links to Figma Community only once the plugin is public. */
+async function withPlugin(cards: Card[]): Promise<Card[]> {
+  if (await isFigmaPluginLive()) return cards;
+  return cards.map((c) =>
+    c.name === "Figma plugin" ? { ...c, badge: "In review", description: `${c.description} Coming soon: it’s in review at Figma.`, links: [] } : c,
+  );
+}
+
+export default async function PackagesPage() {
+  const [packages, tools] = await Promise.all([withNpm(PACKAGES), withPlugin(TOOLS)]);
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
@@ -148,8 +171,8 @@ export default function PackagesPage() {
           with credit, under the <Link href="/license" className="text-fg underline underline-offset-4">Lite Icons License</Link>.
         </p>
 
-        <Section title="npm packages" cards={PACKAGES} />
-        <Section title="Tools & downloads" cards={TOOLS} />
+        <Section title="npm packages" cards={packages} />
+        <Section title="Tools & downloads" cards={tools} />
       </main>
       <SiteFooter />
     </div>
@@ -177,7 +200,7 @@ function Section({ title, cards }: { title: string; cards: Card[] }) {
                 {c.badge}
               </span>
             </div>
-            <h3 className={`mt-4 text-[16px] font-semibold ${c.install ? "font-mono text-[15px]" : ""}`}>{c.name}</h3>
+            <h3 className={`mt-4 text-[16px] font-semibold ${c.name.startsWith("lite-icons") ? "font-mono text-[15px]" : ""}`}>{c.name}</h3>
             <p className="mt-2 flex-1 text-[14px] leading-relaxed text-fg-muted">{c.description}</p>
             {c.install && (
               <div className="mt-4">
@@ -185,7 +208,7 @@ function Section({ title, cards }: { title: string; cards: Card[] }) {
               </div>
             )}
             {c.extra && <div className="mt-4">{c.extra}</div>}
-            {c.links && (
+            {c.links && c.links.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-2">
                 {c.links.map((l) =>
                   l.external ? (

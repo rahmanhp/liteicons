@@ -19,6 +19,7 @@ const TOC = [
   { id: "svg", label: "Using SVG" },
   { id: "javascript", label: "Using JavaScript" },
   { id: "react", label: "Using React" },
+  { id: "frameworks", label: "Other frameworks" },
   { id: "size-color", label: "Size & color" },
   { id: "accessibility", label: "Accessibility" },
   { id: "shortcuts", label: "Shortcuts & URLs" },
@@ -166,6 +167,59 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
         The component spreads extra props onto the <code>&lt;svg&gt;</code>, so <code>className</code>,{" "}
         <code>style</code>, <code>aria-*</code> and event handlers all work.
       </p>
+
+      <h2 id="frameworks">Other frameworks</h2>
+      <p>
+        The same icons, names and props (<code>size</code>, <code>color</code>, <code>title</code>) come as packages for
+        Vue, Svelte, Astro, React Native and Angular. Each also has per-style entries, for example{" "}
+        <code>lite-icons-vue/solid</code>.
+      </p>
+      <h3>Vue 3</h3>
+      <pre>
+        <code>{`npm install lite-icons-vue
+
+<script setup>
+import { HeartIcon, StarSolidIcon } from "lite-icons-vue";
+</script>
+
+<HeartIcon :size="20" class="text-red-600" />
+<StarSolidIcon title="Favorite" color="#f59e0b" />`}</code>
+      </pre>
+      <h3>Svelte</h3>
+      <pre>
+        <code>{`npm install lite-icons-svelte
+
+<script>
+  import { HeartIcon } from "lite-icons-svelte";
+</script>
+
+<HeartIcon size={20} class="text-red-600" />`}</code>
+      </pre>
+      <h3>Astro</h3>
+      <pre>
+        <code>{`npm install lite-icons-astro
+
+---
+import { HeartIcon } from "lite-icons-astro";
+---
+<HeartIcon size={20} class="text-red-600" />`}</code>
+      </pre>
+      <h3>React Native</h3>
+      <pre>
+        <code>{`npm install lite-icons-react-native react-native-svg
+
+import { HeartIcon } from "lite-icons-react-native";
+
+<HeartIcon size={24} color="#e11d48" title="Like" />`}</code>
+      </pre>
+      <h3>Angular</h3>
+      <pre>
+        <code>{`npm install lite-icons-angular
+
+import { LiteIconComponent, heartIcon } from "lite-icons-angular";
+// add LiteIconComponent to your component's imports, then:
+<lite-icon [icon]="heartIcon" [size]="20" title="Like" />`}</code>
+      </pre>
 
       <h2 id="size-color">Size & color</h2>
       <ul>

@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Packages & tools",
-  description: `Use Lite Icons from npm in JavaScript or React, download all ${ICONS.length.toLocaleString("en-US")} icons as SVG and PNG, or build your own bundle.`,
+  description: `Use Lite Icons from npm in JavaScript, React, Vue, Svelte, Astro, React Native or Angular, download all ${ICONS.length.toLocaleString("en-US")} icons as SVG and PNG, or build your own bundle.`,
   alternates: { canonical: "/packages" },
 };
 
@@ -44,6 +44,60 @@ const PACKAGES: Card[] = [
     links: [
       { label: "Guide", href: "/docs#react", primary: true },
       { label: "npm", href: "https://www.npmjs.com/package/lite-icons-react", external: true },
+    ],
+  },  {
+    icon: "hexagon",
+    name: "lite-icons-vue",
+    badge: `v${SITE.version}`,
+    description: "Vue 3 components with the same names and props: HeartIcon, HeartSolidIcon, HeartTwotoneIcon. Server rendering (Nuxt) ready.",
+    install: "npm install lite-icons-vue",
+    links: [
+      { label: "Guide", href: "/docs#frameworks", primary: true },
+      { label: "npm", href: "https://www.npmjs.com/package/lite-icons-vue", external: true },
+    ],
+  },
+  {
+    icon: "flame",
+    name: "lite-icons-svelte",
+    badge: `v${SITE.version}`,
+    description: "Svelte components for Svelte 4 and 5 and SvelteKit. Same names and props; only the icons you import are bundled.",
+    install: "npm install lite-icons-svelte",
+    links: [
+      { label: "Guide", href: "/docs#frameworks", primary: true },
+      { label: "npm", href: "https://www.npmjs.com/package/lite-icons-svelte", external: true },
+    ],
+  },
+  {
+    icon: "lightning",
+    name: "lite-icons-astro",
+    badge: `v${SITE.version}`,
+    description: "Astro components that render plain SVG on the server, with no client JavaScript.",
+    install: "npm install lite-icons-astro",
+    links: [
+      { label: "Guide", href: "/docs#frameworks", primary: true },
+      { label: "npm", href: "https://www.npmjs.com/package/lite-icons-astro", external: true },
+    ],
+  },
+  {
+    icon: "device-mobile",
+    name: "lite-icons-react-native",
+    badge: `v${SITE.version}`,
+    description: "React Native components built on react-native-svg, for Expo and bare apps.",
+    install: "npm install lite-icons-react-native react-native-svg",
+    links: [
+      { label: "Guide", href: "/docs#frameworks", primary: true },
+      { label: "npm", href: "https://www.npmjs.com/package/lite-icons-react-native", external: true },
+    ],
+  },
+  {
+    icon: "brackets-angle",
+    name: "lite-icons-angular",
+    badge: `v${SITE.version}`,
+    description: "A standalone <lite-icon> component plus icon data for Angular 16 and later, with SSR support.",
+    install: "npm install lite-icons-angular",
+    links: [
+      { label: "Guide", href: "/docs#frameworks", primary: true },
+      { label: "npm", href: "https://www.npmjs.com/package/lite-icons-angular", external: true },
     ],
   },
 ];

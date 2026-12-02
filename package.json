@@ -18,7 +18,7 @@
     "pretest": "npm run icons:data",
     "icons:downloads": "tsx scripts/build-downloads.ts",
     "package:build": "tsx scripts/build-package.ts",
-    "package:pack": "npm run package:build && (cd packages/lite-icons && npm pack --dry-run) && (cd packages/lite-icons-react && npm pack --dry-run)"
+    "package:pack": "npm run package:build && for d in packages/*/; do (cd \"$d\" && npm pack --dry-run 2>&1 | tail -4); done"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
@@ -33,6 +33,10 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@angular/compiler": "21.2.26",
+    "@angular/compiler-cli": "21.2.26",
+    "@angular/core": "21.2.26",
+    "@astrojs/compiler": "4.0.0",
     "@axe-core/playwright": "^4.14.1",
     "@eslint/eslintrc": "^3",
     "@fontsource/inter": "5.3.0",
@@ -43,12 +47,15 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
+    "rxjs": "7.8.2",
     "sharp": "^0.35.6",
+    "svelte": "5.57.3",
     "svgpath": "^2.6.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^3.2.7"
+    "vitest": "^3.2.7",
+    "vue": "3.5.45"
   },
   "engines": {
     "node": ">=20"

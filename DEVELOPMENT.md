@@ -70,17 +70,26 @@ Write commit messages in the imperative ("Add icon page metadata"), one change p
   Without `STATS_PASSWORD` both return 404.
 - Events, validation and the Redis layout are documented in `src/lib/stats-events.ts` and `src/lib/stats-server.ts`.
 
-## npm packages (`packages/lite-icons`, `packages/lite-icons-react`)
+## npm packages (`packages/*`)
 
-- `npm run package:build` generates both `dist` folders from `icons/` (ESM, CommonJS, types, `icons.json`);
-  `npm run package:pack` shows what would be published. Unit tests build both, render, require(), type-check and
+Seven packages, all generated from `icons/`: `lite-icons` (core) and `lite-icons-react` in
+`scripts/build-package.ts`; `lite-icons-vue`, `-react-native`, `-svelte`, `-astro` and `-angular` in
+`scripts/build-frameworks.ts`. Angular is compiled with `ngc` in partial mode (Angular 21.2, which matches the
+repository's TypeScript 5.9); Svelte and Astro ship their component source files. Unit tests build every package,
+render it and type-check it (`tests/unit/package.test.ts`, `tests/unit/frameworks.test.ts`).
+
+
+- `npm run package:build` generates every `dist` folder from `icons/` (ESM, CommonJS, types, `icons.json`);
+  `npm run package:pack` shows what would be published. Unit tests build them all, render, require(), type-check and
   check tree-shaking.
 - Publish from GitHub: Actions → **Publish npm packages** → Run workflow. Leave *Dry run* on to check first, then
-  run it again with *Dry run* off. It publishes `lite-icons`, then `lite-icons-react`.
+  run it again with *Dry run* off. It publishes every package listed in `PACKAGES` in the workflow, core first.
+- A new package's first publish uses the `NPM_TOKEN` secret, because a trusted publisher can only be added once the
+  package exists. Add the trusted publisher on npmjs.com right after that first publish.
 - No token: publishing uses npm **Trusted Publishing**. On npmjs.com, each package has a trusted publisher set to
   GitHub Actions, `rahmanhp/lite-icons`, workflow `publish-npm.yml`. The repository is private, so packages are
   published without provenance.
-- npm never accepts the same version twice: bump `version` in both `package.json` files before publishing again.
+- npm never accepts the same version twice: bump `version` in every `package.json` under `packages/` before publishing again.
 
 ## Figma plugin (`figma-plugin/`)
 

@@ -12,8 +12,11 @@ Live at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 - Keyboard navigation in the grid (arrow keys, `Esc` to close details)
 - Shareable URLs (`?q=heart&style=solid&icon=heart`) and light/dark themes
 - **Download all**: every icon as SVG + 512px PNG in one ZIP, in a white or a black version
-- **npm packages**: [`lite-icons`](packages/lite-icons/README.md) (JavaScript, any framework) and
-  [`lite-icons-react`](packages/lite-icons-react/README.md) (React components)
+- **npm packages**: [`lite-icons`](packages/lite-icons/README.md) (JavaScript, any framework),
+  [`lite-icons-react`](packages/lite-icons-react/README.md), [`lite-icons-vue`](packages/lite-icons-vue/README.md),
+  [`lite-icons-svelte`](packages/lite-icons-svelte/README.md), [`lite-icons-astro`](packages/lite-icons-astro/README.md),
+  [`lite-icons-react-native`](packages/lite-icons-react-native/README.md) and
+  [`lite-icons-angular`](packages/lite-icons-angular/README.md)
 - **Figma file** on [Figma Community](https://www.figma.com/community/file/1709892085085750842/lite-icons): every icon as
   a component with a Style variant
 - **Figma plugin** ([`figma-plugin/`](figma-plugin/README.md)), on [Figma Community](https://www.figma.com/community/plugin/1709631631139769940) from 0.0.1: search and insert icons in Figma

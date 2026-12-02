@@ -1,5 +1,5 @@
 /**
- * Builds the two npm packages from icons/:
+ * Builds the npm packages from icons/ (the framework packages are in build-frameworks.ts):
  *
  *   lite-icons (packages/lite-icons/dist)            plain JavaScript, any framework
  *     heartIcon (Stroke), heartSolidIcon, heartTwotoneIcon … SVG data, plus toSvg() and createSvgElement()
@@ -330,4 +330,10 @@ if (require.main === module) {
   const react = buildReact();
   console.log(`lite-icons: ${core.icons} icons, ${core.exports} exports`);
   console.log(`lite-icons-react: ${react.icons} icons, ${react.exports} components`);
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { FRAMEWORKS } = require("./build-frameworks") as typeof import("./build-frameworks");
+  for (const [name, build] of Object.entries(FRAMEWORKS)) {
+    const r = build();
+    console.log(`lite-icons-${name}: ${r.icons} icons, ${r.exports} exports`);
+  }
 }

@@ -1,0 +1,60 @@
+{
+  "name": "lite-icons-svelte",
+  "version": "0.0.0",
+  "description": "1,253 free Svelte icon components in Solid, Stroke and Twotone, drawn on a 24px grid. Works with Svelte 4 and 5. Free with credit.",
+  "author": "Rahman HP",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://liteicons.vercel.app",
+  "keywords": [
+    "svelte",
+    "sveltekit",
+    "svelte-icons",
+    "icons",
+    "svg",
+    "icon-library",
+    "stroke",
+    "solid",
+    "twotone",
+    "lite-icons"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "svelte": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./stroke": {
+      "types": "./dist/stroke.d.ts",
+      "svelte": "./dist/stroke.js",
+      "default": "./dist/stroke.js"
+    },
+    "./solid": {
+      "types": "./dist/solid.d.ts",
+      "svelte": "./dist/solid.js",
+      "default": "./dist/solid.js"
+    },
+    "./twotone": {
+      "types": "./dist/twotone.d.ts",
+      "svelte": "./dist/twotone.js",
+      "default": "./dist/twotone.js"
+    },
+    "./icons.json": "./dist/icons.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "svelte": ">=4"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

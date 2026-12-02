@@ -1,0 +1,49 @@
+# Lite Icons for Astro
+
+1,253 icons in three styles — **Stroke**, **Solid** and **Twotone** — drawn on a 24px grid.
+Browse, search and preview them at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
+
+```bash
+npm install lite-icons-astro
+```
+
+## Usage
+
+```astro
+---
+import { HeartIcon, HeartSolidIcon } from "lite-icons-astro";
+---
+
+<button aria-label="Like"><HeartIcon /></button>
+<HeartSolidIcon size={20} color="#e11d48" title="Liked" class="shrink-0" />
+```
+
+Each icon has three components: `XIcon` (Stroke), `XSolidIcon` and `XTwotoneIcon`. Names come from the icon page
+on the website, for example `/icons/arrow-right` → `ArrowRightIcon`. Every style is also its own entry with the same
+names (`lite-icons-astro/solid` exports `HeartIcon` as the Solid heart).
+
+Icons render to plain SVG on the server: no client JavaScript.
+
+## Props
+
+| Prop    | Default          | Notes                                                              |
+| ------- | ---------------- | ------------------------------------------------------------------ |
+| `size`  | `24`             | Width and height (number or CSS length).                            |
+| `color` | `"currentColor"` | Follows the surrounding text color by default.                      |
+| `title` | —                | Accessible name. Without it the icon is decorative (`aria-hidden`). |
+| …       |                  | Any other SVG attribute: `class`, `style`, `aria-*`, …              |
+
+Icons are drawn for 24px. They also read well at 16, 20, 32 and 48px; keep sizes on whole pixels.
+
+## Metadata
+
+`lite-icons-astro/icons.json` lists every icon with its name, category, search tags and component names.
+
+## License
+
+Free for personal and commercial use under the **Lite Icons License** (see `LICENSE`):
+
+- Credit is required, for example: `Icons by Lite Icons (Rahman HP), https://liteicons.vercel.app`
+- The icons themselves may not be sold or redistributed for money, modified or not.
+
+Full text: [liteicons.vercel.app/license](https://liteicons.vercel.app/license)

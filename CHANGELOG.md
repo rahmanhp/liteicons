@@ -12,6 +12,10 @@ Community file. The date is the push to `main` (Asia/Jakarta).
 
 - Figma plugin on Figma Community: search the icons in Figma and FigJam, pick a style, size and color, and click
   or drag to insert. Listed on `/packages` with a link to its Community page.
+- npm packages for more frameworks, with the same icon names and props as `lite-icons-react`: `lite-icons-vue`
+  (Vue 3), `lite-icons-svelte` (Svelte 4 and 5), `lite-icons-astro` (Astro, no client JavaScript),
+  `lite-icons-react-native` (react-native-svg) and `lite-icons-angular` (standalone `<lite-icon>` plus icon data).
+  Listed on `/packages`, with an "Other frameworks" section in the Docs.
 - Figma Community file "Lite Icons (Community)": all 1,253 icons as components with a Style variant (Stroke,
   Solid, Twotone), grouped by category, with real cut-outs, plus a cover and a Getting started page. Built with
   `scripts/figma-community/`. Linked from `/packages` and the Docs FAQ.

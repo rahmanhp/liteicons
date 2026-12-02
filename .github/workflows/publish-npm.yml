@@ -1,9 +1,11 @@
 name: Publish npm packages
 
-# Manual only: Actions → "Publish npm packages" → Run workflow. Publishes lite-icons (core) and lite-icons-react.
+# Manual only: Actions → "Publish npm packages" → Run workflow. Publishes every package in PACKAGES, core first.
 # Uses npm Trusted Publishing (OIDC): no token. Each package lists this repo and this workflow file
 # (publish-npm.yml) as its trusted publisher on npmjs.com (package → Settings → Trusted publishing).
 # The repository is private, so npm publishes without a provenance statement.
+# A brand-new package can't have a trusted publisher until it exists on npm, so its first publish uses the NPM_TOKEN
+# secret as a fallback; npm prefers Trusted Publishing whenever it is set up for the package.
 on:
   workflow_dispatch:
     inputs:
@@ -16,10 +18,13 @@ permissions:
   contents: read
   id-token: write # lets npm verify this workflow (Trusted Publishing)
 
+env:
+  PACKAGES: lite-icons lite-icons-react lite-icons-vue lite-icons-react-native lite-icons-svelte lite-icons-astro lite-icons-angular
+
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -35,7 +40,8 @@ jobs:
       - run: npm run package:build
       - name: Check the versions aren't published yet
         run: |
-          for dir in packages/lite-icons packages/lite-icons-react; do
+          for pkg in $PACKAGES; do
+            dir=packages/$pkg
             name=$(node -p "require('./$dir/package.json').name")
             version=$(node -p "require('./$dir/package.json').version")
             if npm view "$name@$version" version >/dev/null 2>&1; then
@@ -46,10 +52,10 @@ jobs:
       - name: Pack (dry run)
         if: ${{ inputs.dry_run }}
         run: |
-          (cd packages/lite-icons && npm publish --dry-run)
-          (cd packages/lite-icons-react && npm publish --dry-run)
+          for pkg in $PACKAGES; do (cd packages/$pkg && npm publish --dry-run); done
       - name: Publish
         if: ${{ !inputs.dry_run }}
         run: |
-          (cd packages/lite-icons && npm publish)
-          (cd packages/lite-icons-react && npm publish)
+          for pkg in $PACKAGES; do (cd packages/$pkg && npm publish); done
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

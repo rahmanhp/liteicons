@@ -14,18 +14,18 @@ test.describe("navigation", () => {
       await expect(toggle).toHaveAttribute("aria-expanded", "true");
       await expect(toggle).toHaveAccessibleName("Close menu");
       const menu = page.getByRole("navigation", { name: "Menu" });
-      await expect(menu.getByRole("link", { name: /Support this/ })).toHaveAttribute("href", SUPPORT);
+      await expect(menu.getByRole("link", { name: /^Support/ })).toHaveAttribute("href", SUPPORT);
       await expect(menu.getByRole("link", { name: "Privacy & cookies" })).toBeVisible();
       await page.keyboard.press("Escape");
       await expect(menu).toBeHidden();
       await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
     } else {
       await expect(page.getByRole("button", { name: "Open menu" })).toBeHidden();
-      const link = page.getByRole("banner").getByRole("link", { name: /Support this/ });
+      const link = page.getByRole("banner").getByRole("link", { name: /^Support/ });
       await expect(link).toHaveAttribute("href", SUPPORT);
       await expect(link).toHaveAttribute("target", "_blank");
     }
-    await expect(page.getByRole("contentinfo").getByRole("link", { name: /Support this/ })).toHaveAttribute("href", SUPPORT);
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: /^Support/ })).toHaveAttribute("href", SUPPORT);
   });
 
   test("the mobile menu navigates and closes", async ({ page, isMobile }) => {

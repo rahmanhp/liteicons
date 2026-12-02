@@ -259,7 +259,18 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
         personal and commercial projects. Credit is required, and the icons themselves may not be resold.
       </p>
       <h3>Is there a Figma library?</h3>
-      <p>The icons are maintained in Figma. A public community file is planned.</p>
+      <p>
+        Yes. The{" "}
+        <a href={SITE.figmaFileUrl} target="_blank" rel="noopener noreferrer">
+          Lite Icons file on Figma Community
+        </a>{" "}
+        has every icon as a component with a Style variant (Stroke, Solid, Twotone). Duplicate it, then find icons in
+        the Assets panel. To search and insert icons while you design, use the{" "}
+        <a href={SITE.figmaPluginUrl} target="_blank" rel="noopener noreferrer">
+          Figma plugin
+        </a>
+        .
+      </p>
       <h3>Can I request an icon?</h3>
       <p>Icon requests aren’t open yet. New icons are added in batches and listed in the changelog below.</p>
 
@@ -275,7 +286,7 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
         <li>A page for every icon, plus documentation, license and legal pages.</li>
         <li>Download all: every icon as SVG and 512px PNG in one ZIP, in a white and a black version.</li>
         <li>Bundle: pick icons one by one, each in its own style and color, and download them as one ZIP.</li>
-        <li>Menu on small screens, and a Support this link.</li>
+        <li>Menu on small screens, and a Support link.</li>
         <li>
           npm packages: <code>lite-icons</code> (JavaScript, any framework) and <code>lite-icons-react</code>.
         </li>

@@ -73,6 +73,13 @@ const TOOLS: Card[] = [
     description: "Search Lite Icons inside Figma and FigJam, pick a style, size and color, and click or drag to insert editable vectors.",
     links: [{ label: "Open in Figma Community", href: SITE.figmaPluginUrl, primary: true, external: true }],
   },
+  {
+    icon: "grid-four",
+    name: "Figma file",
+    badge: "Components",
+    description: `All ${count} icons as Figma components with a Style variant (Stroke, Solid, Twotone), grouped by category. Duplicate it and use the icons from the Assets panel.`,
+    links: [{ label: "Duplicate from Figma Community", href: SITE.figmaFileUrl, primary: true, external: true }],
+  },
 ];
 
 export default function PackagesPage() {

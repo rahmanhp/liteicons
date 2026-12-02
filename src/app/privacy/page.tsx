@@ -101,7 +101,7 @@ export default function PrivacyPage() {
 
       <h2 id="support">Support link</h2>
       <p>
-        <strong>Support this</strong> opens PayPal in a new tab. Any payment happens on PayPal, under{" "}
+        <strong>Support</strong> opens PayPal in a new tab. Any payment happens on PayPal, under{" "}
         <a href="https://www.paypal.com/myaccount/privacy/privacyhub">PayPal’s privacy policy</a>. This site never sees
         or stores payment details.
       </p>

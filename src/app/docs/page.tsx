@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProsePage } from "@/components/prose-page";
-import { isFigmaPluginLive } from "@/lib/availability";
+import { isFigmaPluginLive, npmVersion } from "@/lib/availability";
 import { CATEGORIES, ICONS } from "@/lib/icons";
 import { formatReleaseDate } from "@/lib/release";
 import { SITE } from "@/lib/site";
@@ -29,11 +29,48 @@ const TOC = [
   { id: "changelog", label: "Changelog" },
 ];
 
-// Checked hourly: the plugin links switch on once the plugin has passed Figma's review.
+const FRAMEWORKS = [
+  { name: "Vue 3", pkg: "lite-icons-vue", code: `npm install lite-icons-vue
+
+<script setup>
+import { HeartIcon, StarSolidIcon } from "lite-icons-vue";
+</script>
+
+<HeartIcon :size="20" class="text-red-600" />
+<StarSolidIcon title="Favorite" color="#f59e0b" />` },
+  { name: "Svelte", pkg: "lite-icons-svelte", code: `npm install lite-icons-svelte
+
+<script>
+  import { HeartIcon } from "lite-icons-svelte";
+</script>
+
+<HeartIcon size={20} class="text-red-600" />` },
+  { name: "Astro", pkg: "lite-icons-astro", code: `npm install lite-icons-astro
+
+---
+import { HeartIcon } from "lite-icons-astro";
+---
+<HeartIcon size={20} class="text-red-600" />` },
+  { name: "React Native", pkg: "lite-icons-react-native", code: `npm install lite-icons-react-native react-native-svg
+
+import { HeartIcon } from "lite-icons-react-native";
+
+<HeartIcon size={24} color="#e11d48" title="Like" />` },
+  { name: "Angular", pkg: "lite-icons-angular", code: `npm install lite-icons-angular
+
+import { LiteIconComponent, heartIcon } from "lite-icons-angular";
+// add LiteIconComponent to your component's imports, then:
+<lite-icon [icon]="heartIcon" [size]="20" title="Like" />` },
+];
+
+// Checked hourly: the plugin links switch on once the plugin has passed Figma's review, and the framework
+// install examples once the packages are on npm.
 export const revalidate = 3600; // same as REVALIDATE_SECONDS (Next.js needs a literal here)
 
 export default async function DocsPage() {
-  const pluginLive = await isFigmaPluginLive();
+  const [pluginLive, versions] = await Promise.all([isFigmaPluginLive(), Promise.all(FRAMEWORKS.map((f) => npmVersion(f.pkg)))]);
+  // Framework packages show their install example only once they're on npm.
+  const frameworks = FRAMEWORKS.map((f, i) => ({ ...f, live: versions[i] !== null }));
   return (
     <ProsePage
       eyebrow="Documentation"
@@ -179,52 +216,20 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
         Vue, Svelte, Astro, React Native and Angular. Each also has per-style entries, for example{" "}
         <code>lite-icons-vue/solid</code>.
       </p>
-      <h3>Vue 3</h3>
-      <pre>
-        <code>{`npm install lite-icons-vue
-
-<script setup>
-import { HeartIcon, StarSolidIcon } from "lite-icons-vue";
-</script>
-
-<HeartIcon :size="20" class="text-red-600" />
-<StarSolidIcon title="Favorite" color="#f59e0b" />`}</code>
-      </pre>
-      <h3>Svelte</h3>
-      <pre>
-        <code>{`npm install lite-icons-svelte
-
-<script>
-  import { HeartIcon } from "lite-icons-svelte";
-</script>
-
-<HeartIcon size={20} class="text-red-600" />`}</code>
-      </pre>
-      <h3>Astro</h3>
-      <pre>
-        <code>{`npm install lite-icons-astro
-
----
-import { HeartIcon } from "lite-icons-astro";
----
-<HeartIcon size={20} class="text-red-600" />`}</code>
-      </pre>
-      <h3>React Native</h3>
-      <pre>
-        <code>{`npm install lite-icons-react-native react-native-svg
-
-import { HeartIcon } from "lite-icons-react-native";
-
-<HeartIcon size={24} color="#e11d48" title="Like" />`}</code>
-      </pre>
-      <h3>Angular</h3>
-      <pre>
-        <code>{`npm install lite-icons-angular
-
-import { LiteIconComponent, heartIcon } from "lite-icons-angular";
-// add LiteIconComponent to your component's imports, then:
-<lite-icon [icon]="heartIcon" [size]="20" title="Like" />`}</code>
-      </pre>
+      {frameworks.map((f) => (
+        <div key={f.pkg}>
+          <h3>{f.name}</h3>
+          {f.live ? (
+            <pre>
+              <code>{f.code}</code>
+            </pre>
+          ) : (
+            <p>
+              <code>{f.pkg}</code> is coming soon on npm.
+            </p>
+          )}
+        </div>
+      ))}
 
       <h2 id="size-color">Size & color</h2>
       <ul>
@@ -368,7 +373,8 @@ import { LiteIconComponent, heartIcon } from "lite-icons-angular";
         </li>
         <li>
           New npm packages: <code>lite-icons-vue</code>, <code>lite-icons-svelte</code>, <code>lite-icons-astro</code>,{" "}
-          <code>lite-icons-react-native</code> and <code>lite-icons-angular</code>.
+          <code>lite-icons-react-native</code> and <code>lite-icons-angular</code>
+          {frameworks.every((f) => f.live) ? "." : " (coming soon on npm)."}
         </li>
         <li>Tooltips stay on screen near the edges, and code blocks wrap instead of scrolling sideways.</li>
         <li>The share image uses Inter, and the Support link has a shorter label.</li>

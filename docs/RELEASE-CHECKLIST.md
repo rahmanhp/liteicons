@@ -44,17 +44,29 @@ npm Support (Account) on Dec 3. The GitHub repository and the Vercel project are
 
 **High priority — security (`npm audit`, Dec 3)**
 
-- [ ] Vitest 3.2.7 → **5.1.1** (released Nov 18; 5.1.2 is under two weeks old). Fixes critical advisories in
+- [x] Vitest 3.2.7 → **5.1.1** (released Nov 18; 5.1.2 is under two weeks old). Fixes critical advisories in
       `tinypool` (prototype pollution → RCE) and `@vitest/mocker` (path traversal, code injection), affected up to
       4.1.10. Test tooling only, not shipped to the site. Two majors at once: check the 4.x and 5.x migration notes
       against `vitest.config.ts` and `tests/unit/`
-- [ ] Next.js 15.5.29 → **16** (pick a 16.x release at least two weeks old). Fixes a high advisory in the `postcss`
+  - Done Dec 3 (`bd5e9cc`). `@types/node` moved to `^22.20.5` (Vitest 5 peer; matches `.nvmrc`). npm 10.9 hits an
+    arborist bug (`Cannot read properties of null (reading 'edgesOut')`) on this install; the lockfile was made with
+    `npx npm@11 install`, and `npm ci` on npm 10 works with it
+- [x] Next.js 15.5.29 → **16** (pick a 16.x release at least two weeks old). Fixes a high advisory in the `postcss`
       bundled by Next (XSS in stringify, arbitrary `.map` file read via `sourceMappingURL`); build time only. No
       Next 15 release has the fix, only 16.3 and later
+  - Done Dec 3 (`9ecc6ca`): Next and `eslint-config-next` **16.4.6** (Nov 9). `npm audit` reports 0
+    vulnerabilities. `src/middleware.ts` → `src/proxy.ts`; ESLint flat config without `@eslint/eslintrc`; the new
+    `react-hooks/set-state-in-effect` errors fixed in theme toggle, version chip, mobile menu, stats dashboard and
+    icon browser (one intended URL restore after hydration keeps a commented disable); `tsconfig` `jsx` is now
+    `react-jsx` (set by Next)
+  - Check on the `dev` preview: theme toggle, version chip tooltip, mobile menu closing after navigating, Retry
+    when icons fail to load, `/stats` password and dashboard refresh
 
 **Normal priority**
 
-- [ ] TypeScript `^5` → 7, after Next.js 16 (two majors at once; check `typescript-eslint` and Next support first)
+- [ ] TypeScript `^5` → 7, after Next.js 16 — **blocked for now**: TypeScript 7 (7.0.2) ships no classic JS API
+      (only `unstable/*`), `typescript-eslint` 8.74 supports `typescript <6.1.0`, and Next's build type check needs
+      the same API. Wait for `typescript-eslint` and Next to support 7; TypeScript 6.0.3 is possible in between
 - [ ] `@upstash/redis` 1.41.1 (Dependabot PR #11, after Dec 8)
 
 Order for the major upgrades, one at a time: Vitest 5 → Next.js 16 → TypeScript 7.

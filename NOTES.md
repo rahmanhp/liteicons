@@ -13,7 +13,7 @@ License.
 - Storage: Upstash Redis for the private `/stats` counts; bundle and theme in LocalStorage
 - Packages: `lite-icons`, `lite-icons-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular` (npm)
 - Testing: Vitest (unit), Playwright + axe-core (end-to-end, accessibility)
-- Hosting: Vercel (project `lite-icons`, domain liteicons.vercel.app)
+- Hosting: Vercel (project `liteicons`, domain liteicons.vercel.app)
 - Design: Figma
 
 ---
@@ -22,7 +22,7 @@ License.
 
 ## Project Context:
 - Lite Icons, a free icon set and its website (liteicons.vercel.app), npm packages, Figma plugin and Figma
-  Community file. Repo: lite-icons. Design files: Lite Icons (website and design system) and Lite Icons (for
+  Community file. Repo: rahmanhp/liteicons (GitHub). Design files: Lite Icons (website and design system) and Lite Icons (for
   Community).
 
 ## Language & Communication Style:

@@ -151,7 +151,7 @@ render it and type-check it (`tests/unit/package.test.ts`, `tests/unit/framework
 - A new package's first publish uses the `NPM_TOKEN` secret, because a trusted publisher can only be added once the
   package exists. Add the trusted publisher on npmjs.com right after that first publish.
 - No token: publishing uses npm **Trusted Publishing**. On npmjs.com, each package has a trusted publisher set to
-  GitHub Actions, `rahmanhp/lite-icons`, workflow `publish-npm.yml`. The repository is private, so packages are
+  GitHub Actions, `rahmanhp/liteicons` (repository `liteicons`), workflow `publish-npm.yml`. The repository is private, so packages are
   published without provenance.
 - npm never accepts the same version twice: bump `version` in every `package.json` under `packages/` before publishing again.
 

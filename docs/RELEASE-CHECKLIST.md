@@ -15,12 +15,22 @@ After the release, move this file to `docs/history/RELEASE-<version>.md` and sta
 
 ## 0. Still open from 0.0.1
 
+Status on Dec 3, 2026: 0.0.1 is live on liteicons.vercel.app (`main` = `f3e9c8c`). The npm publish run failed with
+403 "Your account has been temporarily suspended" (nothing was published); Rahman contacted npm Support (Account)
+on Dec 3. The GitHub repository and the Vercel project are named `liteicons` (renamed from `lite-icons`).
+
+- [ ] Git tags `v0.0.0` (`a216c75`) and `v0.0.1` (`f3e9c8c`): created by Rahman (GitHub Releases or
+      `git tag -a … && git push origin v0.0.0 v0.0.1`); cloud sessions can't push tags
+
 - [ ] npm account unlocked by npm Support → run "Publish npm packages" on `main` (publishes all seven at 0.0.1;
       `NPM_TOKEN` is valid until about Dec 31, 2026)
-- [ ] Trusted Publishing on all seven packages (Allow npm publish), Publishing access → "disallow tokens", then
+- [ ] Trusted Publishing on all seven packages: GitHub Actions, user `rahmanhp`, repository `liteicons`, workflow
+      `publish-npm.yml`, no environment, **Allow npm publish** on; then Publishing access → "disallow tokens" and
       delete `NPM_TOKEN` (GitHub secret and npm token)
 - [ ] Figma plugin approved (the site switches the plugin links on by itself within an hour)
-- [ ] Figma "Lite Icons" file: website snapshots updated in place for 0.0.1 (after the npm packages are out)
+- [ ] Figma "Lite Icons" file (`I4Uv7aIETn39AecpwywG3p`, page Application): website snapshots replaced in place for
+      0.0.1, after the npm packages are out (Desktop and Mobile sections, Light/Dark, same names and positions;
+      shift rows down if a page got taller)
 
 ## 1. Scope
 

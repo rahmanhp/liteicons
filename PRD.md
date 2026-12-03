@@ -19,7 +19,7 @@ free for personal and commercial use with credit under the Lite Icons License; t
 | Stats | Upstash Redis (anonymous counts, private `/stats`) |
 | Packages | npm: `lite-icons`, `lite-icons-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular` |
 | Testing | Vitest (unit), Playwright + axe-core (end-to-end, accessibility) |
-| Hosting | Vercel (project `lite-icons`; liteicons.vercel.app) |
+| Hosting | Vercel (project `liteicons`; liteicons.vercel.app) |
 | Analytics | Vercel Web Analytics and Speed Insights |
 | Design | Figma |
 

@@ -16,8 +16,10 @@ After the release, move this file to `docs/history/RELEASE-<version>.md` and sta
 ## 0. Still open from 0.0.1
 
 Status on Dec 3, 2026: 0.0.1 is live on liteicons.vercel.app (`main` = `f3e9c8c`). The npm publish run failed with
-403 "Your account has been temporarily suspended" (nothing was published); Rahman contacted npm Support (Account)
-on Dec 3. The GitHub repository and the Vercel project are named `liteicons` (renamed from `lite-icons`).
+403 "Your account has been temporarily suspended" (0.0.1 was not published; npm only has `lite-icons` and
+`lite-icons-react` at `0.0.0` from an earlier run, the other five packages don't exist there yet); Rahman contacted
+npm Support (Account) on Dec 3. The GitHub repository and the Vercel project are named `liteicons` (renamed from
+`lite-icons`).
 
 - [ ] Git tags `v0.0.0` (`a216c75`) and `v0.0.1` (`f3e9c8c`): created by Rahman (GitHub Releases or
       `git tag -a … && git push origin v0.0.0 v0.0.1`); cloud sessions can't push tags
@@ -27,6 +29,8 @@ on Dec 3. The GitHub repository and the Vercel project are named `liteicons` (re
 - [ ] Trusted Publishing on all seven packages: GitHub Actions, user `rahmanhp`, repository `liteicons`, workflow
       `publish-npm.yml`, no environment, **Allow npm publish** on; then Publishing access → "disallow tokens" and
       delete `NPM_TOKEN` (GitHub secret and npm token)
+  - Only possible after the first publish: Vue, Svelte, Astro, React Native and Angular don't exist on npm yet, so
+    their settings can't be opened until 0.0.1 is out
 - [ ] Figma plugin approved (the site switches the plugin links on by itself within an hour)
 - [ ] Figma "Lite Icons" file (`I4Uv7aIETn39AecpwywG3p`, page Application): website snapshots replaced in place for
       0.0.1, after the npm packages are out (Desktop and Mobile sections, Light/Dark, same names and positions;
@@ -37,8 +41,28 @@ on Dec 3. The GitHub repository and the Vercel project are named `liteicons` (re
 - [ ] Every change for this version is on `dev` and listed below
   - Tooling and docs aligned with Calcsss: `CLAUDE.md`, `NOTES.md`, `PRD.md`, `.claude/`, husky + commitlint,
     commit-and-tag-version (`release`), `deploy.js`, `.gitattributes`, `PLAYWRIGHT_CHROMIUM_PATH`
-- [ ] `@upstash/redis` 1.41.1 (Dependabot PR, after Dec 8)
-- [ ] Major upgrades, one at a time: Vitest 5 → TypeScript 7 → Next.js 16
+
+**High priority — security (`npm audit`, Dec 3)**
+
+- [ ] Vitest 3.2.7 → **5.1.1** (released Nov 18; 5.1.2 is under two weeks old). Fixes critical advisories in
+      `tinypool` (prototype pollution → RCE) and `@vitest/mocker` (path traversal, code injection), affected up to
+      4.1.10. Test tooling only, not shipped to the site. Two majors at once: check the 4.x and 5.x migration notes
+      against `vitest.config.ts` and `tests/unit/`
+- [ ] Next.js 15.5.29 → **16** (pick a 16.x release at least two weeks old). Fixes a high advisory in the `postcss`
+      bundled by Next (XSS in stringify, arbitrary `.map` file read via `sourceMappingURL`); build time only. No
+      Next 15 release has the fix, only 16.3 and later
+
+**Normal priority**
+
+- [ ] TypeScript `^5` → 7, after Next.js 16 (two majors at once; check `typescript-eslint` and Next support first)
+- [ ] `@upstash/redis` 1.41.1 (Dependabot PR #11, after Dec 8)
+
+Order for the major upgrades, one at a time: Vitest 5 → Next.js 16 → TypeScript 7.
+
+**Later (not for this version)**
+
+- [ ] Custom domain (e.g. `liteicons.com`): update `SITE.url` in `src/lib/site.ts` and add a Domain property in
+      Search Console (see [SEO.md](SEO.md))
 
 ## 2. Checks on `dev`
 

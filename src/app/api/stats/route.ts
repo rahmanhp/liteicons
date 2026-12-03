@@ -4,7 +4,7 @@ import { readSummary } from "@/lib/stats-server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** Summary for the /stats dashboard. Protected by the middleware, and checked again here. */
+/** Summary for the /stats dashboard. Protected by the proxy (src/proxy.ts), and checked again here. */
 export async function GET(req: Request) {
   const auth = checkStatsAuth(req.headers.get("authorization"));
   if (auth === "disabled") return new Response("Not found", { status: 404, headers: STATS_HEADERS });

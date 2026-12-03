@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { StatsDashboard } from "@/components/stats-dashboard";
 
-// Private, password-protected (see src/middleware.ts) and kept out of search engines.
+// Private, password-protected (see src/proxy.ts) and kept out of search engines.
 export const metadata: Metadata = {
   title: "Stats",
   robots: { index: false, follow: false, nocache: true },

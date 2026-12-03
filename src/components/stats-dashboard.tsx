@@ -18,20 +18,24 @@ export function StatsDashboard() {
   const [now, setNow] = useState(() => Date.now());
   const busy = useRef(false);
 
-  const load = useCallback(async () => {
+  // State is only set once the request settles (never synchronously), so this is safe to call from an effect.
+  const load = useCallback(() => {
     if (busy.current) return;
     busy.current = true;
-    try {
-      const res = await fetch("/api/stats", { cache: "no-store" });
-      if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? `The stats API answered ${res.status}.`);
-      setData(await res.json());
-      setError(null);
-      setUpdatedAt(Date.now());
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Couldn’t load the stats.");
-    } finally {
-      busy.current = false;
-    }
+    fetch("/api/stats", { cache: "no-store" })
+      .then(async (res) => {
+        if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? `The stats API answered ${res.status}.`);
+        return (await res.json()) as StatsSummary;
+      })
+      .then((summary) => {
+        setData(summary);
+        setError(null);
+        setUpdatedAt(Date.now());
+      })
+      .catch((e) => setError(e instanceof Error ? e.message : "Couldn’t load the stats."))
+      .finally(() => {
+        busy.current = false;
+      });
   }, []);
 
   useEffect(() => {

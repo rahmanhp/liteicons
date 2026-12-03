@@ -1,16 +1,20 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId, useSyncExternalStore } from "react";
 import { Glyph } from "./glyph";
 import { Tooltip } from "./tooltip";
 
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
-  const tipId = useId();
+/** The theme lives on <html data-theme> (set before paint by the inline script in layout.tsx). */
+const readTheme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+const subscribeTheme = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+};
 
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
-  }, []);
+export function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => null);
+  const tipId = useId();
 
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
@@ -26,7 +30,6 @@ export function ThemeToggle() {
     try {
       localStorage.setItem("theme", next);
     } catch {}
-    setTheme(next);
   };
 
   const label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";

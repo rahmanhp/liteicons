@@ -59,9 +59,11 @@ export function IconBrowser() {
   const toast = useToast();
   const deferredQuery = useDeferredValue(query);
 
-  // Restore state from the URL once on mount.
+  // Restore state from the URL once on mount. The page is static, so the URL can only be read after hydration
+  // (reading it during render would mismatch the server HTML); this one-time sync is intended.
   useEffect(() => {
     const s = readUrl();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from the URL after hydration
     setQuery(s.query);
     setStyle(s.style);
     setSize(s.size);
@@ -86,9 +88,11 @@ export function IconBrowser() {
   }, [ready, query, style, size, color, category, selected]);
 
   const fetchStyle = useCallback((s: IconStyle) => {
-    setError(null);
     loadStyle(s)
-      .then((d) => setData((prev) => ({ ...prev, [s]: d })))
+      .then((d) => {
+        setError(null);
+        setData((prev) => ({ ...prev, [s]: d }));
+      })
       .catch((e: Error) => setError(e.message));
   }, []);
 
@@ -293,7 +297,10 @@ export function IconBrowser() {
           {error && (
             <div role="alert" className="mb-6 flex items-center justify-between gap-4 rounded-xl border border-line bg-surface p-4 text-[14px]">
               <span>Icons didn’t load. Check your connection and try again.</span>
-              <button type="button" onClick={() => fetchStyle(style)} className="h-9 rounded-lg bg-fg px-3 font-medium text-inverse">
+              <button type="button" onClick={() => {
+                  setError(null);
+                  fetchStyle(style);
+                }} className="h-9 rounded-lg bg-fg px-3 font-medium text-inverse">
                 Retry
               </button>
             </div>

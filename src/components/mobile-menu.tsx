@@ -25,8 +25,12 @@ export function MobileMenu() {
   const root = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
-  // Close after navigating.
-  useEffect(() => setOpen(false), [pathname]);
+  // Close after navigating (adjusted during render, so the closed menu shows in the same paint).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     if (!open) return;

@@ -1,19 +1,25 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { formatReleaseDate, releasedAgo } from "@/lib/release";
 import { SITE } from "@/lib/site";
 import { Tooltip } from "./tooltip";
 
+const noopSubscribe = () => () => {};
+
 /** "v0.0.1 · Dec 2, 2026" with a "Released … ago" tooltip. On small screens only the version shows; tap to see the date. */
 export function VersionChip() {
-  const [ago, setAgo] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   const tipId = useId();
   const date = formatReleaseDate(SITE.releaseDate);
 
-  useEffect(() => setAgo(releasedAgo(SITE.releaseDate)), []);
+  // Relative time depends on the visitor's clock: computed on the client only, so hydration matches the static HTML.
+  const ago = useSyncExternalStore(
+    noopSubscribe,
+    () => releasedAgo(SITE.releaseDate),
+    () => null,
+  );
 
   useEffect(() => {
     if (!open) return;

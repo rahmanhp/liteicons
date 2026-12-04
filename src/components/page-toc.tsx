@@ -99,43 +99,46 @@ function MobileToc({ toc, active, activeLabel }: { toc: TocItem[]; active: strin
   return (
     <div
       ref={root}
-      className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-[480px] rounded-2xl border border-line bg-surface shadow-pop lg:hidden"
+      className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-[480px] lg:hidden"
     >
-      {/* Always mounted so it can animate both ways: height (grid rows) and opacity. Closed, it is inert and
-          invisible (visibility flips at the end of the transition, so the collapse still shows). */}
+      {/* A panel floating above the bar. Always mounted so it animates both ways, with transform and opacity only:
+          the compositor runs those, so they stay smooth while the page scrolls (animating height did not, on iOS).
+          Closed, it is inert and invisible; visibility flips at the end of the closing transition. */}
       <div
         inert={!open}
-        className={`grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-[var(--ease-out-soft)] ${
-          open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+        className={`absolute inset-x-0 bottom-full mb-2 origin-bottom rounded-2xl border border-line bg-surface shadow-pop transition-[translate,scale,opacity,visibility] will-change-[translate,scale,opacity] ${
+          open
+            ? "visible translate-y-0 scale-100 opacity-100 duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)]"
+            : "invisible translate-y-3 scale-[0.96] opacity-0 duration-200 ease-[cubic-bezier(0.4,0,1,1)]"
         }`}
       >
-        <div className="min-h-0 overflow-hidden">
-          <nav
-            id={listId}
-            aria-label="On this page"
-            className="max-h-[min(60dvh,440px)] overflow-y-auto overscroll-contain border-b border-line p-2"
-          >
-            <p className="px-3 pb-1 pt-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-fg-subtle">On this page</p>
-            <ul>
-              {toc.map((t) => (
-                <li key={t.id}>
-                  <a
-                    href={`#${t.id}`}
-                    aria-current={t.id === active ? "location" : undefined}
-                    onClick={() => setOpen(false)}
-                    className="flex h-10 items-center gap-2.5 rounded-lg px-3 text-[14px] text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-[current=location]:bg-muted aria-[current=location]:font-medium aria-[current=location]:text-fg"
-                  >
-                    <span
-                      aria-hidden
-                      className={`size-1.5 shrink-0 rounded-full ${t.id === active ? "bg-fg" : "bg-transparent"}`}
-                    />
-                    {t.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
+        <nav
+          id={listId}
+          aria-label="On this page"
+          className={`max-h-[min(60dvh,440px)] overflow-y-auto overscroll-contain p-2 transition-opacity ${
+            open ? "opacity-100 delay-[40ms] duration-200" : "opacity-0 duration-100"
+          }`}
+        >
+          <p className="px-3 pb-1 pt-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-fg-subtle">On this page</p>
+          <ul>
+            {toc.map((t) => (
+              <li key={t.id}>
+                <a
+                  href={`#${t.id}`}
+                  aria-current={t.id === active ? "location" : undefined}
+                  onClick={() => setOpen(false)}
+                  className="flex h-10 items-center gap-2.5 rounded-lg px-3 text-[14px] text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-[current=location]:bg-muted aria-[current=location]:font-medium aria-[current=location]:text-fg"
+                >
+                  <span
+                    aria-hidden
+                    className={`size-1.5 shrink-0 rounded-full ${t.id === active ? "bg-fg" : "bg-transparent"}`}
+                  />
+                  {t.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
       <button
         ref={button}
@@ -143,11 +146,11 @@ function MobileToc({ toc, active, activeLabel }: { toc: TocItem[]; active: strin
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={listId}
-        className="flex h-12 w-full items-center gap-3 rounded-2xl px-4 text-left"
+        className="flex h-12 w-full items-center gap-3 rounded-2xl border border-line bg-surface px-4 text-left shadow-pop"
       >
         <span className="text-[12px] font-medium text-fg-subtle">On this page</span>
         <span className="min-w-0 flex-1 truncate text-[14px] font-medium">{activeLabel}</span>
-        <Glyph name="chevron-down" size={16} className={`shrink-0 text-fg-muted transition-transform duration-200 ease-[var(--ease-out-soft)] ${open ? "" : "rotate-180"}`} />
+        <Glyph name="chevron-down" size={16} className={`shrink-0 text-fg-muted transition-transform duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] ${open ? "" : "rotate-180"}`} />
       </button>
     </div>
   );

@@ -1,6 +1,6 @@
 # Release checklist — 0.0.2, then 0.1.0
 
-- **0.0.2** (after Dec 8): maintenance and security upgrades, the mobile menu fix and the Docs side navigation. The
+- **0.0.2** (Dec 4): maintenance and security upgrades, the mobile menu fix and the Docs side navigation. The
   npm packages move to 0.0.2 in the repo with everything else but are **not published**.
 - **0.1.0** (once npm Support unlocks the account): the npm packages launch.
 
@@ -71,26 +71,25 @@ Already on `dev`:
       icon browser no longer rewrites the URL when its query hasn't changed (that triggered a Next.js router update
       that dropped the hash). This was also the flaky "hero buttons" e2e test
 
-To do:
-
-- [ ] `@upstash/redis` 1.41.1 (Dependabot PR #11, after Dec 8)
+Moved to 0.1.0: `@upstash/redis` 1.41.1 (Dependabot PR #11, not two weeks old before Dec 8; Rahman released on
+Dec 4).
 
 ### Checks on `dev`
 
-- [ ] CI is green on the latest `dev` push (check job and e2e job)
-- [ ] Locally: `npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e`
-- [ ] Vercel preview of `dev` at 1440, 1080, 1079, 768 and 375px, light and dark. Look at:
+- [x] CI is green on the latest `dev` push (check job and e2e job)
+- [x] Locally: `npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e`
+- [x] Vercel preview of `dev` at 1440, 1080, 1079, 768 and 375px, light and dark. Look at:
   - Theme toggle, version chip tooltip, Retry when icons fail to load, `/stats` password and dashboard refresh
   - Mobile menu: covers the screen with the header blur, the page behind doesn't scroll, the menu scrolls on a
     short screen (iPhone in landscape), closes after navigating
   - Docs: sidebar marks the current section while scrolling; on a phone the bottom bar opens and collapses with an
     animation (on a tap, a pick and while scrolling the page)
   - Home: "Explore icons" jumps to the icons right after the page loads
-- [ ] Rahman confirms `dev` is bug-free and says to release
+- [x] Rahman confirms `dev` is bug-free and says to release (Dec 4)
 
 ### Release
 
-- [ ] `CHANGELOG.md` and the Docs changelog written by hand, user-facing language
+- [x] `CHANGELOG.md` and the Docs changelog written by hand, user-facing language
 - [ ] `node deploy.js preview 0.0.2` shows the intended version
 - [ ] `node deploy.js release "chore: release 0.0.2" 0.0.2` (bumps every version, sets `releaseDate`, tags `dev`)
 - [ ] `node deploy.js deploy "chore: deploy 0.0.2"` on the same day (`releaseDate` = day of the push to `main`)
@@ -112,6 +111,10 @@ To do:
     2027. If the account is unlocked after that, the first publish is done by Rahman from his machine
     (`npm publish` with a 2FA code), then Trusted Publishing is set up
   - A new Trusted Publishing configuration must publish within **2 days**, or it expires and has to be recreated
+
+### Scope
+
+- [ ] `@upstash/redis` 1.41.1 (Dependabot PR #11, after Dec 8)
 
 ### Release
 

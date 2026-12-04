@@ -46,21 +46,33 @@ test.describe("docs: on this page", () => {
   });
 });
 
-test("the mobile menu scrolls on short screens", async ({ page, isMobile }) => {
+test("the mobile menu covers the page, locks its scroll and scrolls itself", async ({ page, isMobile }) => {
   test.skip(!isMobile, "mobile only");
   await page.setViewportSize({ width: 412, height: 320 });
   await page.goto("/docs");
   // A backdrop-filter on the header would make it the menu's containing block, which iOS Safari can't touch-scroll.
   await expect(page.getByRole("banner")).toHaveCSS("backdrop-filter", "none");
+  await page.evaluate(() => window.scrollTo(0, 600));
   await page.getByRole("button", { name: "Open menu" }).click();
   const menu = page.getByRole("navigation", { name: "Menu" });
+
+  // Full height below the header, scrollable when taller than the screen (measured once it has slid in).
+  await menu.evaluate((n) => Promise.all(n.getAnimations().map((a) => a.finished)));
   const { scrollable, bottom } = await menu.evaluate((n) => ({
     scrollable: n.scrollHeight > n.clientHeight,
     bottom: n.getBoundingClientRect().bottom,
   }));
   expect(scrollable).toBe(true);
-  expect(bottom).toBeLessThanOrEqual(320);
+  expect(bottom).toBe(320);
   const last = menu.getByRole("link", { name: "Privacy & cookies" });
   await last.scrollIntoViewIfNeeded();
   await expect(last).toBeInViewport();
+
+  // The page behind stays put while the menu is open, and is released when it closes.
+  await expect(page.locator("html")).toHaveCSS("overflow-y", "hidden");
+  expect(await page.evaluate(() => window.scrollY)).toBe(600);
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(page.locator("html")).not.toHaveCSS("overflow-y", "hidden");
+  expect(await page.evaluate(() => window.scrollY)).toBe(600);
 });

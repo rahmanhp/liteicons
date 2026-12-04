@@ -72,7 +72,7 @@ if (action === "build") {
   const proceed = (message) => {
     commitAndRun(message, () => {
       run(`npx commit-and-tag-version${releaseAsFlag}`);
-      run("git push --follow-tags origin dev");
+      run("git push origin dev");
     });
   };
 

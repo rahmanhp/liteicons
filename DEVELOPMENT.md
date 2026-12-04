@@ -70,7 +70,9 @@ While Lite Icons is in 0.0.x, pass the target version to `release` (see below) i
 
 ## Release and deploy
 
-`release` and `deploy` are separate: `release` only bumps the versions and tags `dev`; `deploy` only syncs
+`release` and `deploy` are separate: `release` only bumps the versions and commits
+`chore(release): x.y.z` on `dev` (no git tag: cloud sessions can't create tags, and the release commit marks the
+release); `deploy` only syncs
 branches and ships to production. Run `release` once, then `deploy` on the same day, only after Rahman confirms
 `dev` is bug-free and says to release. Follow [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md).
 
@@ -109,6 +111,8 @@ node deploy.js preview [target-version]
   `lite-icons` and `lite-icons-react`.
 - **0.0.1** (Dec 3, 2026): Figma plugin (in review at Figma), Figma Community file, and npm packages for Vue,
   Svelte, Astro, React Native and Angular.
+- **0.0.2** (Dec 4, 2026): Next.js 16 and Vitest 5 (security), the full-screen mobile menu and the Docs "On this
+  page" navigation. npm packages not published (the npm account is suspended).
 
 ## Troubleshooting
 

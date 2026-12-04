@@ -53,14 +53,21 @@ Already on `dev`:
     flat config without `@eslint/eslintrc`; the new `react-hooks/set-state-in-effect` errors fixed in theme toggle,
     version chip, mobile menu, stats dashboard and icon browser (one intended URL restore after hydration keeps a
     commented disable); `tsconfig` `jsx` is now `react-jsx` (set by Next)
-- [x] Fix: the mobile menu scrolls when it is taller than the screen. The header blur moved to its own layer: a
-      `backdrop-filter` on the header made it the containing block of the fixed menu, which iOS Safari can't
-      touch-scroll; the menu also contains its overscroll
+- [x] Fix: the mobile menu covers the whole screen below the header, with the same blur as the header; the page
+      behind can't scroll while it is open (no sideways shift) and the menu scrolls itself when it is taller than
+      the screen. A tap on its empty area closes it; widening the window past the header breakpoint closes it too
+  - The header blur moved to its own layer: a `backdrop-filter` on the header made it the containing block of the
+    fixed menu, which iOS Safari can't touch-scroll
 - [x] Feature: Docs "On this page" navigation (`src/components/page-toc.tsx`, used by every page with a `toc`)
   - From 1024px: sticky sidebar with the current section marked (`aria-current="location"`)
   - Below 1024px: a bar at the bottom shows the current section; it opens the list, which collapses on a pick, on
-    scroll, on a tap outside and with Escape (focus returns to the bar)
+    scroll, on a tap outside and with Escape (focus returns to the bar). Opening and closing both animate (height
+    and fade, 200ms; instant with reduced motion); closed, the list is inert
   - e2e: `tests/e2e/docs-toc.spec.ts`
+
+- [x] Fix: "Explore icons" sometimes lost its `#icons` jump when clicked while the page was still loading. The
+      icon browser no longer rewrites the URL when its query hasn't changed (that triggered a Next.js router update
+      that dropped the hash). This was also the flaky "hero buttons" e2e test
 
 To do:
 
@@ -72,8 +79,11 @@ To do:
 - [ ] Locally: `npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e`
 - [ ] Vercel preview of `dev` at 1440, 1080, 1079, 768 and 375px, light and dark. Look at:
   - Theme toggle, version chip tooltip, Retry when icons fail to load, `/stats` password and dashboard refresh
-  - Mobile menu: closes after navigating; scrolls on a short screen (iPhone in landscape)
-  - Docs: sidebar marks the current section while scrolling; on a phone the bottom bar opens, jumps and collapses
+  - Mobile menu: covers the screen with the header blur, the page behind doesn't scroll, the menu scrolls on a
+    short screen (iPhone in landscape), closes after navigating
+  - Docs: sidebar marks the current section while scrolling; on a phone the bottom bar opens and collapses with an
+    animation (on a tap, a pick and while scrolling the page)
+  - Home: "Explore icons" jumps to the icons right after the page loads
 - [ ] Rahman confirms `dev` is bug-free and says to release
 
 ### Release

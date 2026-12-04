@@ -43,9 +43,23 @@ export function MobileMenu() {
     const onPointer = (e: PointerEvent) => {
       if (!root.current?.contains(e.target as Node)) setOpen(false);
     };
+    // The menu covers the page, so the page behind it stays put. The scrollbar's width is kept as padding so
+    // nothing shifts sideways while it is hidden.
+    const html = document.documentElement;
+    const gap = window.innerWidth - html.clientWidth;
+    const prev = { overflow: html.style.overflow, paddingRight: document.body.style.paddingRight };
+    html.style.overflow = "hidden";
+    if (gap > 0) document.body.style.paddingRight = `${gap}px`;
+    // The menu only exists below the header breakpoint: widening the window past it closes the menu.
+    const wide = window.matchMedia("(min-width: 67.5rem)");
+    const onWide = () => wide.matches && setOpen(false);
+    wide.addEventListener("change", onWide);
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
     return () => {
+      html.style.overflow = prev.overflow;
+      document.body.style.paddingRight = prev.paddingRight;
+      wide.removeEventListener("change", onWide);
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
     };
@@ -70,7 +84,9 @@ export function MobileMenu() {
         <nav
           id="mobile-menu"
           aria-label="Menu"
-          className="fixed inset-x-0 top-14 z-40 max-h-[calc(100dvh-56px)] overflow-y-auto overscroll-contain border-b border-line bg-bg px-4 pb-5 pt-2 shadow-pop motion-safe:animate-[menu-in_160ms_var(--ease-out-soft)]"
+          // A tap on the empty area of the overlay closes it, like a tap outside.
+          onClick={(e) => e.target === e.currentTarget && setOpen(false)}
+          className="fixed inset-x-0 bottom-0 top-[57px] z-40 overflow-y-auto overscroll-contain bg-bg/90 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur supports-[backdrop-filter]:bg-bg/75 motion-safe:animate-[menu-in_160ms_var(--ease-out-soft)]"
         >
           <ul>
             {MAIN.map((l) => (

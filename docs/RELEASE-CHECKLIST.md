@@ -6,7 +6,8 @@
 
 While Lite Icons is in 0.0.x, pass the version explicitly (`node deploy.js preview 0.1.0` shows what `release` will
 produce). Tick `[x]` when an item is done; write a note under an item when something needs changing. After each
-release, copy its part of this file to `docs/history/RELEASE-<version>.md` and remove it here.
+release, copy its part of this file to `docs/history/RELEASE-<version>.md` and remove it here. Releases are
+untagged (cloud sessions can't create git tags); Figma website snapshots are made once per major (see "Later").
 
 **Links**
 
@@ -26,11 +27,7 @@ repository and the Vercel project are named `liteicons`.
 
 ## Not tied to a version
 
-- [ ] Git tags `v0.0.0` (`a216c75`), `v0.0.1` (`f3e9c8c`) and `v0.0.2` (`3b2ac81`): created by Rahman (GitHub
-      Releases or `git tag -a … && git push origin v0.0.0 v0.0.1 v0.0.2`); cloud sessions can't push tags
 - [ ] Figma plugin approved (the site switches the plugin links on by itself within an hour)
-- [ ] Figma "Lite Icons" file (`I4Uv7aIETn39AecpwywG3p`, page Application): website snapshots of 0.0.2 replaced in
-      place (Desktop and Mobile sections, Light/Dark, same names and positions; shift rows down if a page got taller)
 - [ ] SEO: indexing in Google Search Console (see [SEO.md](SEO.md))
 
 ---
@@ -60,11 +57,15 @@ repository and the Vercel project are named `liteicons`.
       `publish-npm.yml`, no environment, **Allow npm publish** on (configurations made after Sep 3, 2026 default to
       stage-only); then Publishing access → "disallow tokens" and delete `NPM_TOKEN` (GitHub secret and npm token)
 - [ ] Packages and Docs pages switch from "Coming soon" to live by themselves (within an hour)
-- [ ] Figma snapshots updated in place; this part copied to `docs/history/RELEASE-0.1.0.md`
+- [ ] This part copied to `docs/history/RELEASE-0.1.0.md`
 
 ---
 
 ## Later (not planned for a version)
+
+- [ ] Before releasing **1.0.0**: snapshot production (the last 0.x) in the Figma "Lite Icons" file
+      (`I4Uv7aIETn39AecpwywG3p`, page Application: Desktop and Mobile sections, Light/Dark). Same before each
+      next major (the last 1.x before 2.0.0, and so on)
 
 - [ ] TypeScript `^5` → 7 — **blocked for now**: TypeScript 7 (7.0.2) ships no classic JS API (only `unstable/*`),
       `typescript-eslint` 8.74 supports `typescript <6.1.0`, and Next's build type check needs the same API. Wait

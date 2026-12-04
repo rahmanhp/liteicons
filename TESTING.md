@@ -50,6 +50,9 @@ npm run test:e2e
   downloads a ZIP whose files and colors are checked.
 - **`stats.spec.ts`**: `/stats` needs the password and is noindex; the tracking endpoint accepts only valid,
   same-site events; copying an icon sends one.
+- **`docs-toc.spec.ts`**: the Docs "On this page" sidebar marks the current section (desktop); on small screens
+  the bar opens the list, jumps to a section and collapses on a pick, on scroll and with Escape; the mobile menu
+  scrolls on short screens.
 - **`favicon.spec.ts`**: the favicon follows the theme, including after a reload in dark mode.
 - **`downloads.spec.ts`**: version chip, search by tag, and the Download all dialog (White left, Black
   right, theme-matching version focused, ZIP reachable).

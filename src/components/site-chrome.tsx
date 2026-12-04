@@ -17,7 +17,10 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur supports-[backdrop-filter]:bg-bg/75">
+    <header className="sticky top-0 z-30 border-b border-line">
+      {/* The blur sits on its own layer: backdrop-filter on the header itself would make it the containing block of
+          the fixed mobile menu, which iOS Safari then can't scroll by touch. */}
+      <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-bg/90 backdrop-blur supports-[backdrop-filter]:bg-bg/75" />
       <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-4 px-4 sm:px-6">
         <Link href="/" aria-label="Lite Icons home" className="rounded-md">
           <Logo />

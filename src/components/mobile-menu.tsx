@@ -70,7 +70,7 @@ export function MobileMenu() {
         <nav
           id="mobile-menu"
           aria-label="Menu"
-          className="fixed inset-x-0 top-14 z-40 max-h-[calc(100dvh-56px)] overflow-y-auto border-b border-line bg-bg px-4 pb-5 pt-2 shadow-pop motion-safe:animate-[menu-in_160ms_var(--ease-out-soft)]"
+          className="fixed inset-x-0 top-14 z-40 max-h-[calc(100dvh-56px)] overflow-y-auto overscroll-contain border-b border-line bg-bg px-4 pb-5 pt-2 shadow-pop motion-safe:animate-[menu-in_160ms_var(--ease-out-soft)]"
         >
           <ul>
             {MAIN.map((l) => (

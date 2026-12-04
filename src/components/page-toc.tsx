@@ -68,18 +68,25 @@ export function PageToc({ toc }: { toc: TocItem[] }) {
   );
 }
 
-// Open: grow with a slight overshoot; close: shrink back with an ease-in. Opacity fades only in the first 50ms of
-// opening and the last 50ms of closing.
-const GROW = "cubic-bezier(0.34, 1.3, 0.64, 1)";
-const SHRINK = "cubic-bezier(0.4, 0, 1, 1)";
-const PANEL_OPEN = `scale 300ms ${GROW}, translate 300ms ${GROW}, opacity 50ms linear, visibility 0s`;
-const PANEL_CLOSE = `scale 220ms ${SHRINK}, translate 220ms ${SHRINK}, opacity 50ms linear 170ms, visibility 0s linear 220ms`;
+// The list is an extension of the bar: one card whose list grows upward out of the bar (height only, content
+// anchored at the top) and shrinks back down into it. An even ease-in-out that does not rush the start, so it never
+// reads as a flash.
+const PANEL_OPEN = "height 340ms cubic-bezier(0.65, 0, 0.35, 1), visibility 0s";
+const PANEL_CLOSE = "height 280ms cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 280ms";
 
 function MobileToc({ toc, active, activeLabel }: { toc: TocItem[]; active: string; activeLabel: string }) {
   const [open, setOpen] = useState(false);
+  // Height of the open list, measured when it opens (the list stays laid out inside the closed, zero-height panel).
+  const [height, setHeight] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLElement>(null);
   const listId = useId();
+
+  const toggle = () => {
+    if (!open && list.current) setHeight(list.current.offsetHeight);
+    setOpen(!open);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -106,23 +113,21 @@ function MobileToc({ toc, active, activeLabel }: { toc: TocItem[]; active: strin
   return (
     <div
       ref={root}
-      className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-[480px] lg:hidden"
+      className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-[480px] overflow-hidden rounded-2xl border border-line bg-surface shadow-pop lg:hidden"
     >
-      {/* A panel floating above the bar that grows out of it and shrinks back into it (scale from the bottom
-          center). Always mounted so it animates both ways, with translate, scale and opacity only: the compositor
-          runs those, so they stay smooth while the page scrolls. Opacity only softens the first and last moments.
-          Closed, it is inert and invisible; visibility flips at the end of the closing transition. */}
+      {/* Always mounted so it animates both ways. The card is anchored at the bottom, so it grows upward. Only this
+          small fixed card is laid out again while it animates, not the page. Closed, the list is inert and
+          invisible; visibility flips at the end of the closing transition. */}
       <div
         inert={!open}
-        style={{ transition: open ? PANEL_OPEN : PANEL_CLOSE }}
-        className={`absolute inset-x-0 bottom-full mb-2 origin-bottom rounded-2xl border border-line bg-surface shadow-pop will-change-[translate,scale] ${
-          open ? "visible translate-y-0 scale-100 opacity-100" : "invisible translate-y-2 scale-50 opacity-0"
-        }`}
+        style={{ height: open ? height : 0, transition: open ? PANEL_OPEN : PANEL_CLOSE }}
+        className={`overflow-hidden ${open ? "visible" : "invisible"}`}
       >
         <nav
+          ref={list}
           id={listId}
           aria-label="On this page"
-          className="max-h-[min(60dvh,440px)] overflow-y-auto overscroll-contain p-2"
+          className="max-h-[min(60dvh,440px)] overflow-y-auto overscroll-contain border-b border-line p-2"
         >
           <p className="px-3 pb-1 pt-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-fg-subtle">On this page</p>
           <ul>
@@ -148,14 +153,14 @@ function MobileToc({ toc, active, activeLabel }: { toc: TocItem[]; active: strin
       <button
         ref={button}
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={toggle}
         aria-expanded={open}
         aria-controls={listId}
-        className="flex h-12 w-full items-center gap-3 rounded-2xl border border-line bg-surface px-4 text-left shadow-pop"
+        className="flex h-12 w-full items-center gap-3 px-4 text-left"
       >
         <span className="text-[12px] font-medium text-fg-subtle">On this page</span>
         <span className="min-w-0 flex-1 truncate text-[14px] font-medium">{activeLabel}</span>
-        <Glyph name="chevron-down" size={16} className={`shrink-0 text-fg-muted transition-transform duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)] ${open ? "" : "rotate-180"}`} />
+        <Glyph name="chevron-down" size={16} className={`shrink-0 text-fg-muted transition-transform duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] ${open ? "" : "rotate-180"}`} />
       </button>
     </div>
   );

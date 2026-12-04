@@ -68,6 +68,13 @@ export function PageToc({ toc }: { toc: TocItem[] }) {
   );
 }
 
+// Open: grow with a slight overshoot; close: shrink back with an ease-in. Opacity fades only in the first 50ms of
+// opening and the last 50ms of closing.
+const GROW = "cubic-bezier(0.34, 1.3, 0.64, 1)";
+const SHRINK = "cubic-bezier(0.4, 0, 1, 1)";
+const PANEL_OPEN = `scale 300ms ${GROW}, translate 300ms ${GROW}, opacity 50ms linear, visibility 0s`;
+const PANEL_CLOSE = `scale 220ms ${SHRINK}, translate 220ms ${SHRINK}, opacity 50ms linear 170ms, visibility 0s linear 220ms`;
+
 function MobileToc({ toc, active, activeLabel }: { toc: TocItem[]; active: string; activeLabel: string }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -101,23 +108,21 @@ function MobileToc({ toc, active, activeLabel }: { toc: TocItem[]; active: strin
       ref={root}
       className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-[480px] lg:hidden"
     >
-      {/* A panel floating above the bar. Always mounted so it animates both ways, with transform and opacity only:
-          the compositor runs those, so they stay smooth while the page scrolls (animating height did not, on iOS).
+      {/* A panel floating above the bar that grows out of it and shrinks back into it (scale from the bottom
+          center). Always mounted so it animates both ways, with translate, scale and opacity only: the compositor
+          runs those, so they stay smooth while the page scrolls. Opacity only softens the first and last moments.
           Closed, it is inert and invisible; visibility flips at the end of the closing transition. */}
       <div
         inert={!open}
-        className={`absolute inset-x-0 bottom-full mb-2 origin-bottom rounded-2xl border border-line bg-surface shadow-pop transition-[translate,scale,opacity,visibility] will-change-[translate,scale,opacity] ${
-          open
-            ? "visible translate-y-0 scale-100 opacity-100 duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)]"
-            : "invisible translate-y-3 scale-[0.96] opacity-0 duration-200 ease-[cubic-bezier(0.4,0,1,1)]"
+        style={{ transition: open ? PANEL_OPEN : PANEL_CLOSE }}
+        className={`absolute inset-x-0 bottom-full mb-2 origin-bottom rounded-2xl border border-line bg-surface shadow-pop will-change-[translate,scale] ${
+          open ? "visible translate-y-0 scale-100 opacity-100" : "invisible translate-y-2 scale-50 opacity-0"
         }`}
       >
         <nav
           id={listId}
           aria-label="On this page"
-          className={`max-h-[min(60dvh,440px)] overflow-y-auto overscroll-contain p-2 transition-opacity ${
-            open ? "opacity-100 delay-[40ms] duration-200" : "opacity-0 duration-100"
-          }`}
+          className="max-h-[min(60dvh,440px)] overflow-y-auto overscroll-contain p-2"
         >
           <p className="px-3 pb-1 pt-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-fg-subtle">On this page</p>
           <ul>
@@ -150,7 +155,7 @@ function MobileToc({ toc, active, activeLabel }: { toc: TocItem[]; active: strin
       >
         <span className="text-[12px] font-medium text-fg-subtle">On this page</span>
         <span className="min-w-0 flex-1 truncate text-[14px] font-medium">{activeLabel}</span>
-        <Glyph name="chevron-down" size={16} className={`shrink-0 text-fg-muted transition-transform duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] ${open ? "" : "rotate-180"}`} />
+        <Glyph name="chevron-down" size={16} className={`shrink-0 text-fg-muted transition-transform duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)] ${open ? "" : "rotate-180"}`} />
       </button>
     </div>
   );

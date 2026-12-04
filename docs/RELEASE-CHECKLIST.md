@@ -61,9 +61,10 @@ Already on `dev`:
 - [x] Feature: Docs "On this page" navigation (`src/components/page-toc.tsx`, used by every page with a `toc`)
   - From 1024px: sticky sidebar with the current section marked (`aria-current="location"`)
   - Below 1024px: a bar at the bottom shows the current section; it opens the list, which collapses on a pick, on
-    scroll, on a tap outside and with Escape (focus returns to the bar). The list is a panel floating above the bar;
-    opening (280ms) and closing (200ms) both animate with transform and opacity only, so they stay smooth while
-    the page scrolls (instant with reduced motion); closed, the list is inert
+    scroll, on a tap outside and with Escape (focus returns to the bar). The list is a panel floating above the bar
+    that grows out of it (scale from the bottom center, 300ms, slight overshoot) and shrinks back into it (220ms),
+    with translate and scale only, so it stays smooth while the page scrolls; opacity only softens the first and
+    last 50ms. Instant with reduced motion (transition delays are reset there too); closed, the list is inert
   - e2e: `tests/e2e/docs-toc.spec.ts`
 
 - [x] Fix: "Explore icons" sometimes lost its `#icons` jump when clicked while the page was still loading. The

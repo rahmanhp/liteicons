@@ -84,7 +84,11 @@ export function IconBrowser() {
     if (category) p.set("category", category);
     if (selected) p.set("icon", selected);
     const qs = p.toString();
-    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+    const next = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
+    // Only touch history when the query really changes: every replaceState also schedules a Next.js router update,
+    // which rewrites the URL from its own state and would drop a hash set meanwhile (e.g. #icons from "Explore icons").
+    if (next === window.location.pathname + window.location.search) return;
+    window.history.replaceState(null, "", next + window.location.hash);
   }, [ready, query, style, size, color, category, selected]);
 
   const fetchStyle = useCallback((s: IconStyle) => {

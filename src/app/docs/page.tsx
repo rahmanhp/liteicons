@@ -349,6 +349,17 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
       <h3>
         {SITE.version} — {formatReleaseDate(SITE.releaseDate)}
       </h3>
+      <p>Easier reading on small screens, and up-to-date tools under the hood.</p>
+      <ul>
+        <li>
+          The Docs “On this page” list marks the section you’re reading. On small screens it sits at the bottom of the
+          screen and opens from there.
+        </li>
+        <li>The menu on small screens covers the screen and keeps the page in place while it’s open.</li>
+        <li>“Explore icons” always jumps to the icons, even while the page is still loading.</li>
+        <li>Next.js 16 and Vitest 5, which close known security issues in the build and test tools.</li>
+      </ul>
+      <h3>0.0.1 — {formatReleaseDate("2026-12-03")}</h3>
       <p>The Figma plugin and Figma file, and packages for more frameworks.</p>
       <ul>
         <li>

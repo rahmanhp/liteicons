@@ -3,7 +3,28 @@
 All notable changes to Lite Icons. The format follows [Keep a Changelog](https://keepachangelog.com/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-The current version is **0.0.1**. The date is the push to `main` (Asia/Jakarta).
+The current version is **0.0.2**. The date is the push to `main` (Asia/Jakarta).
+
+## [0.0.2] — 2026-12-04
+
+### Added
+
+- Docs "On this page" navigation marks the section you're reading. On wide screens it stays in the sidebar; on
+  small screens a bar at the bottom shows the current section and opens the list of sections, which grows out of
+  the bar and collapses again when you pick one, scroll or press Escape.
+
+### Changed
+
+- The menu on small screens covers the whole screen below the header with the header's blur. The page behind it
+  no longer scrolls while it's open, and the menu scrolls on short screens (for example a phone in landscape).
+- Next.js 16.4.6 and Vitest 5.1.1. Both close security advisories in the build and test tools (`npm audit`
+  reports none); nothing that runs on the site was affected. `@types/node` follows Node 22.
+
+### Fixed
+
+- "Explore icons" sometimes didn't jump to the icons when clicked while the page was still loading.
+- The theme toggle, version chip, mobile menu, stats dashboard and icon browser no longer set state in effects,
+  so they render once instead of twice when they load.
 
 ## [0.0.1] — 2026-12-03
 

@@ -75,6 +75,16 @@ describe("stats auth", () => {
 });
 
 describe("stats counters", () => {
+  it("keeps every key under this project's name in the shared database", async () => {
+    const fake = new FakeRedis();
+    setRedisForTests(fake as never);
+    await recordEvent({ e: "copy_svg", slug: "heart", style: "solid" }, "1.1.1.1");
+    await recordEvent({ e: "download_all", v: "white" }, "1.1.1.1");
+    const keys = [...fake.hashes.keys(), ...fake.zsets.keys(), ...fake.counters.keys()];
+    expect(keys.length).toBeGreaterThan(0);
+    for (const key of keys) expect(key).toMatch(/^liteicons:local:/);
+  });
+
   it("records events and summarizes them per day, icon, style and download", async () => {
     const fake = new FakeRedis();
     setRedisForTests(fake as never);

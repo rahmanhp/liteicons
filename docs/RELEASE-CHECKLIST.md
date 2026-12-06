@@ -46,6 +46,8 @@ repository and the Vercel project are named `liteicons`.
 ### Scope
 
 - [ ] `@upstash/redis` 1.41.1 (Dependabot PR #11, after Dec 8)
+- [x] Stats keys prefixed `liteicons:` instead of `li:` (the Upstash database, now `lite-designsystem`, is shared
+      with other projects)
 - [x] SEO: sitemap `lastModified` = `SITE.releaseDate` instead of the build time (all 1,258 URLs)
 - [x] SEO: IndexNow, same as Calcsss: key file `public/<key>.txt` and `.github/workflows/indexnow.yml` (after a
       successful Vercel Production deployment, or by hand) submit every sitemap URL to api.indexnow.org; see
@@ -58,6 +60,10 @@ repository and the Vercel project are named `liteicons`.
 - [ ] CI green on `main`, Vercel production READY
 - [ ] "Tag releases" workflow is green and tags `v0.0.0`, `v0.0.1`, `v0.0.2` and `v0.1.0` are on GitHub
       (`git ls-remote --tags origin`); if not, re-run it from the cloud session (never ask Rahman to tag)
+- [ ] Right after the deploy: rename the five production stats keys `li:production:{daily,icons,styles,all,misses}`
+      → `liteicons:production:…` from the cloud session (Upstash REST API; Rahman saves the token as a network
+      secret through the session's form). Events between the deploy and the rename are few and may be overwritten;
+      then check `/stats` shows the old numbers. Preview keys can stay
 - [ ] The first IndexNow run (Actions → IndexNow, started by the production deployment) is green
 - [ ] GitHub Actions → "Publish npm packages" on `main`: dry run, then publish (all seven at 0.1.0)
 - [ ] Trusted Publishing on all seven packages: GitHub Actions, user `rahmanhp`, repository `liteicons`, workflow

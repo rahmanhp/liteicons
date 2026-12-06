@@ -75,5 +75,3 @@ repository and the Vercel project are named `liteicons`.
 - [ ] TypeScript `^5` → 7 — **blocked for now**: TypeScript 7 (7.0.2) ships no classic JS API (only `unstable/*`),
       `typescript-eslint` 8.74 supports `typescript <6.1.0`, and Next's build type check needs the same API. Wait
       for `typescript-eslint` and Next to support 7; TypeScript 6.0.3 is possible in between
-- [ ] Custom domain (e.g. `liteicons.com`): update `SITE.url` in `src/lib/site.ts` and add a Domain property in
-      Search Console (see [SEO.md](SEO.md))

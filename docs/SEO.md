@@ -60,11 +60,6 @@ Indexing usually takes days to a few weeks. Check **Pages** in Search Console fo
 
 Bing Webmaster Tools can import the property from Google Search Console in one step.
 
-## Later
-
-- A custom domain (e.g. `liteicons.com`) ranks and reads better than a `vercel.app` subdomain. If you add
-  one, update `SITE.url` in `src/lib/site.ts` and add a Domain property in Search Console.
-
 ## Google Search Console (done, 1 Dec 2026)
 
 - Property: **URL prefix** `https://liteicons.vercel.app` (a *Domain* property can't work on `vercel.app`, since its

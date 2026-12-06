@@ -19,6 +19,8 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
 - **`icons-audit.test.ts`** audits icon geometry: every shape stays inside the 24px frame with at least
   1.5px padding, and Solid, Stroke and Twotone of one icon stay within 1px of each other. It caught the
   Solid Spray Bottle losing its spray dots (they were white in Figma, so they became cut-outs).
+- **`sitemap.test.ts`**: every sitemap URL has the live release's date (`SITE.releaseDate`), the same on every
+  build, and `changeFrequency`/`priority` stay per page.
 - **`search.test.ts`**: every icon has tags, name matches come first, tags match by prefix.
 - **`bundle.test.ts`**: the bundle keeps only valid icons, styles and colors, one entry per icon and style, a
   size cap, file names with the custom color, and the README credit line.
@@ -42,7 +44,7 @@ npm run test:e2e
   switching style, copying SVG to the clipboard, restoring state from the URL, closing with Escape,
   and no horizontal overflow.
 - **`pages.spec.ts`**: icon pages (title, canonical URL, JSON-LD), 404 for unknown icons, docs and legal
-  pages, sitemap size and robots.txt.
+  pages, sitemap size, robots.txt and the IndexNow key file.
 - **`a11y.spec.ts`**: axe-core checks for WCAG 2.1 A/AA on every page type (home, detail panel, icon page,
   docs, legal pages, 404) in light and dark, plus the open mobile menu and the bundle dialog.
 - **`menu-bundle.spec.ts`**: Support this links to PayPal (header, mobile menu, footer); the mobile menu opens,

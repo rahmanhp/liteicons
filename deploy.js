@@ -72,6 +72,7 @@ if (action === "build") {
   const proceed = (message) => {
     commitAndRun(message, () => {
       run(`npx commit-and-tag-version${releaseAsFlag}`);
+      // Cloud sessions can't push tags: the "Tag releases" workflow tags the release commit once `main` is pushed.
       run("git push origin dev");
     });
   };
@@ -85,11 +86,18 @@ if (action === "build") {
   const proceed = (message) => {
     commitAndRun(message, () => {
       run("npm run deploy");
+      // The push to `main` already deploys through Vercel's Git integration; the CLI deploy is a bonus.
+      // Cloud sessions have no Vercel login, so a failed login skips it instead of failing the deploy.
       try {
         execSync("npx vercel whoami", { stdio: "ignore" });
       } catch {
         console.log("Not logged in to Vercel CLI — opening login...");
-        run("npx vercel login");
+        try {
+          run("npx vercel login");
+        } catch {
+          console.log("Vercel login unavailable — skipping the CLI deploy; the push to `main` deploys through Vercel's Git integration.");
+          return;
+        }
       }
       try {
         run("npx vercel --yes");

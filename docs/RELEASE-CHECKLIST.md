@@ -6,8 +6,8 @@
 
 While Lite Icons is in 0.0.x, pass the version explicitly (`node deploy.js preview 0.1.0` shows what `release` will
 produce). Tick `[x]` when an item is done; write a note under an item when something needs changing. After each
-release, copy its part of this file to `docs/history/RELEASE-<version>.md` and remove it here. Releases are
-untagged (cloud sessions can't create git tags); Figma website snapshots are made once per major (see "Later").
+release, copy its part of this file to `docs/history/RELEASE-<version>.md` and remove it here. Tags come from
+the "Tag releases" workflow after `deploy`; Figma website snapshots are made once per major (see "Later").
 
 **Links**
 
@@ -56,6 +56,8 @@ repository and the Vercel project are named `liteicons`.
 - [ ] `CHANGELOG.md` and the Docs changelog: the npm packages are available
 - [ ] `node deploy.js preview 0.1.0`, then `release "chore: release 0.1.0" 0.1.0` and `deploy` on the same day
 - [ ] CI green on `main`, Vercel production READY
+- [ ] "Tag releases" workflow is green and tags `v0.0.0`, `v0.0.1`, `v0.0.2` and `v0.1.0` are on GitHub
+      (`git ls-remote --tags origin`); if not, re-run it from the cloud session (never ask Rahman to tag)
 - [ ] The first IndexNow run (Actions → IndexNow, started by the production deployment) is green
 - [ ] GitHub Actions → "Publish npm packages" on `main`: dry run, then publish (all seven at 0.1.0)
 - [ ] Trusted Publishing on all seven packages: GitHub Actions, user `rahmanhp`, repository `liteicons`, workflow

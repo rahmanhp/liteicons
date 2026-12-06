@@ -71,8 +71,7 @@ While Lite Icons is in 0.0.x, pass the target version to `release` (see below) i
 ## Release and deploy
 
 `release` and `deploy` are separate: `release` only bumps the versions and commits
-`chore(release): x.y.z` on `dev` (no git tag: cloud sessions can't create tags, and the release commit marks the
-release); `deploy` only syncs
+`chore(release): X.Y.Z` on `dev`; `deploy` only syncs
 branches and ships to production. Run `release` once, then `deploy` on the same day, only after Rahman confirms
 `dev` is bug-free and says to release. Follow [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md).
 
@@ -103,6 +102,11 @@ node deploy.js preview [target-version]
   it; the push to `main` triggers Vercel. `main` content always equals `dev` right after a deploy. It then checks
   the Vercel CLI login (`vercel whoami`) and runs `vercel --yes`; that step is optional, because the push already
   deploys.
+- Tags come from CI: cloud sessions can't push tags, so `release` pushes only `dev`, and after `deploy` pushes
+  `main` the "Tag releases" workflow (`.github/workflows/tag.yml`) tags every `chore(release): X.Y.Z` commit
+  since the newest tag as `vX.Y.Z`. If it fails or a tag is missing, the cloud session re-runs it
+  (`gh api -X POST repos/rahmanhp/liteicons/actions/workflows/tag.yml/dispatches -f ref=main`); tags are never
+  made by hand. 0.0.0 and 0.0.1 predate the `chore(release):` commits, so the workflow tags them from a fixed list.
 - After the deploy, publish the npm packages (see [npm packages](#npm-packages-packages)).
 
 ### History

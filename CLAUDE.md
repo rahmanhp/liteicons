@@ -13,10 +13,14 @@ archived notes: [docs/](docs).
 
 ## Working rules
 
-- Cloud sessions are the single source of truth: all work, releases and deploys run here, and Rahman keeps no
-  local clone in use. Never suggest doing something on a local machine (git tags included). Cloud sessions can't
-  create git tags (git push and the GitHub API both refuse), so releases are untagged: the `chore(release): x.y.z`
-  commit marks a release.
+- Cloud sessions are the single source of truth: development, releases, deploys and tags happen only here. Rahman
+  clones the repo by hand, on his own, only when he knows no development is planned for a while; that clone is
+  documentation, never something to rely on or sync with. Never hand Rahman commands to run on a local machine, and
+  work around anything the sandbox can't do.
+- Git tags are always handled in the cloud: the "Tag releases" workflow (`.github/workflows/tag.yml`, same as
+  Calcsss) tags each release after `deploy`; if it fails or a tag is missing, re-run it from the session
+  (`gh api -X POST repos/rahmanhp/liteicons/actions/workflows/tag.yml/dispatches -f ref=main`). Never ask Rahman
+  to create, move or delete a tag.
 - Develop, fix and test only on `dev`. A push to `dev` only creates a Vercel preview
   (https://liteicons-dev.vercel.app) — that preview is where changes get checked.
 - Release only after Rahman confirms `dev` is bug-free and explicitly says to release; then `release` once and
@@ -49,7 +53,7 @@ archived notes: [docs/](docs).
 ## Release tooling gotchas
 
 - `scripts/prebump.js` decides the version and its output always replaces `--release-as` in
-  commit-and-tag-version. Commits since the last `chore(release):` commit set the bump (`fix` → patch, `feat` → minor, `!` /
+  commit-and-tag-version. Commits since the last tag set the bump (`fix` → patch, `feat` → minor, `!` /
   `BREAKING CHANGE:` → major). To force a version, use `node deploy.js release "msg" <x.y.z|major|minor|patch>`.
   While Lite Icons is in 0.0.x, pass the target version explicitly (for example `0.0.2`).
 - `release` bumps every version together through `.versionrc.js`: `package.json`, the lockfile, the seven

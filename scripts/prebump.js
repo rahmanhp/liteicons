@@ -5,14 +5,18 @@ const { execSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
-// The last release is found by its commit, not a git tag: releases run in cloud sessions, which can't push tags.
-function getLastRelease() {
-  const sha = execSync('git log -1 --format=%H --grep="^chore(release): "').toString().trim();
-  return sha || null;
+function getLastTag() {
+  try {
+    return execSync("git describe --tags --abbrev=0", { stdio: ["ignore", "pipe", "ignore"] })
+      .toString()
+      .trim();
+  } catch {
+    return null;
+  }
 }
 
-function getCommitMessages(lastRelease) {
-  const range = lastRelease ? `${lastRelease}..HEAD` : "HEAD";
+function getCommitMessages(lastTag) {
+  const range = lastTag ? `${lastTag}..HEAD` : "HEAD";
   const delimiter = "===COMMIT-END===";
   const output = execSync(`git log ${range} --pretty=%B${delimiter}`).toString();
   return output
@@ -76,7 +80,8 @@ function resolveNextVersion(currentVersion, releaseAs, messages) {
 }
 
 if (require.main === module) {
-  const messages = getCommitMessages(getLastRelease());
+  const lastTag = getLastTag();
+  const messages = getCommitMessages(lastTag);
   process.stdout.write(resolveNextVersion(getCurrentVersion(), process.env.RELEASE_AS, messages));
 }
 

@@ -1,0 +1,54 @@
+name: Tag releases
+
+# Development and releases run in cloud sessions, which can't push tags. After `deploy` pushes `main`,
+# this tags every release commit (`chore(release): X.Y.Z`) since the newest tag as `vX.Y.Z`.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: tag-releases
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    name: Tag release commits
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      # 0.0.0 and 0.0.1 were released before `release` made `chore(release):` commits, so they are tagged from
+      # this fixed list (version and full commit). Runs first, so the newest tag below is found from them.
+      - name: Tag the early releases
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while read -r version sha; do
+            if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then continue; fi
+            git tag -a "v$version" -m "Release $version" "$sha"
+            git push origin "v$version"
+            echo "Tagged v$version at $sha"
+          done <<'LIST'
+          0.0.0 a216c751602d57b341ac91ba9df0bbc5b7ebdbc4
+          0.0.1 f3e9c8c9f51964b6021d1e4110f8b60c96569940
+          LIST
+
+      - name: Create missing tags
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          latest=$(git describe --tags --abbrev=0 HEAD 2>/dev/null || true)
+          range=${latest:+$latest..}HEAD
+          git log --reverse --format='%H %s' --grep='^chore(release): ' "$range" |
+          while read -r sha _ version; do
+            if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then continue; fi
+            if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then continue; fi
+            git tag -a "v$version" -m "chore(release): $version" "$sha"
+            git push origin "v$version"
+            echo "Tagged v$version at $sha"
+          done

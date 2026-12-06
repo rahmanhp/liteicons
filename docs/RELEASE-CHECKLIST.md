@@ -28,7 +28,7 @@ repository and the Vercel project are named `liteicons`.
 ## Not tied to a version
 
 - [ ] Figma plugin approved (the site switches the plugin links on by itself within an hour)
-- [ ] SEO: indexing in Google Search Console (see [SEO.md](SEO.md))
+- [x] SEO: indexing in Google Search Console (see [SEO.md](SEO.md)), done Dec 1
 
 ---
 
@@ -46,12 +46,17 @@ repository and the Vercel project are named `liteicons`.
 ### Scope
 
 - [ ] `@upstash/redis` 1.41.1 (Dependabot PR #11, after Dec 8)
+- [x] SEO: sitemap `lastModified` = `SITE.releaseDate` instead of the build time (all 1,258 URLs)
+- [x] SEO: IndexNow, same as Calcsss: key file `public/<key>.txt` and `.github/workflows/indexnow.yml` (after a
+      successful Vercel Production deployment, or by hand) submit every sitemap URL to api.indexnow.org; see
+      [SEO.md](SEO.md#indexnow)
 
 ### Release
 
 - [ ] `CHANGELOG.md` and the Docs changelog: the npm packages are available
 - [ ] `node deploy.js preview 0.1.0`, then `release "chore: release 0.1.0" 0.1.0` and `deploy` on the same day
 - [ ] CI green on `main`, Vercel production READY
+- [ ] The first IndexNow run (Actions → IndexNow, started by the production deployment) is green
 - [ ] GitHub Actions → "Publish npm packages" on `main`: dry run, then publish (all seven at 0.1.0)
 - [ ] Trusted Publishing on all seven packages: GitHub Actions, user `rahmanhp`, repository `liteicons`, workflow
       `publish-npm.yml`, no environment, **Allow npm publish** on (configurations made after Sep 3, 2026 default to

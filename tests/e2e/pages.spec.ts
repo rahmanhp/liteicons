@@ -45,6 +45,15 @@ test.describe("SEO files", () => {
     const txt = await (await request.get("/robots.txt")).text();
     expect(txt).toContain("Sitemap: https://liteicons.vercel.app/sitemap.xml");
   });
+
+  test("the IndexNow key file is served as plain text at the site root", async ({ request }) => {
+    // The key is public by design (IndexNow checks it at this URL); .github/workflows/indexnow.yml uses it.
+    const key = "d5fa2f979737962a90a22cc049fa1f9c";
+    const response = await request.get(`/${key}.txt`, { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("text/plain");
+    expect((await response.text()).trim()).toBe(key);
+  });
 });
 
 test.describe("packages and hero", () => {

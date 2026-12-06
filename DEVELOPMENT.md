@@ -136,8 +136,13 @@ versions already on npm.
 
 ## Private stats (`/stats`)
 
-- Counts are stored in Upstash Redis (Vercel → Storage → `liteicons-stats`), which sets `KV_REST_API_URL` and
-  `KV_REST_API_TOKEN`. Keys are prefixed with the Vercel environment, so preview numbers never mix with production.
+- Counts are stored in Upstash Redis (Vercel → Storage → `lite-designsystem`, renamed from `liteicons-stats`),
+  which sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`. The database is shared with other projects, so every key
+  starts with the project's name and then the Vercel environment (`liteicons:production:…`,
+  `liteicons:preview:…`): preview numbers never mix with production, and other projects use their own prefix.
+- Until 0.0.2 the prefix was `li:`. After the 0.1.0 deploy the cloud session renames the five kept production keys
+  (`daily`, `icons`, `styles`, `all`, `misses`) from `li:production:` to `liteicons:production:` through the
+  Upstash REST API, with a token Rahman saves as a network secret in the session (never pasted in chat).
 - `/stats` and `/api/stats` use HTTP Basic Auth with `STATS_PASSWORD` (Vercel env, Sensitive). Any user name works.
   Without `STATS_PASSWORD` both return 404.
 - Events, validation and the Redis layout are documented in `src/lib/stats-events.ts` and `src/lib/stats-server.ts`.

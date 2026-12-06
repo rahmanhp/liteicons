@@ -4,14 +4,15 @@ import { EVENTS, ICON_EVENTS, statDay, type StatEvent, type TrackPayload } from 
 import type { IconStyle } from "./icons";
 
 /**
- * Counters in Upstash Redis. Keys are namespaced per Vercel environment, so testing on a preview never mixes
- * with production numbers:
- *   li:<env>:daily    hash   "<day>|<event>" -> count (and "<day>|bundle_icons")
- *   li:<env>:icons    zset   slug -> icon actions
- *   li:<env>:styles   hash   style -> icon actions
- *   li:<env>:all      hash   white|black -> Download all clicks
- *   li:<env>:misses   zset   query -> searches with no results (top 1,000 kept)
- *   li:<env>:rl:*     short-lived rate-limit counters (hashed IP, 2 minutes)
+ * Counters in Upstash Redis. The database (`lite-designsystem`) is shared with other projects, so every key starts
+ * with this project's name, then the Vercel environment, so testing on a preview never mixes with production
+ * numbers:
+ *   liteicons:<env>:daily    hash   "<day>|<event>" -> count (and "<day>|bundle_icons")
+ *   liteicons:<env>:icons    zset   slug -> icon actions
+ *   liteicons:<env>:styles   hash   style -> icon actions
+ *   liteicons:<env>:all      hash   white|black -> Download all clicks
+ *   liteicons:<env>:misses   zset   query -> searches with no results (top 1,000 kept)
+ *   liteicons:<env>:rl:*     short-lived rate-limit counters (hashed IP, 2 minutes)
  */
 let client: Redis | null | undefined;
 
@@ -29,7 +30,8 @@ export function redis() {
 }
 
 export const statsEnv = () => process.env.VERCEL_ENV || "local";
-const ns = () => `li:${statsEnv()}:`;
+export const KEY_PREFIX = "liteicons";
+const ns = () => `${KEY_PREFIX}:${statsEnv()}:`;
 
 export const RATE_LIMIT = 60; // events per minute per visitor
 

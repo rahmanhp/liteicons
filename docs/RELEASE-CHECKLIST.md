@@ -30,6 +30,37 @@ repository and the Vercel project are named `liteicons`.
 - [ ] Figma plugin approved (the site switches the plugin links on by itself within an hour)
 - [x] SEO: indexing in Google Search Console (see [SEO.md](SEO.md)), done Dec 1
 
+### Backlog — pick up when there is free time (goes into the next release once done)
+
+**Docs: package sections, benchmarked on reicon.dev/docs/react (Dec 7).** Stay on the one `/docs` page with
+anchors (`#react`, `#vue` …), no new routes. Agree on the details with Rahman before coding.
+
+- [ ] One section per package, each in "On this page": Using JavaScript, React, Vue, Svelte, Astro, React Native,
+      Angular ("Other frameworks" goes away). A package not on npm yet keeps its section with a "coming soon on
+      npm" note instead of the install block
+- [ ] The same sub-sections in each, skipped where they don't apply (Angular uses an `[icon]` input):
+  - Installation: the install tabs plus the required versions (React ≥18, Vue ≥3.2, Svelte ≥4, Astro ≥3,
+    Angular ≥16, React Native ≥0.70 with `react-native-svg` ≥13)
+  - Basic usage: one complete component, not a fragment
+  - Styles: the component names per style (`HeartIcon`, `HeartSolidIcon`, `HeartTwotoneIcon`) and the per-style
+    entries (`/solid` …)
+  - Props: a table with Prop, Type, Default, Description (`size`, `color`, `title`, `ref`, any SVG attribute)
+  - Styling & color: `currentColor` inheritance, color formats, Tailwind `className`, whole-pixel sizes
+  - Accessibility: decorative by default (`aria-hidden`), `title` for meaningful icons, icon-only buttons, `ref`
+  - TypeScript (`LiteIconProps`, `LiteIcon`) and tree-shaking (`sideEffects: false`, named imports, per-style
+    entries, avoid `import *`)
+  - Troubleshooting: color not changing, blurry at fractional sizes, wrong style name, React Native without
+    `react-native-svg`
+  - React only: `icons.json` metadata for building a picker
+- [ ] `CodeBlock` component: a title (JSX, Vue, …) and a copy button on every Docs code block
+- [ ] Links: "On this page", the Packages "Guide" buttons and the package READMEs point to each package's anchor
+- [ ] Tests: e2e that every package section has Installation and Basic usage and the anchors work; axe stays green;
+      update `docs-toc.spec.ts` for the new items
+- [ ] To decide: a "Prompt" tab (an install prompt for AI assistants) next to npm / yarn / pnpm / bun, a
+      "Copy page" button (the page as Markdown), and `secondaryColor` for Twotone (a package feature, all seven
+      packages; Reicon has it). Not applicable to Lite Icons: `strokeWidth` (icons are filled outlines), a `weight`
+      prop (one component per style instead), a CDN custom element (direct SVG URLs instead)
+
 ---
 
 ## 0.1.0 — npm packages launch

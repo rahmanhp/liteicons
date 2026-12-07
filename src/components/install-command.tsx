@@ -1,52 +1,16 @@
 "use client";
 
-import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
-import {
-  DEFAULT_PACKAGE_MANAGER,
-  PACKAGE_MANAGERS,
-  PACKAGE_MANAGER_STORAGE_KEY,
-  installCommand,
-  isPackageManager,
-  type PackageManager,
-} from "@/lib/package-managers";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { DEFAULT_PACKAGE_MANAGER, PACKAGE_MANAGERS, installCommand, type PackageManager } from "@/lib/package-managers";
 import { Glyph } from "./glyph";
-
-// One pick for every install command: switching a tab switches them all, in other tabs of the browser too.
-const CHANGE = "lite-icons:package-manager";
-
-function readPackageManager(): PackageManager {
-  try {
-    const saved = localStorage.getItem(PACKAGE_MANAGER_STORAGE_KEY);
-    return isPackageManager(saved) ? saved : DEFAULT_PACKAGE_MANAGER;
-  } catch {
-    return DEFAULT_PACKAGE_MANAGER;
-  }
-}
-
-function subscribePackageManager(onChange: () => void) {
-  const onStorage = (e: StorageEvent) => e.key === PACKAGE_MANAGER_STORAGE_KEY && onChange();
-  window.addEventListener(CHANGE, onChange);
-  window.addEventListener("storage", onStorage);
-  return () => {
-    window.removeEventListener(CHANGE, onChange);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
-function savePackageManager(pm: PackageManager) {
-  try {
-    localStorage.setItem(PACKAGE_MANAGER_STORAGE_KEY, pm);
-  } catch {}
-  window.dispatchEvent(new Event(CHANGE));
-}
 
 /**
  * An install command with npm / yarn / pnpm / bun tabs and a copy button. `packages` lists every package to
- * install, peer dependencies included. Tabs follow the WAI-ARIA tabs pattern: arrow keys, Home and End move
+ * install, peer dependencies included. Each block keeps its own pick (npm on every page load). Tabs follow the WAI-ARIA tabs pattern: arrow keys, Home and End move
  * between them and select at once; only the selected tab is in the Tab order.
  */
 export function InstallCommand({ packages, className = "" }: { packages: readonly string[]; className?: string }) {
-  const pm = useSyncExternalStore(subscribePackageManager, readPackageManager, () => DEFAULT_PACKAGE_MANAGER);
+  const [pm, setPm] = useState<PackageManager>(DEFAULT_PACKAGE_MANAGER);
   const command = installCommand(pm, packages);
   const [copied, setCopied] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -60,7 +24,7 @@ export function InstallCommand({ packages, className = "" }: { packages: readonl
     const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
     if (next === undefined) return;
     e.preventDefault();
-    savePackageManager(PACKAGE_MANAGERS[next]);
+    setPm(PACKAGE_MANAGERS[next]);
     tabs.current[next]?.focus();
   };
 
@@ -80,7 +44,7 @@ export function InstallCommand({ packages, className = "" }: { packages: readonl
               aria-selected={p === pm}
               aria-controls={panelId}
               tabIndex={p === pm ? 0 : -1}
-              onClick={() => savePackageManager(p)}
+              onClick={() => setPm(p)}
               onKeyDown={onKeyDown}
               className="h-7 rounded-md px-2.5 font-mono text-[12px] font-medium text-fg-muted transition-[background-color,color,box-shadow] duration-150 hover:text-fg aria-selected:bg-bg aria-selected:text-fg aria-selected:shadow-[0_0_0_1px_var(--line-strong)]"
             >

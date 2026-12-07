@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { InstallCommand } from "@/components/install-command";
 import { ProsePage } from "@/components/prose-page";
 import { isFigmaPluginLive, npmVersion } from "@/lib/availability";
 import { CATEGORIES, ICONS } from "@/lib/icons";
@@ -30,35 +31,25 @@ const TOC = [
 ];
 
 const FRAMEWORKS = [
-  { name: "Vue 3", pkg: "lite-icons-vue", code: `npm install lite-icons-vue
-
-<script setup>
+  { name: "Vue 3", pkg: "lite-icons-vue", install: ["lite-icons-vue"], code: `<script setup>
 import { HeartIcon, StarSolidIcon } from "lite-icons-vue";
 </script>
 
 <HeartIcon :size="20" class="text-red-600" />
 <StarSolidIcon title="Favorite" color="#f59e0b" />` },
-  { name: "Svelte", pkg: "lite-icons-svelte", code: `npm install lite-icons-svelte
-
-<script>
+  { name: "Svelte", pkg: "lite-icons-svelte", install: ["lite-icons-svelte"], code: `<script>
   import { HeartIcon } from "lite-icons-svelte";
 </script>
 
 <HeartIcon size={20} class="text-red-600" />` },
-  { name: "Astro", pkg: "lite-icons-astro", code: `npm install lite-icons-astro
-
----
+  { name: "Astro", pkg: "lite-icons-astro", install: ["lite-icons-astro"], code: `---
 import { HeartIcon } from "lite-icons-astro";
 ---
 <HeartIcon size={20} class="text-red-600" />` },
-  { name: "React Native", pkg: "lite-icons-react-native", code: `npm install lite-icons-react-native react-native-svg
-
-import { HeartIcon } from "lite-icons-react-native";
+  { name: "React Native", pkg: "lite-icons-react-native", install: ["lite-icons-react-native", "react-native-svg"], code: `import { HeartIcon } from "lite-icons-react-native";
 
 <HeartIcon size={24} color="#e11d48" title="Like" />` },
-  { name: "Angular", pkg: "lite-icons-angular", code: `npm install lite-icons-angular
-
-import { LiteIconComponent, heartIcon } from "lite-icons-angular";
+  { name: "Angular", pkg: "lite-icons-angular", install: ["lite-icons-angular"], code: `import { LiteIconComponent, heartIcon } from "lite-icons-angular";
 // add LiteIconComponent to your component's imports, then:
 <lite-icon [icon]="heartIcon" [size]="20" title="Like" />` },
 ];
@@ -163,9 +154,7 @@ export default async function DocsPage() {
         Every icon is SVG data (<code>heartIcon</code>, <code>heartSolidIcon</code>, <code>heartTwotoneIcon</code>) that{" "}
         <code>toSvg</code> turns into markup and <code>createSvgElement</code> into a DOM element.
       </p>
-      <pre>
-        <code>{`npm install lite-icons`}</code>
-      </pre>
+      <InstallCommand packages={["lite-icons"]} />
       <pre>
         <code>{`import { heartIcon, toSvg, createSvgElement } from "lite-icons";
 
@@ -178,9 +167,7 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
         Install <a href="https://www.npmjs.com/package/lite-icons-react">lite-icons-react</a>. Each icon comes in three
         components: <code>HeartIcon</code> (Stroke), <code>HeartSolidIcon</code> and <code>HeartTwotoneIcon</code>.
       </p>
-      <pre>
-        <code>{`npm install lite-icons-react`}</code>
-      </pre>
+      <InstallCommand packages={["lite-icons-react"]} />
       <pre>
         <code>{`import { HeartIcon, StarSolidIcon } from "lite-icons-react";
 
@@ -220,9 +207,12 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
         <div key={f.pkg}>
           <h3>{f.name}</h3>
           {f.live ? (
-            <pre>
-              <code>{f.code}</code>
-            </pre>
+            <>
+              <InstallCommand packages={f.install} />
+              <pre>
+                <code>{f.code}</code>
+              </pre>
+            </>
           ) : (
             <p>
               <code>{f.pkg}</code> is coming soon on npm.

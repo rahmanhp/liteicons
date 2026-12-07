@@ -48,6 +48,8 @@ repository and the Vercel project are named `liteicons`.
 - [ ] `@upstash/redis` 1.41.1 (Dependabot PR #11, after Dec 8)
 - [x] Stats keys prefixed `liteicons:` instead of `li:` (the Upstash database, now `lite-designsystem`, is shared
       with other projects)
+- [x] Install commands on Packages and Docs get npm / yarn / pnpm / bun tabs (`src/components/install-command.tsx`):
+      one pick for every block, saved in LocalStorage, ARIA tabs with keyboard support; e2e `install-tabs.spec.ts`
 - [x] SEO: sitemap `lastModified` = `SITE.releaseDate` instead of the build time (all 1,258 URLs)
 - [x] SEO: IndexNow, same as Calcsss: key file `public/<key>.txt` and `.github/workflows/indexnow.yml` (after a
       successful Vercel Production deployment, or by hand) submit every sitemap URL to api.indexnow.org; see

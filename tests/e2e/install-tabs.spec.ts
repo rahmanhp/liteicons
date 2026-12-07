@@ -1,36 +1,29 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("install commands: npm / yarn / pnpm / bun", () => {
-  test("one pick switches every install command and is remembered across pages", async ({ page }) => {
+  test("each block keeps its own pick, and every page load starts on npm", async ({ page }) => {
     await page.goto("/docs");
-    const blocks = page.locator("[data-install-command]");
-    expect(await blocks.count()).toBeGreaterThanOrEqual(2);
-    const js = page.getByRole("tabpanel").filter({ hasText: /\blite-icons$/ });
-    await expect(js).toHaveText("npm install lite-icons");
+    expect(await page.locator("[data-install-command]").count()).toBeGreaterThanOrEqual(2);
+    const js = page.locator("[data-install-command]").filter({ hasText: /\blite-icons$/ });
+    const react = page.locator("[data-install-command]").filter({ hasText: "lite-icons-react" }).first();
+    await expect(js.getByRole("tabpanel")).toHaveText("npm install lite-icons");
 
-    // ARIA tabs: one tablist per block, the selected tab is the only one in the Tab order.
-    const first = page.getByRole("tablist", { name: "Package manager" }).first();
-    await expect(first.getByRole("tab")).toHaveText(["npm", "yarn", "pnpm", "bun"]);
-    await expect(first.getByRole("tab", { name: "npm", exact: true })).toHaveAttribute("aria-selected", "true");
-    await expect(first.getByRole("tab", { name: "pnpm", exact: true })).toHaveAttribute("tabindex", "-1");
+    // ARIA tabs: the selected tab is the only one in the Tab order.
+    const tabs = js.getByRole("tablist", { name: "Package manager" });
+    await expect(tabs.getByRole("tab")).toHaveText(["npm", "yarn", "pnpm", "bun"]);
+    await expect(tabs.getByRole("tab", { name: "npm", exact: true })).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.getByRole("tab", { name: "pnpm", exact: true })).toHaveAttribute("tabindex", "-1");
 
-    await first.getByRole("tab", { name: "pnpm", exact: true }).click();
-    await expect(js).toHaveText("pnpm add lite-icons");
-    await expect(page.getByRole("tabpanel").filter({ hasText: "lite-icons-react" }).first()).toHaveText(
-      "pnpm add lite-icons-react",
-    );
-    for (const list of await page.getByRole("tablist", { name: "Package manager" }).all()) {
-      await expect(list.getByRole("tab", { name: "pnpm", exact: true })).toHaveAttribute("aria-selected", "true");
-    }
-    await expect(page.getByRole("button", { name: "Copy “pnpm add lite-icons”" })).toBeVisible();
+    await tabs.getByRole("tab", { name: "pnpm", exact: true }).click();
+    await expect(js.getByRole("tabpanel")).toHaveText("pnpm add lite-icons");
+    await expect(js.getByRole("button", { name: "Copy “pnpm add lite-icons”" })).toBeVisible();
+    // The other blocks don't follow.
+    await expect(react.getByRole("tabpanel")).toHaveText("npm install lite-icons-react");
+    await expect(react.getByRole("tab", { name: "npm", exact: true })).toHaveAttribute("aria-selected", "true");
 
+    // Nothing is saved: a reload starts on npm again.
     await page.reload();
-    await expect(js).toHaveText("pnpm add lite-icons");
-
-    await page.goto("/packages");
-    await expect(page.getByRole("tabpanel").filter({ hasText: "lite-icons-react" }).first()).toHaveText(
-      "pnpm add lite-icons-react",
-    );
+    await expect(js.getByRole("tabpanel")).toHaveText("npm install lite-icons");
   });
 
   test("arrow keys, Home and End move between tabs and select them", async ({ page, isMobile }) => {

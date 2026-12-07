@@ -21,6 +21,8 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
   Solid Spray Bottle losing its spray dots (they were white in Figma, so they became cut-outs).
 - **`sitemap.test.ts`**: every sitemap URL has the live release's date (`SITE.releaseDate`), the same on every
   build, and `changeFrequency`/`priority` stay per page.
+- **`package-managers.test.ts`**: the install command for npm, yarn, pnpm and bun, peer dependencies in the same
+  command, and only known package managers accepted from storage.
 - **`search.test.ts`**: every icon has tags, name matches come first, tags match by prefix.
 - **`bundle.test.ts`**: the bundle keeps only valid icons, styles and colors, one entry per icon and style, a
   size cap, file names with the custom color, and the README credit line.
@@ -52,6 +54,9 @@ npm run test:e2e
   downloads a ZIP whose files and colors are checked.
 - **`stats.spec.ts`**: `/stats` needs the password and is noindex; the tracking endpoint accepts only valid,
   same-site events; copying an icon sends one.
+- **`install-tabs.spec.ts`**: npm / yarn / pnpm / bun tabs on every install command (Docs, Packages): one pick
+  switches all of them and is remembered across reloads and pages, ARIA tabs with arrow keys, Home and End, the
+  copy button follows the pick, and React Native installs `react-native-svg` in every tab.
 - **`docs-toc.spec.ts`**: the Docs "On this page" sidebar marks the current section (desktop); on small screens
   the bar opens the list, jumps to a section and collapses on a pick, on scroll and with Escape; the mobile menu
   covers the page, locks its scroll (restored on close) and scrolls itself on short screens.

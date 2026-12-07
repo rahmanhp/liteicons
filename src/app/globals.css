@@ -186,9 +186,13 @@ body {
   font-size: 13px;
   line-height: 1.6;
 }
-.prose-lite pre code {
+.prose-lite pre code,
+.prose-lite [data-install-command] code {
   padding: 0;
   background: none;
+}
+.prose-lite [data-install-command] {
+  margin: 0 0 16px;
 }
 .prose-lite table {
   width: 100%;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CopyCommand, DownloadAllLinks } from "@/components/packages-actions";
+import { InstallCommand } from "@/components/install-command";
+import { DownloadAllLinks } from "@/components/packages-actions";
 import { isFigmaPluginLive, npmVersion } from "@/lib/availability";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ICONS } from "@/lib/icons";
@@ -22,7 +23,8 @@ type Card = {
   name: string;
   badge: string;
   description: string;
-  install?: string;
+  /** Packages to install, peer dependencies included. */
+  install?: string[];
   links?: { label: string; href: string; primary?: boolean; external?: boolean }[];
   extra?: React.ReactNode;
 };
@@ -33,7 +35,7 @@ const PACKAGES: Card[] = [
     name: "lite-icons",
     badge: `v${SITE.version}`,
     description: `SVG data for all ${count} icons in three styles, with toSvg and createSvgElement. For plain JavaScript and any framework. Tree-shakable, TypeScript-ready.`,
-    install: "npm install lite-icons",
+    install: ["lite-icons"],
     links: [
       { label: "Guide", href: "/docs#javascript", primary: true },
       { label: "npm", href: "https://www.npmjs.com/package/lite-icons", external: true },
@@ -44,7 +46,7 @@ const PACKAGES: Card[] = [
     name: "lite-icons-react",
     badge: `v${SITE.version}`,
     description: "React components for every icon: HeartIcon, HeartSolidIcon, HeartTwotoneIcon. Size, color and title props. Tree-shakable, TypeScript-ready.",
-    install: "npm install lite-icons-react",
+    install: ["lite-icons-react"],
     links: [
       { label: "Guide", href: "/docs#react", primary: true },
       { label: "npm", href: "https://www.npmjs.com/package/lite-icons-react", external: true },
@@ -54,7 +56,7 @@ const PACKAGES: Card[] = [
     name: "lite-icons-vue",
     badge: `v${SITE.version}`,
     description: "Vue 3 components with the same names and props: HeartIcon, HeartSolidIcon, HeartTwotoneIcon. Server rendering (Nuxt) ready.",
-    install: "npm install lite-icons-vue",
+    install: ["lite-icons-vue"],
     links: [
       { label: "Guide", href: "/docs#frameworks", primary: true },
       { label: "npm", href: "https://www.npmjs.com/package/lite-icons-vue", external: true },
@@ -65,7 +67,7 @@ const PACKAGES: Card[] = [
     name: "lite-icons-svelte",
     badge: `v${SITE.version}`,
     description: "Svelte components for Svelte 4 and 5 and SvelteKit. Same names and props; only the icons you import are bundled.",
-    install: "npm install lite-icons-svelte",
+    install: ["lite-icons-svelte"],
     links: [
       { label: "Guide", href: "/docs#frameworks", primary: true },
       { label: "npm", href: "https://www.npmjs.com/package/lite-icons-svelte", external: true },
@@ -76,7 +78,7 @@ const PACKAGES: Card[] = [
     name: "lite-icons-astro",
     badge: `v${SITE.version}`,
     description: "Astro components that render plain SVG on the server, with no client JavaScript.",
-    install: "npm install lite-icons-astro",
+    install: ["lite-icons-astro"],
     links: [
       { label: "Guide", href: "/docs#frameworks", primary: true },
       { label: "npm", href: "https://www.npmjs.com/package/lite-icons-astro", external: true },
@@ -87,7 +89,7 @@ const PACKAGES: Card[] = [
     name: "lite-icons-react-native",
     badge: `v${SITE.version}`,
     description: "React Native components built on react-native-svg, for Expo and bare apps.",
-    install: "npm install lite-icons-react-native react-native-svg",
+    install: ["lite-icons-react-native", "react-native-svg"],
     links: [
       { label: "Guide", href: "/docs#frameworks", primary: true },
       { label: "npm", href: "https://www.npmjs.com/package/lite-icons-react-native", external: true },
@@ -98,7 +100,7 @@ const PACKAGES: Card[] = [
     name: "lite-icons-angular",
     badge: `v${SITE.version}`,
     description: "A standalone <lite-icon> component plus icon data for Angular 16 and later, with SSR support.",
-    install: "npm install lite-icons-angular",
+    install: ["lite-icons-angular"],
     links: [
       { label: "Guide", href: "/docs#frameworks", primary: true },
       { label: "npm", href: "https://www.npmjs.com/package/lite-icons-angular", external: true },
@@ -204,7 +206,7 @@ function Section({ title, cards }: { title: string; cards: Card[] }) {
             <p className="mt-2 flex-1 text-[14px] leading-relaxed text-fg-muted">{c.description}</p>
             {c.install && (
               <div className="mt-4">
-                <CopyCommand command={c.install} />
+                <InstallCommand packages={c.install} />
               </div>
             )}
             {c.extra && <div className="mt-4">{c.extra}</div>}

@@ -22,7 +22,7 @@ the "Tag releases" workflow after `deploy`; Figma website snapshots are made onc
 
 On Dec 4, 2026: 0.0.2 is live on liteicons.vercel.app (`main` = `staging` = `dev` = `3b2ac81`). The npm account is
 still suspended (the 0.0.1 publish run failed with 403 "Your account has been temporarily suspended"; npm only has
-`lite-icons` and `lite-icons-react` at `0.0.0`); Rahman contacted npm Support (Account) on Dec 3. The GitHub
+`@liteds/icons` and `@liteds/icons-react` at `0.0.0`); Rahman contacted npm Support (Account) on Dec 3. The GitHub
 repository and the Vercel project are named `liteicons`.
 
 ## Not tied to a version

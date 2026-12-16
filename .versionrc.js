@@ -1,7 +1,7 @@
 // Version bumps for `release` (commit-and-tag-version). Every published version moves together: the site
 // (package.json, src/lib/site.ts incl. releaseDate) and the seven npm packages. CHANGELOG.md is written by hand.
 const updater = require.resolve("./scripts/version-file.js");
-const PACKAGES = ["lite-icons", "lite-icons-react", "lite-icons-vue", "lite-icons-react-native", "lite-icons-svelte", "lite-icons-astro", "lite-icons-angular"];
+const PACKAGES = ["icons", "icons-react", "icons-vue", "icons-react-native", "icons-svelte", "icons-astro", "icons-angular"];
 
 module.exports = {
   skip: {

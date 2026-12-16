@@ -59,17 +59,24 @@ test.describe("SEO files", () => {
 test.describe("packages and hero", () => {
   test("lists the npm packages and tools", async ({ page }) => {
     await page.goto("/packages");
-    for (const name of ["lite-icons", "lite-icons-react", "lite-icons-vue", "lite-icons-svelte", "lite-icons-astro", "lite-icons-react-native", "lite-icons-angular", "Download all", "Bundle", "Figma plugin", "Figma file"]) {
+    for (const name of ["@liteds/icons", "@liteds/icons-react", "@liteds/icons-vue", "@liteds/icons-svelte", "@liteds/icons-astro", "@liteds/icons-react-native", "@liteds/icons-angular", "Download all", "Bundle", "Figma plugin", "Figma file"]) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }
-    await expect(page.getByText("npm install lite-icons-react", { exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: /^npm/ }).first()).toHaveAttribute("href", "https://www.npmjs.com/package/lite-icons");
+    // Before the first publish a package shows "Coming soon" and no install command.
+    const react = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "@liteds/icons-react", exact: true }) });
+    if ((await react.getByText("Coming soon", { exact: true }).count()) === 0) {
+      await expect(react.getByText("npm install @liteds/icons-react", { exact: true })).toBeVisible();
+    }
+    const core = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "@liteds/icons", exact: true }) });
+    if ((await core.getByText("Coming soon", { exact: true }).count()) === 0) {
+      await expect(core.getByRole("link", { name: /^npm/ })).toHaveAttribute("href", "https://www.npmjs.com/package/@liteds/icons");
+    }
     await expect(page.getByRole("link", { name: "Black version" })).toHaveAttribute("href", `/downloads/lite-icons-v${version}-black.zip`);
     // Live status: packages not on npm yet say "Coming soon"; the plugin links out only once Figma has approved it.
-    const rn = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "lite-icons-react-native", exact: true }) });
+    const rn = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "@liteds/icons-react-native", exact: true }) });
     await expect(rn.getByText(/^(Coming soon|v\d+\.\d+\.\d+)$/)).toBeVisible();
     if ((await rn.getByText("Coming soon", { exact: true }).count()) === 0) {
-      await expect(rn.getByText("npm install lite-icons-react-native react-native-svg", { exact: true })).toBeVisible();
+      await expect(rn.getByText("npm install @liteds/icons-react-native react-native-svg", { exact: true })).toBeVisible();
     }
     const plugin = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Figma plugin", exact: true }) });
     if ((await plugin.getByText("In review", { exact: true }).count()) === 0) {

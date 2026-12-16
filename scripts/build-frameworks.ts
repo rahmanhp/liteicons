@@ -1,11 +1,11 @@
 /**
  * Builds the framework packages from icons/ (the core and React packages are in build-package.ts):
  *
- *   lite-icons-vue           Vue 3 components (render functions)          HeartIcon, HeartSolidIcon, HeartTwotoneIcon
- *   lite-icons-react-native  React Native components (react-native-svg)   HeartIcon, HeartSolidIcon, HeartTwotoneIcon
- *   lite-icons-svelte        Svelte components (.svelte, Svelte 3–5)       HeartIcon, HeartSolidIcon, HeartTwotoneIcon
- *   lite-icons-astro         Astro components (.astro)                     HeartIcon, HeartSolidIcon, HeartTwotoneIcon
- *   lite-icons-angular       <lite-icon> standalone component + icon data  LiteIconComponent, heartIcon, heartSolidIcon …
+ *   @liteds/icons-vue           Vue 3 components (render functions)          HeartIcon, HeartSolidIcon, HeartTwotoneIcon
+ *   @liteds/icons-react-native  React Native components (react-native-svg)   HeartIcon, HeartSolidIcon, HeartTwotoneIcon
+ *   @liteds/icons-svelte        Svelte components (.svelte, Svelte 3–5)       HeartIcon, HeartSolidIcon, HeartTwotoneIcon
+ *   @liteds/icons-astro         Astro components (.astro)                     HeartIcon, HeartSolidIcon, HeartTwotoneIcon
+ *   @liteds/icons-angular       <lite-icon> standalone component + icon data  LiteIconComponent, heartIcon, heartSolidIcon …
  *
  * Every package has per-style entries (/stroke, /solid, /twotone, same names without the style suffix), icons.json
  * and TypeScript declarations. Run `npm run package:build`.
@@ -208,7 +208,7 @@ function kebabNodes(nodes: ReturnType<typeof parseBody>): unknown {
   });
 }
 
-export function buildVue(outDir = path.join(root, "packages/lite-icons-vue/dist")) {
+export function buildVue(outDir = path.join(root, "packages/icons-vue/dist")) {
   const cjs =
     '"use strict";\n' +
     VUE_CREATE.replace('import * as Vue from "vue";', 'const Vue = require("vue");').replace(/^export function createIcon/m, "function createIcon") +
@@ -285,7 +285,7 @@ export type IconNode = [tag: string, attrs: Record<string, string>, children?: I
 export declare function createIcon(displayName: string, nodes: IconNode[]): LiteIcon;
 `;
 
-export function buildReactNative(outDir = path.join(root, "packages/lite-icons-react-native/dist")) {
+export function buildReactNative(outDir = path.join(root, "packages/icons-react-native/dist")) {
   const cjs =
     '"use strict";\n' +
     RN_CREATE.replace('import { createElement, forwardRef, useId } from "react";', 'const { createElement, forwardRef, useId } = require("react");')
@@ -347,7 +347,7 @@ export interface LiteIconProps {
 export declare class LiteIcon extends SvelteComponent<LiteIconProps> {}
 `;
 
-export function buildSvelte(outDir = path.join(root, "packages/lite-icons-svelte/dist")) {
+export function buildSvelte(outDir = path.join(root, "packages/icons-svelte/dist")) {
   const { manifest, body } = loadIcons();
   fresh(outDir);
   write(path.join(outDir, "Icon.svelte"), SVELTE_ICON);
@@ -427,7 +427,7 @@ const ASTRO_DTS = `export interface LiteIconProps {
 export type LiteIcon = (props: LiteIconProps) => unknown;
 `;
 
-export function buildAstro(outDir = path.join(root, "packages/lite-icons-astro/dist")) {
+export function buildAstro(outDir = path.join(root, "packages/icons-astro/dist")) {
   const { manifest, body } = loadIcons();
   fresh(outDir);
   write(path.join(outDir, "Icon.astro"), ASTRO_ICON);
@@ -476,7 +476,7 @@ const escape = (value: unknown) => String(value).replace(/&/g, "&amp;").replace(
   host: { style: "display: inline-flex; line-height: 0" },
 })
 export class LiteIconComponent implements OnChanges {
-  /** SVG data, e.g. heartIcon from lite-icons-angular. */
+  /** SVG data, e.g. heartIcon from @liteds/icons-angular. */
   @Input({ required: true }) icon!: string;
   /** Width and height. Default 24. */
   @Input() size: number | string = 24;
@@ -506,7 +506,7 @@ export class LiteIconComponent implements OnChanges {
 }
 `;
 
-export function buildAngular(outDir = path.join(root, "packages/lite-icons-angular/dist")) {
+export function buildAngular(outDir = path.join(root, "packages/icons-angular/dist")) {
   const { manifest, body } = loadIcons();
   fresh(outDir);
   // 1. Compile the component in Angular's partial mode (linked by the app's Angular CLI, any version ≥ the minimum).
@@ -539,7 +539,7 @@ export function buildAngular(outDir = path.join(root, "packages/lite-icons-angul
     cwd: root,
   });
   fs.rmSync(src, { recursive: true, force: true });
-  // 2. Icon data, the same strings as the lite-icons core package (heartIcon, heartSolidIcon …).
+  // 2. Icon data, the same strings as the @liteds/icons core package (heartIcon, heartSolidIcon …).
   const names: Record<Style, string[]> = { stroke: [], solid: [], twotone: [] };
   for (const style of STYLES) {
     const esm: string[] = [];

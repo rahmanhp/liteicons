@@ -4,14 +4,14 @@
 Browse, search and preview them at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 
 ```bash
-npm install lite-icons-vue
+npm install @liteds/icons-vue
 ```
 
 ## Usage
 
 ```vue
 <script setup>
-import { HeartIcon, HeartSolidIcon, StarTwotoneIcon } from "lite-icons-vue";
+import { HeartIcon, HeartSolidIcon, StarTwotoneIcon } from "@liteds/icons-vue";
 </script>
 
 <template>
@@ -22,7 +22,7 @@ import { HeartIcon, HeartSolidIcon, StarTwotoneIcon } from "lite-icons-vue";
 
 Each icon has three components: `XIcon` (Stroke), `XSolidIcon` and `XTwotoneIcon`. Names come from the icon page
 on the website, for example `/icons/arrow-right` → `ArrowRightIcon`. Every style is also its own entry with the same
-names (`lite-icons-vue/solid` exports `HeartIcon` as the Solid heart).
+names (`@liteds/icons-vue/solid` exports `HeartIcon` as the Solid heart).
 
 Only the icons you import end up in your bundle. Works with server rendering (Nuxt) and hydration.
 
@@ -39,7 +39,7 @@ Icons are drawn for 24px. They also read well at 16, 20, 32 and 48px; keep sizes
 
 ## Metadata
 
-`lite-icons-vue/icons.json` lists every icon with its name, category, search tags and component names.
+`@liteds/icons-vue/icons.json` lists every icon with its name, category, search tags and component names.
 
 ## License
 

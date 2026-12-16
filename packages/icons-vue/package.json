@@ -1,20 +1,21 @@
 {
-  "name": "lite-icons-react",
-  "version": "0.0.2",
-  "description": "1,253 free React icon components in Solid, Stroke and Twotone, drawn on a 24px grid. Free with credit.",
+  "name": "@liteds/icons-vue",
+  "version": "0.0.0-next.0",
+  "description": "1,253 free Vue 3 icon components in Solid, Stroke and Twotone, drawn on a 24px grid. Free with credit.",
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://liteicons.vercel.app",
   "keywords": [
+    "vue",
+    "vue3",
+    "vue-icons",
     "icons",
-    "react",
     "svg",
-    "react-icons",
     "icon-library",
     "stroke",
     "solid",
     "twotone",
-    "lite-icons"
+    "liteds"
   ],
   "type": "module",
   "sideEffects": false,
@@ -71,9 +72,10 @@
     "README.md"
   ],
   "peerDependencies": {
-    "react": ">=18"
+    "vue": ">=3.2"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "tag": "next"
   }
 }

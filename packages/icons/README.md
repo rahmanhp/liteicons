@@ -3,10 +3,10 @@
 1,253 icons in three styles — **Stroke**, **Solid** and **Twotone** — drawn on a 24px grid, for plain JavaScript
 and any framework. Browse them at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 
-Using React? Install [`lite-icons-react`](https://www.npmjs.com/package/lite-icons-react) for ready-made components.
+Using React? Install [`@liteds/icons-react`](https://www.npmjs.com/package/@liteds/icons-react) for ready-made components.
 
 ```bash
-npm install lite-icons
+npm install @liteds/icons
 ```
 
 ## Usage
@@ -15,7 +15,7 @@ Every icon is exported as SVG data: `heartIcon` (Stroke), `heartSolidIcon` and `
 markup with `toSvg`, or into a DOM element with `createSvgElement`.
 
 ```js
-import { heartIcon, starSolidIcon, toSvg, createSvgElement } from "lite-icons";
+import { heartIcon, starSolidIcon, toSvg, createSvgElement } from "@liteds/icons";
 
 // A string of SVG markup
 button.innerHTML = toSvg(heartIcon, { size: 20, title: "Like" });
@@ -28,7 +28,7 @@ Names come from the icon page on the website: `/icons/arrow-right` → `arrowRig
 entry with the same names:
 
 ```js
-import { heartIcon } from "lite-icons/solid";
+import { heartIcon } from "@liteds/icons/solid";
 ```
 
 Only the icons you import end up in your bundle.
@@ -47,7 +47,7 @@ many times on a page.
 
 ## Metadata
 
-`lite-icons/icons.json` lists every icon with its name, category, search tags and export names.
+`@liteds/icons/icons.json` lists every icon with its name, category, search tags and export names.
 
 ## License
 

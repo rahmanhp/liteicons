@@ -4,7 +4,7 @@
 Browse, search and preview them at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 
 ```bash
-npm install lite-icons-angular
+npm install @liteds/icons-angular
 ```
 
 ## Usage
@@ -13,7 +13,7 @@ A standalone `<lite-icon>` component plus the icon data. Import only the icons y
 
 ```ts
 import { Component } from "@angular/core";
-import { LiteIconComponent, heartIcon, heartSolidIcon } from "lite-icons-angular";
+import { LiteIconComponent, heartIcon, heartSolidIcon } from "@liteds/icons-angular";
 
 @Component({
   selector: "app-like",
@@ -31,8 +31,8 @@ export class LikeComponent {
 ```
 
 Each icon has three data exports: `xIcon` (Stroke), `xSolidIcon` and `xTwotoneIcon`, the same names as the
-[`lite-icons`](https://www.npmjs.com/package/lite-icons) package (`/icons/arrow-right` → `arrowRightIcon`). Every
-style is also its own entry with the same names (`lite-icons-angular/solid` exports `heartIcon` as the Solid heart).
+[`@liteds/icons`](https://www.npmjs.com/package/@liteds/icons) package (`/icons/arrow-right` → `arrowRightIcon`). Every
+style is also its own entry with the same names (`@liteds/icons-angular/solid` exports `heartIcon` as the Solid heart).
 
 Needs Angular 16 or later. The component is published partially compiled, so the Angular CLI links it for your
 version. It renders on the server (Angular SSR) too.
@@ -50,7 +50,7 @@ Icons are drawn for 24px. They also read well at 16, 20, 32 and 48px; keep sizes
 
 ## Metadata
 
-`lite-icons-angular/icons.json` lists every icon with its name, category, search tags and export names.
+`@liteds/icons-angular/icons.json` lists every icon with its name, category, search tags and export names.
 
 ## License
 

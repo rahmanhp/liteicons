@@ -4,7 +4,7 @@
 Browse, search and preview them at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 
 ```bash
-npm install lite-icons-react-native
+npm install @liteds/icons-react-native
 ```
 
 ## Usage
@@ -16,7 +16,7 @@ npx expo install react-native-svg   # or: npm install react-native-svg
 ```
 
 ```jsx
-import { HeartIcon, HeartSolidIcon } from "lite-icons-react-native";
+import { HeartIcon, HeartSolidIcon } from "@liteds/icons-react-native";
 
 export function Like({ liked }) {
   return liked ? <HeartSolidIcon color="#e11d48" title="Liked" /> : <HeartIcon size={28} />;
@@ -25,7 +25,7 @@ export function Like({ liked }) {
 
 Each icon has three components: `XIcon` (Stroke), `XSolidIcon` and `XTwotoneIcon`. Names come from the icon page
 on the website, for example `/icons/arrow-right` → `ArrowRightIcon`. Every style is also its own entry with the same
-names (`lite-icons-react-native/solid` exports `HeartIcon` as the Solid heart).
+names (`@liteds/icons-react-native/solid` exports `HeartIcon` as the Solid heart).
 
 Only the icons you import end up in your bundle. Use a string color: `currentColor` has no text color to follow in React Native, so set `color` explicitly.
 
@@ -42,7 +42,7 @@ Icons are drawn for 24px. They also read well at 16, 20, 32 and 48px; keep sizes
 
 ## Metadata
 
-`lite-icons-react-native/icons.json` lists every icon with its name, category, search tags and component names.
+`@liteds/icons-react-native/icons.json` lists every icon with its name, category, search tags and component names.
 
 ## License
 

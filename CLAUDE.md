@@ -63,3 +63,4 @@ archived notes: [docs/](docs).
   right after a deploy.
 - npm packages are published separately, from GitHub Actions → "Publish npm packages" on `main`, after the
   deploy. It skips versions already on npm, so a run that stopped halfway can be run again.
+  Exception until 0.0.0: the `@liteds/icons*` prereleases (`0.0.0-next.N`, dist-tag `next`) are published from `dev`.

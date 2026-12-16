@@ -19,7 +19,7 @@ permissions:
   id-token: write # lets npm verify this workflow (Trusted Publishing)
 
 env:
-  PACKAGES: lite-icons lite-icons-react lite-icons-vue lite-icons-react-native lite-icons-svelte lite-icons-astro lite-icons-angular
+  PACKAGES: icons icons-react icons-vue icons-react-native icons-svelte icons-astro icons-angular
 
 jobs:
   publish:
@@ -43,12 +43,13 @@ jobs:
         id: todo
         run: |
           todo=""
-          for pkg in $PACKAGES; do
-            version=$(node -p "require('./packages/$pkg/package.json').version")
-            if npm view "$pkg@$version" version >/dev/null 2>&1; then
-              echo "::notice::$pkg@$version is already on npm, skipping."
+          for dir in $PACKAGES; do
+            name=$(node -p "require('./packages/$dir/package.json').name")
+            version=$(node -p "require('./packages/$dir/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "::notice::$name@$version is already on npm, skipping."
             else
-              todo="$todo $pkg"
+              todo="$todo $dir"
             fi
           done
           if [ -z "$todo" ]; then echo "::error::Every package is already published at this version. Bump the versions first."; exit 1; fi
@@ -57,10 +58,10 @@ jobs:
       - name: Pack (dry run)
         if: ${{ inputs.dry_run }}
         run: |
-          for pkg in ${{ steps.todo.outputs.packages }}; do (cd packages/$pkg && npm publish --dry-run); done
+          for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --dry-run --tag "$(node -p "require('./package.json').publishConfig.tag || 'latest'")"); done
       - name: Publish
         if: ${{ !inputs.dry_run }}
         run: |
-          for pkg in ${{ steps.todo.outputs.packages }}; do (cd packages/$pkg && npm publish); done
+          for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --tag "$(node -p "require('./package.json').publishConfig.tag || 'latest'")"); done
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

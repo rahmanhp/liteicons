@@ -112,7 +112,7 @@ node deploy.js preview [target-version]
 ### History
 
 - **0.0.0** (Dec 1, 2026): first full release — the website with bundle, packages page and private stats, plus
-  `lite-icons` and `lite-icons-react`.
+  `@liteds/icons` and `@liteds/icons-react`.
 - **0.0.1** (Dec 3, 2026): Figma plugin (in review at Figma), Figma Community file, and npm packages for Vue,
   Svelte, Astro, React Native and Angular.
 - **0.0.2** (Dec 4, 2026): Next.js 16 and Vitest 5 (security), the full-screen mobile menu and the Docs "On this
@@ -149,11 +149,17 @@ versions already on npm.
 
 ## npm packages (`packages/*`)
 
-Seven packages, all generated from `icons/`: `lite-icons` (core) and `lite-icons-react` in
-`scripts/build-package.ts`; `lite-icons-vue`, `-react-native`, `-svelte`, `-astro` and `-angular` in
+Seven packages, all generated from `icons/`: `@liteds/icons` (core) and `@liteds/icons-react` in
+`scripts/build-package.ts`; `@liteds/icons-vue`, `-react-native`, `-svelte`, `-astro` and `-angular` in
 `scripts/build-frameworks.ts`. Angular is compiled with `ngc` in partial mode (Angular 21.2, which matches the
 repository's TypeScript 5.9); Svelte and Astro ship their component source files. Unit tests build every package,
 render it and type-check it (`tests/unit/package.test.ts`, `tests/unit/frameworks.test.ts`).
+
+The packages moved from `lite-icons*` to the `@liteds` scope on 16 Dec 2026 (folders `packages/icons*`). Until the
+0.0.0 release they are prereleases `0.0.0-next.N` with `publishConfig.tag` `next`, published from `dev` like the
+`@liteds/*` packages of Lite; the workflow publishes with each package's own tag. The old `lite-icons` and
+`lite-icons-react` on npm are deprecated in favour of the new names. From 0.0.0 on, `release` moves the package
+versions with the site again (`.versionrc.js`) and publishing goes back to `main` after the deploy.
 
 
 - `npm run package:build` generates every `dist` folder from `icons/` (ESM, CommonJS, types, `icons.json`);

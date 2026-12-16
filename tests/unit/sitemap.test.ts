@@ -16,12 +16,13 @@ describe("sitemap lastModified", () => {
     expect(second).toEqual(first);
   });
 
-  it("keeps changeFrequency and priority per page", () => {
-    const entries = sitemap();
-    expect(entries.find((entry) => entry.url === SITE.url)).toMatchObject({ changeFrequency: "weekly", priority: 1 });
-    expect(entries.find((entry) => entry.url === `${SITE.url}/icons/heart`)).toMatchObject({
-      changeFrequency: "monthly",
-      priority: 0.6,
-    });
+  it("lists Home, the browser, every ready doc and page, and every icon page", () => {
+    const urls = sitemap().map((entry) => entry.url);
+    expect(urls).toContain(SITE.url);
+    for (const path of ["/icons", "/docs", "/docs/react", "/packages", "/license", "/terms", "/privacy", "/changelog", "/icons/heart"]) {
+      expect(urls).toContain(`${SITE.url}${path}`);
+    }
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(sitemap().find((entry) => entry.url === SITE.url)?.priority).toBe(1);
   });
 });

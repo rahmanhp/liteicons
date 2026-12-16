@@ -1,0 +1,37 @@
+import type { Page } from "@playwright/test";
+
+/** Every public route. Add new pages here so the page and accessibility tests cover them. */
+export const ROUTES = [
+  "/",
+  "/icons",
+  "/icons/heart",
+  "/docs",
+  "/docs/styles",
+  "/docs/size-and-color",
+  "/docs/react",
+  "/docs/svg",
+  "/docs/javascript",
+  "/docs/frameworks",
+  "/docs/shortcuts",
+  "/docs/bundle",
+  "/docs/categories",
+  "/docs/accessibility",
+  "/docs/faq",
+  "/packages",
+  "/license",
+  "/terms",
+  "/privacy",
+  "/changelog",
+] as const;
+
+/** Opens a page with Vercel's scripts stubbed (they only exist on Vercel) and waits for it to hydrate. */
+export async function openPage(page: Page, path: string) {
+  await page.route("**/_vercel/**", (route) => route.fulfill({ status: 204, body: "" }));
+  await page.goto(path);
+  await page.waitForLoadState("networkidle");
+}
+
+/** Saves a theme the way the header's toggle does, before the page loads. */
+export async function useTheme(page: Page, theme: "light" | "dark") {
+  await page.addInitScript((t) => localStorage.setItem("liteds:theme", t), theme);
+}

@@ -55,7 +55,7 @@ archived notes: [docs/](docs).
 - `scripts/prebump.js` decides the version and its output always replaces `--release-as` in
   commit-and-tag-version. Commits since the last tag set the bump (`fix` → patch, `feat` → minor, `!` /
   `BREAKING CHANGE:` → major). To force a version, use `node deploy.js release "msg" <x.y.z|major|minor|patch>`.
-  While Lite Icons is in 0.0.x, pass the target version explicitly (for example `0.0.2`).
+  While Lite Icons is in 0.0.x, pass the target version explicitly (for example `0.0.1`).
 - `release` bumps every version together through `.versionrc.js`: `package.json`, the lockfile, the seven
   `packages/*/package.json` and `src/lib/site.ts` (`version`, and `releaseDate` set to today in Asia/Jakarta).
   `releaseDate` must equal the day of the push to `main`; fix it if `deploy` runs on another day.

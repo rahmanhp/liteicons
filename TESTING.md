@@ -20,18 +20,16 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
   1.5px padding, and Solid, Stroke and Twotone of one icon stay within 1px of each other. It caught the
   Solid Spray Bottle losing its spray dots (they were white in Figma, so they became cut-outs).
 - **`sitemap.test.ts`**: every sitemap URL has the live release's date (`SITE.releaseDate`), the same on every
-  build, and `changeFrequency`/`priority` stay per page.
-- **`package-managers.test.ts`**: the install command for npm, yarn, pnpm and bun, peer dependencies in the same
-  command.
+  build; every page is listed once and Home has priority 1.
+- **`content.test.ts`**: every MDX page has its entry in the content map and the nav tree (and back), hrefs are
+  unique, the sidebar and pager link only `ready` pages, and no copy still names the old bundle key.
 - **`search.test.ts`**: every icon has tags, name matches come first, tags match by prefix.
 - **`bundle.test.ts`**: the bundle keeps only valid icons, styles and colors, one entry per icon and style, a
   size cap, file names with the custom color, and the README credit line.
-- **`stats.test.ts`**: event validation, Basic Auth, and the counters against an in-memory Redis (daily totals,
-  top icons, styles, downloads, bundles, missed searches, rate limit).
 - **`package.test.ts`**: builds both npm packages; `@liteds/icons-react` renders icons with React (same paths as the website, unique mask
   ids, props), loads it with `require()`, type-checks a TypeScript usage file, and checks tree-shaking; `@liteds/icons` checks `toSvg` output, escaping,
   unique mask ids, require(), types and tree-shaking.
-- **`release.test.ts`**: release date format and the "Released … ago" text.
+- **`release.test.ts`**: the release date format ("1 Dec 2026").
 
 ## End-to-end tests — `tests/e2e`
 
@@ -42,27 +40,22 @@ npm run build
 npm run test:e2e
 ```
 
-- **`browser.spec.ts`**: the grid loads real icons, search and the empty state, opening details,
-  switching style, copying SVG to the clipboard, restoring state from the URL, closing with Escape,
-  and no horizontal overflow.
-- **`pages.spec.ts`**: icon pages (title, canonical URL, JSON-LD), 404 for unknown icons, docs and legal
-  pages, sitemap size, robots.txt and the IndexNow key file.
-- **`a11y.spec.ts`**: axe-core checks for WCAG 2.1 A/AA on every page type (home, detail panel, icon page,
-  docs, legal pages, 404) in light and dark, plus the open mobile menu and the bundle dialog.
-- **`menu-bundle.spec.ts`**: Support this links to PayPal (header, mobile menu, footer); the mobile menu opens,
-  navigates and closes with Escape; the bundle adds icons with their own style and color, survives a reload, and
-  downloads a ZIP whose files and colors are checked.
-- **`stats.spec.ts`**: `/stats` needs the password and is noindex; the tracking endpoint accepts only valid,
-  same-site events; copying an icon sends one.
-- **`install-tabs.spec.ts`**: npm / yarn / pnpm / bun tabs on every install command (Docs, Packages): each block
-  keeps its own pick and starts on npm (nothing saved), ARIA tabs with arrow keys, Home and End, the copy button
-  follows the pick, and React Native installs `react-native-svg` in every tab.
-- **`docs-toc.spec.ts`**: the Docs "On this page" sidebar marks the current section (desktop); on small screens
-  the bar opens the list, jumps to a section and collapses on a pick, on scroll and with Escape; the mobile menu
-  covers the page, locks its scroll (restored on close) and scrolls itself on short screens.
-- **`favicon.spec.ts`**: the favicon follows the theme, including after a reload in dark mode.
-- **`downloads.spec.ts`**: version chip, search by tag, and the Download all dialog (White left, Black
-  right, theme-matching version focused, ZIP reachable).
+Shared setup lives in `helpers.ts`: `ROUTES` (every static route; a new route gets its path there), `openPage`
+(stubs Vercel's `/_vercel/*` scripts) and `useTheme` (sets `liteds:theme`).
+
+- **`pages.spec.ts`**: every route in `ROUTES` loads with one H1, 404 for unknown pages and icons, the old `/?q=`
+  links redirect to `/icons`, icon pages (title, canonical URL, JSON-LD), Packages, sitemap, robots.txt and the
+  IndexNow key file.
+- **`browser.spec.ts`**: `/icons` search (name and tag), state restored from the URL, no results, categories,
+  the details panel (arrow keys, Escape), the bottom sheet on small screens, copying SVG, the `/` shortcut and
+  the Download all dialog.
+- **`bundle.spec.ts`**: adding icons with their own style and color, migration from the old `lite-icons-bundle`
+  key to `liteds:icons-bundle`, the ZIP contents, remove and clear.
+- **`site.spec.ts`**: the search dialog, header and menu navigation, the favicon following the theme, and the
+  theme toggle surviving a reload.
+- **`a11y.spec.ts`**: axe-core (WCAG 2.1 A/AA) on every route in `ROUTES`, the details panel, the no-results
+  state and the 404 page, plus the bundle, Download all and search dialogs, in Light and Dark.
+- **`figma-plugin.spec.ts`**: the Figma plugin UI.
 
 Each test runs on a desktop and a mobile viewport. Traces are off locally; to debug a failure, run it
 again with `--trace on` and open the trace with `npx playwright show-trace`.

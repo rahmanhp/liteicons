@@ -17,9 +17,8 @@
 ## Sitemap `lastModified`
 
 Every URL in `/sitemap.xml` carries the live release's date: `SITE.releaseDate` in `src/lib/site.ts`, which
-`release` sets to the release day (the same date as the version chip). A build without a release keeps the same
-date, so search engines only see pages as changed when a release ships. `changeFrequency` and `priority` don't
-depend on it. `tests/unit/sitemap.test.ts` checks every URL has that date.
+`release` sets to the release day (the date in the footer and the Changelog). A build without a release keeps the same
+date, so search engines only see pages as changed when a release ships. `priority` doesn't depend on it. `tests/unit/sitemap.test.ts` checks every URL has that date.
 
 ## IndexNow
 
@@ -29,7 +28,6 @@ Console and the sitemap.
 
 - **Key**: `d5fa2f979737962a90a22cc049fa1f9c`, served as plain text at `https://liteicons.vercel.app/d5fa2f979737962a90a22cc049fa1f9c.txt` from
   `public/d5fa2f979737962a90a22cc049fa1f9c.txt`. It is public by design (engines fetch it to verify the site), not a secret.
-  `src/proxy.ts` only matches `/stats` and `/api/stats`, so the file is served as is.
 - **When it runs**: `.github/workflows/indexnow.yml` runs on `deployment_status` when Vercel reports a successful
   Production deployment (previews are skipped), and by hand through `workflow_dispatch`, from the Actions tab or a
   cloud session: `gh api -X POST repos/rahmanhp/liteicons/actions/workflows/indexnow.yml/dispatches -f ref=main`.

@@ -30,7 +30,7 @@ function typecheck(file: string, source: string, extra: ts.CompilerOptions = {})
   return ts.getPreEmitDiagnostics(program).map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n"));
 }
 
-describe("npm package lite-icons-vue", () => {
+describe("npm package @liteds/icons-vue", () => {
   const pkg = path.join(cache, "lite-icons-vue-test");
   const dist = path.join(pkg, "dist");
   let mod: Record<string, unknown>;
@@ -89,7 +89,7 @@ export const c: LiteIconProps = { size: true };
   });
 });
 
-describe("npm package lite-icons-react-native", () => {
+describe("npm package @liteds/icons-react-native", () => {
   const pkg = path.join(cache, "lite-icons-react-native-test");
   const dist = path.join(pkg, "dist");
   let mod: Record<string, unknown>;
@@ -145,7 +145,7 @@ export const b = <HeartIcon notAProp />;
   });
 });
 
-describe("npm package lite-icons-svelte", () => {
+describe("npm package @liteds/icons-svelte", () => {
   const pkg = path.join(cache, "lite-icons-svelte-test");
   const dist = path.join(pkg, "dist");
   const out = path.join(pkg, "compiled");
@@ -201,7 +201,7 @@ export const all = [HeartIcon, HeartSolidIcon, Icon, p];
   });
 });
 
-describe("npm package lite-icons-astro", () => {
+describe("npm package @liteds/icons-astro", () => {
   const pkg = path.join(cache, "lite-icons-astro-test");
   const dist = path.join(pkg, "dist");
   beforeAll(() => buildAstro(dist), 120_000);
@@ -232,7 +232,7 @@ export const all = [HeartIcon, HeartTwotoneIcon, p];
   });
 });
 
-describe("npm package lite-icons-angular", () => {
+describe("npm package @liteds/icons-angular", () => {
   const pkg = path.join(cache, "lite-icons-angular-test");
   const dist = path.join(pkg, "dist");
   let mod: Record<string, unknown>;

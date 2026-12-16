@@ -23,7 +23,7 @@ beforeAll(async () => {
 const render = (name: string, props: object = {}) => renderToStaticMarkup(createElement(esm[name] as never, props));
 const paths = (svg: string) => [...svg.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
 
-describe("npm package lite-icons-react", () => {
+describe("npm package @liteds/icons-react", () => {
   it("parses the icon SVG into React-ready nodes", () => {
     expect(parseBody('<path d="M0 0" fill-rule="evenodd"/><g mask="url(#a)"><path d="M1 1"/></g>')).toEqual([
       ["path", { d: "M0 0", fillRule: "evenodd" }],
@@ -124,7 +124,7 @@ describe("npm package tree-shaking", () => {
   });
 });
 
-describe("npm package lite-icons (core)", () => {
+describe("npm package @liteds/icons (core)", () => {
   const corePkg = path.resolve(__dirname, "../../node_modules/.cache/lite-icons-core-test");
   const coreDist = path.join(corePkg, "dist");
   type Core = Record<string, string> & { toSvg: (icon: string, o?: object) => string };

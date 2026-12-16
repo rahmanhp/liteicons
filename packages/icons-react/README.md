@@ -1,28 +1,36 @@
-# Lite Icons for Astro
+# Lite Icons for React
 
 1,253 icons in three styles — **Stroke**, **Solid** and **Twotone** — drawn on a 24px grid.
 Browse, search and preview them at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 
 ```bash
-npm install lite-icons-astro
+npm install @liteds/icons-react
 ```
 
 ## Usage
 
-```astro
----
-import { HeartIcon, HeartSolidIcon } from "lite-icons-astro";
----
+```jsx
+import { HeartIcon, HeartSolidIcon, HeartTwotoneIcon } from "@liteds/icons-react";
 
-<button aria-label="Like"><HeartIcon /></button>
-<HeartSolidIcon size={20} color="#e11d48" title="Liked" class="shrink-0" />
+export function LikeButton() {
+  return (
+    <button aria-label="Like">
+      <HeartIcon />
+    </button>
+  );
+}
 ```
 
 Each icon has three components: `XIcon` (Stroke), `XSolidIcon` and `XTwotoneIcon`. Names come from the icon page
-on the website, for example `/icons/arrow-right` → `ArrowRightIcon`. Every style is also its own entry with the same
-names (`lite-icons-astro/solid` exports `HeartIcon` as the Solid heart).
+on the website, for example `/icons/arrow-right` → `ArrowRightIcon`.
 
-Icons render to plain SVG on the server: no client JavaScript.
+Prefer one style per import path? Every style is also its own entry, with the same names:
+
+```jsx
+import { HeartIcon } from "@liteds/icons-react/solid";
+```
+
+Only the icons you import end up in your bundle.
 
 ## Props
 
@@ -31,13 +39,18 @@ Icons render to plain SVG on the server: no client JavaScript.
 | `size`  | `24`             | Width and height (number or CSS length).                            |
 | `color` | `"currentColor"` | Follows the surrounding text color by default.                      |
 | `title` | —                | Accessible name. Without it the icon is decorative (`aria-hidden`). |
-| …       |                  | Any other SVG attribute: `class`, `style`, `aria-*`, …              |
+| …       |                  | Any SVG attribute: `className`, `style`, `onClick`, `ref`, …        |
+
+```jsx
+<StarSolidIcon size={20} color="#f59e0b" title="Favorite" className="shrink-0" />
+```
 
 Icons are drawn for 24px. They also read well at 16, 20, 32 and 48px; keep sizes on whole pixels.
 
 ## Metadata
 
-`lite-icons-astro/icons.json` lists every icon with its name, category, search tags and component names.
+`@liteds/icons-react/icons.json` lists every icon with its name, category, search tags and component names, handy for
+building your own picker.
 
 ## License
 
@@ -46,4 +59,5 @@ Free for personal and commercial use under the **Lite Icons License** (see `LICE
 - Credit is required, for example: `Icons by Lite Icons (Rahman HP), https://liteicons.vercel.app`
 - The icons themselves may not be sold or redistributed for money, modified or not.
 
-Full text: [liteicons.vercel.app/license](https://liteicons.vercel.app/license)
+Requires React 18 or newer. Not using React? See [`@liteds/icons`](https://www.npmjs.com/package/@liteds/icons) for plain
+JavaScript and any framework.

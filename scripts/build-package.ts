@@ -1,12 +1,12 @@
 /**
  * Builds the npm packages from icons/ (the framework packages are in build-frameworks.ts):
  *
- *   lite-icons (packages/lite-icons/dist)            plain JavaScript, any framework
+ *   @liteds/icons (packages/icons/dist)            plain JavaScript, any framework
  *     heartIcon (Stroke), heartSolidIcon, heartTwotoneIcon … SVG data, plus toSvg() and createSvgElement()
- *     lite-icons/stroke | /solid | /twotone             one style per entry, same names (heartIcon …)
- *   lite-icons-react (packages/lite-icons-react/dist) React components
+ *     @liteds/icons/stroke | /solid | /twotone             one style per entry, same names (heartIcon …)
+ *   @liteds/icons-react (packages/icons-react/dist) React components
  *     HeartIcon (Stroke), HeartSolidIcon, HeartTwotoneIcon …, createIcon
- *     lite-icons-react/stroke | /solid | /twotone
+ *     @liteds/icons-react/stroke | /solid | /twotone
  *
  * Both also ship icons.json (name, slug, category, tags, export names). Every module is generated as ESM (.js)
  * and CommonJS (.cjs) with TypeScript declarations. Run `npm run package:build`; `npm run package:pack` shows
@@ -138,7 +138,7 @@ function toCjs(esm: string) {
   );
 }
 
-export function buildReact(outDir = path.join(root, "packages/lite-icons-react/dist")) {
+export function buildReact(outDir = path.join(root, "packages/icons-react/dist")) {
   const manifest: Meta[] = JSON.parse(fs.readFileSync(path.join(root, "icons/manifest.json"), "utf8"));
   const tags: Record<string, string[]> = JSON.parse(fs.readFileSync(path.join(root, "icons/tags.json"), "utf8"));
   fs.rmSync(outDir, { recursive: true, force: true });
@@ -261,7 +261,7 @@ export function coreName(slug: string) {
   return /^\d/.test(camel) ? `icon${camel}` : camel;
 }
 
-export function buildCore(outDir = path.join(root, "packages/lite-icons/dist")) {
+export function buildCore(outDir = path.join(root, "packages/icons/dist")) {
   const manifest: Meta[] = JSON.parse(fs.readFileSync(path.join(root, "icons/manifest.json"), "utf8"));
   const tags: Record<string, string[]> = JSON.parse(fs.readFileSync(path.join(root, "icons/tags.json"), "utf8"));
   fs.rmSync(outDir, { recursive: true, force: true });
@@ -328,8 +328,8 @@ export function buildCore(outDir = path.join(root, "packages/lite-icons/dist")) 
 if (require.main === module) {
   const core = buildCore();
   const react = buildReact();
-  console.log(`lite-icons: ${core.icons} icons, ${core.exports} exports`);
-  console.log(`lite-icons-react: ${react.icons} icons, ${react.exports} components`);
+  console.log(`@liteds/icons: ${core.icons} icons, ${core.exports} exports`);
+  console.log(`@liteds/icons-react: ${react.icons} icons, ${react.exports} components`);
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { FRAMEWORKS } = require("./build-frameworks") as typeof import("./build-frameworks");
   for (const [name, build] of Object.entries(FRAMEWORKS)) {

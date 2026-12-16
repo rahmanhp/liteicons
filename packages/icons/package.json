@@ -1,6 +1,6 @@
 {
-  "name": "lite-icons",
-  "version": "0.0.2",
+  "name": "@liteds/icons",
+  "version": "0.0.0-next.0",
   "description": "1,253 free SVG icons in Solid, Stroke and Twotone for any JavaScript app or framework. Free with credit.",
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",
@@ -13,7 +13,7 @@
     "stroke",
     "solid",
     "twotone",
-    "lite-icons"
+    "liteds"
   ],
   "type": "module",
   "sideEffects": false,
@@ -70,6 +70,7 @@
     "README.md"
   ],
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "tag": "next"
   }
 }

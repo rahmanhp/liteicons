@@ -17,7 +17,7 @@ free for personal and commercial use with credit under the Lite Icons License; t
 | Icon source | Figma (Rahman HP › ⤷ Lite Icons) → `icons/` (SVG, manifest, tags) |
 | Data | Static JSON in `public/data/` (built from `icons/`); bundle and theme in LocalStorage |
 | Stats | Upstash Redis (anonymous counts, private `/stats`) |
-| Packages | npm: `lite-icons`, `lite-icons-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular` |
+| Packages | npm: `@liteds/icons`, `@liteds/icons-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular` |
 | Testing | Vitest (unit), Playwright + axe-core (end-to-end, accessibility) |
 | Hosting | Vercel (project `liteicons`; liteicons.vercel.app) |
 | Analytics | Vercel Web Analytics and Speed Insights |

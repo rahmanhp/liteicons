@@ -32,78 +32,78 @@ type Card = {
 const PACKAGES: Card[] = [
   {
     icon: "brackets-curly",
-    name: "lite-icons",
+    name: "@liteds/icons",
     badge: `v${SITE.version}`,
     description: `SVG data for all ${count} icons in three styles, with toSvg and createSvgElement. For plain JavaScript and any framework. Tree-shakable, TypeScript-ready.`,
-    install: ["lite-icons"],
+    install: ["@liteds/icons"],
     links: [
       { label: "Guide", href: "/docs#javascript", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/lite-icons", external: true },
+      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons", external: true },
     ],
   },
   {
     icon: "atom",
-    name: "lite-icons-react",
+    name: "@liteds/icons-react",
     badge: `v${SITE.version}`,
     description: "React components for every icon: HeartIcon, HeartSolidIcon, HeartTwotoneIcon. Size, color and title props. Tree-shakable, TypeScript-ready.",
-    install: ["lite-icons-react"],
+    install: ["@liteds/icons-react"],
     links: [
       { label: "Guide", href: "/docs#react", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/lite-icons-react", external: true },
+      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons-react", external: true },
     ],
   },  {
     icon: "hexagon",
-    name: "lite-icons-vue",
+    name: "@liteds/icons-vue",
     badge: `v${SITE.version}`,
     description: "Vue 3 components with the same names and props: HeartIcon, HeartSolidIcon, HeartTwotoneIcon. Server rendering (Nuxt) ready.",
-    install: ["lite-icons-vue"],
+    install: ["@liteds/icons-vue"],
     links: [
       { label: "Guide", href: "/docs#frameworks", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/lite-icons-vue", external: true },
+      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons-vue", external: true },
     ],
   },
   {
     icon: "flame",
-    name: "lite-icons-svelte",
+    name: "@liteds/icons-svelte",
     badge: `v${SITE.version}`,
     description: "Svelte components for Svelte 4 and 5 and SvelteKit. Same names and props; only the icons you import are bundled.",
-    install: ["lite-icons-svelte"],
+    install: ["@liteds/icons-svelte"],
     links: [
       { label: "Guide", href: "/docs#frameworks", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/lite-icons-svelte", external: true },
+      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons-svelte", external: true },
     ],
   },
   {
     icon: "lightning",
-    name: "lite-icons-astro",
+    name: "@liteds/icons-astro",
     badge: `v${SITE.version}`,
     description: "Astro components that render plain SVG on the server, with no client JavaScript.",
-    install: ["lite-icons-astro"],
+    install: ["@liteds/icons-astro"],
     links: [
       { label: "Guide", href: "/docs#frameworks", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/lite-icons-astro", external: true },
+      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons-astro", external: true },
     ],
   },
   {
     icon: "device-mobile",
-    name: "lite-icons-react-native",
+    name: "@liteds/icons-react-native",
     badge: `v${SITE.version}`,
     description: "React Native components built on react-native-svg, for Expo and bare apps.",
-    install: ["lite-icons-react-native", "react-native-svg"],
+    install: ["@liteds/icons-react-native", "react-native-svg"],
     links: [
       { label: "Guide", href: "/docs#frameworks", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/lite-icons-react-native", external: true },
+      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons-react-native", external: true },
     ],
   },
   {
     icon: "brackets-angle",
-    name: "lite-icons-angular",
+    name: "@liteds/icons-angular",
     badge: `v${SITE.version}`,
     description: "A standalone <lite-icon> component plus icon data for Angular 16 and later, with SSR support.",
-    install: ["lite-icons-angular"],
+    install: ["@liteds/icons-angular"],
     links: [
       { label: "Guide", href: "/docs#frameworks", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/lite-icons-angular", external: true },
+      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons-angular", external: true },
     ],
   },
 ];
@@ -202,7 +202,7 @@ function Section({ title, cards }: { title: string; cards: Card[] }) {
                 {c.badge}
               </span>
             </div>
-            <h3 className={`mt-4 text-[16px] font-semibold ${c.name.startsWith("lite-icons") ? "font-mono text-[15px]" : ""}`}>{c.name}</h3>
+            <h3 className={`mt-4 text-[16px] font-semibold ${c.name.startsWith("@liteds/icons") ? "font-mono text-[15px]" : ""}`}>{c.name}</h3>
             <p className="mt-2 flex-1 text-[14px] leading-relaxed text-fg-muted">{c.description}</p>
             {c.install && (
               <div className="mt-4">

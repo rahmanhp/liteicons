@@ -31,25 +31,25 @@ const TOC = [
 ];
 
 const FRAMEWORKS = [
-  { name: "Vue 3", pkg: "lite-icons-vue", install: ["lite-icons-vue"], code: `<script setup>
-import { HeartIcon, StarSolidIcon } from "lite-icons-vue";
+  { name: "Vue 3", pkg: "@liteds/icons-vue", install: ["@liteds/icons-vue"], code: `<script setup>
+import { HeartIcon, StarSolidIcon } from "@liteds/icons-vue";
 </script>
 
 <HeartIcon :size="20" class="text-red-600" />
 <StarSolidIcon title="Favorite" color="#f59e0b" />` },
-  { name: "Svelte", pkg: "lite-icons-svelte", install: ["lite-icons-svelte"], code: `<script>
-  import { HeartIcon } from "lite-icons-svelte";
+  { name: "Svelte", pkg: "@liteds/icons-svelte", install: ["@liteds/icons-svelte"], code: `<script>
+  import { HeartIcon } from "@liteds/icons-svelte";
 </script>
 
 <HeartIcon size={20} class="text-red-600" />` },
-  { name: "Astro", pkg: "lite-icons-astro", install: ["lite-icons-astro"], code: `---
-import { HeartIcon } from "lite-icons-astro";
+  { name: "Astro", pkg: "@liteds/icons-astro", install: ["@liteds/icons-astro"], code: `---
+import { HeartIcon } from "@liteds/icons-astro";
 ---
 <HeartIcon size={20} class="text-red-600" />` },
-  { name: "React Native", pkg: "lite-icons-react-native", install: ["lite-icons-react-native", "react-native-svg"], code: `import { HeartIcon } from "lite-icons-react-native";
+  { name: "React Native", pkg: "@liteds/icons-react-native", install: ["@liteds/icons-react-native", "react-native-svg"], code: `import { HeartIcon } from "@liteds/icons-react-native";
 
 <HeartIcon size={24} color="#e11d48" title="Like" />` },
-  { name: "Angular", pkg: "lite-icons-angular", install: ["lite-icons-angular"], code: `import { LiteIconComponent, heartIcon } from "lite-icons-angular";
+  { name: "Angular", pkg: "@liteds/icons-angular", install: ["@liteds/icons-angular"], code: `import { LiteIconComponent, heartIcon } from "@liteds/icons-angular";
 // add LiteIconComponent to your component's imports, then:
 <lite-icon [icon]="heartIcon" [size]="20" title="Like" />` },
 ];
@@ -150,13 +150,13 @@ export default async function DocsPage() {
 
       <h2 id="javascript">Using JavaScript</h2>
       <p>
-        For plain JavaScript or any framework, install <a href="https://www.npmjs.com/package/lite-icons">lite-icons</a>.
+        For plain JavaScript or any framework, install <a href="https://www.npmjs.com/package/@liteds/icons">@liteds/icons</a>.
         Every icon is SVG data (<code>heartIcon</code>, <code>heartSolidIcon</code>, <code>heartTwotoneIcon</code>) that{" "}
         <code>toSvg</code> turns into markup and <code>createSvgElement</code> into a DOM element.
       </p>
-      <InstallCommand packages={["lite-icons"]} />
+      <InstallCommand packages={["@liteds/icons"]} />
       <pre>
-        <code>{`import { heartIcon, toSvg, createSvgElement } from "lite-icons";
+        <code>{`import { heartIcon, toSvg, createSvgElement } from "@liteds/icons";
 
 button.innerHTML = toSvg(heartIcon, { size: 20, title: "Like" });
 document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code>
@@ -164,12 +164,12 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
 
       <h2 id="react">Using React</h2>
       <p>
-        Install <a href="https://www.npmjs.com/package/lite-icons-react">lite-icons-react</a>. Each icon comes in three
+        Install <a href="https://www.npmjs.com/package/@liteds/icons-react">@liteds/icons-react</a>. Each icon comes in three
         components: <code>HeartIcon</code> (Stroke), <code>HeartSolidIcon</code> and <code>HeartTwotoneIcon</code>.
       </p>
-      <InstallCommand packages={["lite-icons-react"]} />
+      <InstallCommand packages={["@liteds/icons-react"]} />
       <pre>
-        <code>{`import { HeartIcon, StarSolidIcon } from "lite-icons-react";
+        <code>{`import { HeartIcon, StarSolidIcon } from "@liteds/icons-react";
 
 <button aria-label="Like">
   <HeartIcon size={20} className="text-red-600" />
@@ -179,7 +179,7 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
       <p>
         Props: <code>size</code> (default 24), <code>color</code> (default <code>currentColor</code>), <code>title</code>{" "}
         (makes the icon an accessible image), plus any SVG attribute. Only the icons you import end up in your bundle.
-        One style per import path also works: <code>import {"{ HeartIcon }"} from &quot;lite-icons-react/solid&quot;</code>.
+        One style per import path also works: <code>import {"{ HeartIcon }"} from &quot;@liteds/icons-react/solid&quot;</code>.
       </p>
       <p>
         Prefer no dependency? <strong>Copy JSX</strong> gives you a self-contained component. Paste it into a file,
@@ -201,7 +201,7 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
       <p>
         The same icons, names and props (<code>size</code>, <code>color</code>, <code>title</code>) come as packages for
         Vue, Svelte, Astro, React Native and Angular. Each also has per-style entries, for example{" "}
-        <code>lite-icons-vue/solid</code>.
+        <code>@liteds/icons-vue/solid</code>.
       </p>
       {frameworks.map((f) => (
         <div key={f.pkg}>
@@ -373,8 +373,8 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
           .
         </li>
         <li>
-          New npm packages: <code>lite-icons-vue</code>, <code>lite-icons-svelte</code>, <code>lite-icons-astro</code>,{" "}
-          <code>lite-icons-react-native</code> and <code>lite-icons-angular</code>
+          New npm packages: <code>@liteds/icons-vue</code>, <code>@liteds/icons-svelte</code>, <code>@liteds/icons-astro</code>,{" "}
+          <code>@liteds/icons-react-native</code> and <code>@liteds/icons-angular</code>
           {frameworks.every((f) => f.live) ? "." : " (coming soon on npm)."}
         </li>
         <li>Tooltips stay on screen near the edges, and code blocks wrap instead of scrolling sideways.</li>
@@ -393,7 +393,7 @@ document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));`}</code
         <li>Bundle: pick icons one by one, each in its own style and color, and download them as one ZIP.</li>
         <li>Menu on small screens, and a Support link.</li>
         <li>
-          npm packages: <code>lite-icons</code> (JavaScript, any framework) and <code>lite-icons-react</code>.
+          npm packages: <code>@liteds/icons</code> (JavaScript, any framework) and <code>@liteds/icons-react</code>.
         </li>
         <li>A Packages page listing packages and tools, and Get started / Explore buttons on the home page.</li>
       </ul>

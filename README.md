@@ -21,11 +21,12 @@ Live at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
   a component with a Style variant
 - **Figma plugin** ([`figma-plugin/`](figma-plugin/README.md)), on [Figma Community](https://www.figma.com/community/plugin/1709631631139769940) from 0.0.1: search and insert icons in Figma
 - **Bundle**: add icons one by one (own style and color each) and download them as one ZIP
-- Version chip with the release date in the header, hamburger menu on small screens, Support this link
+- Built on Lite (`@liteds/css`, `@liteds/react`): Lite tokens, Manrope, Light and Dark, search with `⌘K`
 
 ## Pages
 
-`/` icon browser · `/icons/<slug>` one page per icon · `/docs` · `/license` · `/terms` · `/privacy`
+`/` home · `/icons` icon browser · `/icons/<slug>` one page per icon · `/packages` · `/docs/…` · `/changelog` ·
+`/license` · `/terms` · `/privacy`
 
 ## Development
 

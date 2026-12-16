@@ -10,7 +10,7 @@ License.
 - Styling: Tailwind CSS v4 with design tokens in `globals.css`
 - Theming: light and dark, following the device until the visitor picks one
 - Icons source: Figma (Rahman HP › ⤷ Lite Icons), extracted into `icons/`
-- Storage: Upstash Redis for the private `/stats` counts; bundle and theme in LocalStorage
+- Storage: LocalStorage only (`liteds:icons-bundle`, `liteds:theme`); no server store
 - Packages: `@liteds/icons`, `@liteds/icons-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular` (npm)
 - Testing: Vitest (unit), Playwright + axe-core (end-to-end, accessibility)
 - Hosting: Vercel (project `liteicons`, domain liteicons.vercel.app)

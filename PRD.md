@@ -12,11 +12,10 @@ free for personal and commercial use with credit under the Lite Icons License; t
 | Aspect | Choice |
 |---|---|
 | Framework | Next.js (App Router) + TypeScript |
-| Styling | Tailwind CSS v4, tokens in `src/app/globals.css` |
-| Theming | Light and dark, following the device until the visitor picks one |
+| Styling | Lite: `@liteds/css` (tokens, Tailwind CSS v4 utilities) and `@liteds/react` components, Manrope |
+| Theming | Lite Light and Dark, following the device until the visitor picks one (`liteds:theme`) |
 | Icon source | Figma (Rahman HP › ⤷ Lite Icons) → `icons/` (SVG, manifest, tags) |
-| Data | Static JSON in `public/data/` (built from `icons/`); bundle and theme in LocalStorage |
-| Stats | Upstash Redis (anonymous counts, private `/stats`) |
+| Data | Static JSON in `public/data/` (built from `icons/`); bundle and theme in LocalStorage; docs and legal pages in MDX at build time |
 | Packages | npm: `@liteds/icons`, `@liteds/icons-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular` |
 | Testing | Vitest (unit), Playwright + axe-core (end-to-end, accessibility) |
 | Hosting | Vercel (project `liteicons`; liteicons.vercel.app) |
@@ -36,14 +35,17 @@ free for personal and commercial use with credit under the Lite Icons License; t
 
 ## 5. Features
 
-### 5.1 Icon browser (home)
-- Search by name and tags (typo-tolerant), filter by category, pick style, size and color.
-- Icon detail panel: preview, copy SVG or React, download SVG and 512px PNG, add to bundle.
-- Keyboard navigation, shareable URLs (`?q=`, `?icon=`, style, category).
-- Hero with Get started (Docs) and Explore icons.
+### 5.1 Home and icon browser (`/`, `/icons`)
+- Home: hero with Browse icons and Get started, a sample card, stats, packages and the Lite ecosystem.
+- `/icons`: search by name and tags (typo-tolerant), filter by category, pick style, size and color, grid or list.
+- Details panel (a bottom sheet on small screens): preview, copy SVG or JSX, React / SVG / Data URI code,
+  download SVG and PNG, add to bundle.
+- Keyboard navigation (`/`, arrows, Escape), shareable URLs (`?q=`, `?icon=`, style, category, size, color); the
+  old `/?q=` links redirect to `/icons`.
 
 ### 5.2 Icon pages
-- A static page for every icon (`/icons/<slug>`) with all three styles, tags and code.
+- A static page for every icon (`/icons/<slug>`) with all three styles, size and color, copy and download,
+  tags, How to use (React / SVG / JavaScript) and more icons from its category.
 
 ### 5.3 Downloads
 - **Download all:** every icon in every style as SVG and 512px PNG, in a black and a white ZIP.
@@ -51,29 +53,24 @@ free for personal and commercial use with credit under the Lite Icons License; t
   kept in the browser).
 
 ### 5.4 Packages & tools (`/packages`)
-- Cards for the npm packages, Download all, Bundle, Figma plugin and Figma file.
-- Live status, checked hourly: a package not yet on npm shows "Coming soon"; the plugin shows "In review" until
-  Figma has approved it.
+- Cards for React, SVG, CDN (jsDelivr), Figma plugin, Figma library and ZIP, plus a versions table.
+- The Figma plugin card shows "Coming soon" until Figma has approved it.
 
 ### 5.5 Documentation and legal
-- Docs: getting started, styles, SVG, JavaScript, React, other frameworks, size and color, accessibility,
-  shortcuts, categories, FAQ, changelog.
+- Docs (`/docs/…`, MDX with a sidebar, pager and search): overview, styles, SVG, JavaScript, React, other
+  frameworks, size and color, bundle, accessibility, shortcuts, categories, FAQ; Changelog at `/changelog`.
 - License (Lite Icons License), Terms of use, Privacy & cookies.
 
 ### 5.6 Site chrome
-- Header with version chip (release date tooltip), Icons, Docs, Packages, License, Support (PayPal), Bundle,
-  Download all and theme toggle; a menu below 1080px.
+- Header (Lite logo, Icons, Docs, Packages, search with `⌘K` / `Ctrl K`, theme toggle) on Lite tokens and
+  components; a menu below 1024px. Bundle and Download all live on `/icons`.
 - Footer with product and legal links and "© <year> Lite Icons · Created by Rahman Haryanto".
 
-### 5.7 Private stats (`/stats`)
-- Password-protected dashboard of anonymous counts (copies, downloads, bundles, Download all, searches with no
-  results), refreshed every 15 seconds. Skipped for visitors with Do Not Track or Global Privacy Control.
-
-### 5.8 npm packages
+### 5.7 npm packages
 - Same icon names and props everywhere (`HeartIcon`, `HeartSolidIcon`, `HeartTwotoneIcon`; `size`, `color`,
   `title`), per-style entries, tree-shakable, typed, with `icons.json` metadata.
 
-### 5.9 Figma
+### 5.8 Figma
 - Plugin: search, pick style, size and color, click or drag to insert editable vectors (Figma and FigJam).
 - Community file: every icon as a component with a Style variant, grouped by category, with a cover, a getting
   started page and a categories table.

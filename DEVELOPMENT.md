@@ -84,15 +84,15 @@ node deploy.js deploy ["fix:/feat:/feat!: commit message"]
 node deploy.js preview [target-version]
 ```
 
-- `CHANGELOG.md` and the Docs changelog (`src/app/docs/page.tsx`) are written by hand (user-facing language, same
+- `CHANGELOG.md` and the Changelog page (`src/content/pages/changelog.mdx`) are written by hand (user-facing language, same
   style as earlier entries) before `release`; `.versionrc.js` skips the generated changelog.
 - **Always run `preview` before `release`.** `scripts/prebump.js` decides the next full version, and
   `commit-and-tag-version` always uses what it prints: its output **replaces** any `--release-as` flag. To force a
   version, pass a full version or a bump level (handed to `prebump.js` as `RELEASE_AS`):
 
   ```bash
-  node deploy.js preview 0.0.2
-  node deploy.js release "chore: release 0.0.2" 0.0.2
+  node deploy.js preview 0.0.1
+  node deploy.js release "chore: release 0.0.1" 0.0.1
   ```
 
 - `release` bumps every version together (`.versionrc.js`): `package.json`, `package-lock.json`, the seven
@@ -106,17 +106,14 @@ node deploy.js preview [target-version]
   `main` the "Tag releases" workflow (`.github/workflows/tag.yml`) tags every `chore(release): X.Y.Z` commit
   since the newest tag as `vX.Y.Z`. If it fails or a tag is missing, the cloud session re-runs it
   (`gh api -X POST repos/rahmanhp/liteicons/actions/workflows/tag.yml/dispatches -f ref=main`); tags are never
-  made by hand. 0.0.0 and 0.0.1 predate the `chore(release):` commits, so the workflow tags them from a fixed list.
+  made by hand. To move a tag after a version reset, see [Reset version](#reset-version).
 - After the deploy, publish the npm packages (see [npm packages](#npm-packages-packages)).
 
 ### History
 
-- **0.0.0** (Dec 1, 2026): first full release — the website with bundle, packages page and private stats, plus
-  `@liteds/icons` and `@liteds/icons-react`.
-- **0.0.1** (Dec 3, 2026): Figma plugin (in review at Figma), Figma Community file, and npm packages for Vue,
-  Svelte, Astro, React Native and Angular.
-- **0.0.2** (Dec 4, 2026): Next.js 16 and Vitest 5 (security), the full-screen mobile menu and the Docs "On this
-  page" navigation. npm packages not published (the npm account is suspended).
+The 0.0.x releases of Dec 1–4, 2026 (the first site, the Figma plugin, framework packages, Next.js 16) were
+folded into one re-released **0.0.0** with the revamp on Lite (Lite tokens and components, `/icons`, MDX docs,
+Changelog, no `/stats`). Their tags `v0.0.1` and `v0.0.2` still exist on GitHub.
 
 ## Troubleshooting
 
@@ -134,18 +131,25 @@ installed Chromium: `PLAYWRIGHT_CHROMIUM_PATH=/path/to/chrome npm run test:e2e`.
 token publishing too. Wait, or ask npm Support (Account), then run the publish workflow again — it skips
 versions already on npm.
 
-## Private stats (`/stats`)
+## Reset version
 
-- Counts are stored in Upstash Redis (Vercel → Storage → `lite-designsystem`, renamed from `liteicons-stats`),
-  which sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`. The database is shared with other projects, so every key
-  starts with the project's name and then the Vercel environment (`liteicons:production:…`,
-  `liteicons:preview:…`): preview numbers never mix with production, and other projects use their own prefix.
-- Until 0.0.2 the prefix was `li:`. After the 0.1.0 deploy the cloud session renames the five kept production keys
-  (`daily`, `icons`, `styles`, `all`, `misses`) from `li:production:` to `liteicons:production:` through the
-  Upstash REST API, with a token Rahman saves as a network secret in the session (never pasted in chat).
-- `/stats` and `/api/stats` use HTTP Basic Auth with `STATS_PASSWORD` (Vercel env, Sensitive). Any user name works.
-  Without `STATS_PASSWORD` both return 404.
-- Events, validation and the Redis layout are documented in `src/lib/stats-events.ts` and `src/lib/stats-server.ts`.
+Runs in a cloud session, only when Rahman asks for it. Cloud sessions can't push, delete or create tags (the GitHub
+API refuses tag writes too), so the "Tag releases" workflow moves the tag with its `retag` input:
+
+```bash
+npm version 0.0.0 --no-git-tag-version        # only if package.json is not 0.0.0 already
+# rewrite the CHANGELOG 0.0.0 entry by hand and commit it, then:
+git commit --allow-empty -m "chore(release): 0.0.0"
+git push origin dev
+npm run deploy
+gh api -X POST repos/rahmanhp/liteicons/actions/workflows/tag.yml/dispatches -f ref=main -f "inputs[retag]=0.0.0"
+```
+
+`retag` deletes `v0.0.0` and makes it again on the newest `chore(release): 0.0.0` commit; without it the old tag
+stays on the old release commit. Tags of versions above 0.0.0 (`v0.0.1`, `v0.0.2`) are not removed by it, so the
+next releases skip those numbers or the old tags are retagged the same way. The release commit must come after
+any change to `.github/workflows/`: GitHub refuses (403) a workflow token that tags a commit whose workflow files
+differ from `dev`, so after such a change make the empty release commit again and re-run `retag`.
 
 ## npm packages (`packages/*`)
 

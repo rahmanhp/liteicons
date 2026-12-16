@@ -1,0 +1,50 @@
+<Callout title="Part of the Lite Design System">
+  Lite Icons is the icon set of the Lite Design System. Lite’s components and Figma kits use these icons, and Lite Logos covers brand logos with the same tooling.
+</Callout>
+
+## Styles
+
+<CardGrid>
+  <DocCard icon="star-solid" title="Solid">Filled shapes for strong emphasis and small sizes.</DocCard>
+  <DocCard icon="star-stroke" title="Stroke">Outlined shapes for most interface work. The default.</DocCard>
+  <DocCard icon="star-twotone" title="Twotone">A filled layer under the outline for friendly accents.</DocCard>
+</CardGrid>
+
+## Using React
+
+Install the package, then import each icon by name. Every icon is its own component, so your bundle only gets the icons you use.
+
+```bash
+npm install @liteds/icons-react
+```
+
+```tsx
+import { HeartIcon, StarSolidIcon } from "@liteds/icons-react";
+
+<HeartIcon size={20} />
+<StarSolidIcon size={20} />
+```
+
+## Size & color
+
+Icons follow the text color around them (`currentColor`) and take any size. Keep them on the 4px grid: 16, 20, 24 or 32.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| size | number \| string | 24 |
+| color | string | currentColor |
+| title | string | — |
+| className | string | — |
+
+<Callout title="Icons that carry meaning need a label">
+  Add `aria-label` to an icon that stands alone, like an icon-only button. Decorative icons get `aria-hidden`.
+</Callout>
+
+## Using SVG
+
+Every icon is also a plain SVG file. Copy it from the icon page, download it, or link to the file on the CDN.
+
+```html
+<img src="https://cdn.jsdelivr.net/npm/@liteds/icons/stroke/heart.svg"
+     width="24" height="24" alt="" />
+```

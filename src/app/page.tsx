@@ -1,27 +1,38 @@
-import { IconBrowser } from "@/components/icon-browser";
-import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { Hero } from "@/components/home/hero";
+import { CallToAction, Categories, Ecosystem, News, Styles, Use } from "@/components/home/sections";
+import { en as copy } from "@/content/en";
 import { SITE } from "@/lib/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: SITE.name,
-  url: SITE.url,
-  description: SITE.description,
-  potentialAction: {
-    "@type": "SearchAction",
-    target: `${SITE.url}/?q={search_term_string}`,
-    "query-input": "required name=search_term_string",
-  },
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: SITE.name,
+      url: SITE.url,
+      description: copy.meta.description,
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${SITE.url}/icons?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    { "@type": "Organization", name: SITE.name, url: SITE.url, parentOrganization: { "@type": "Organization", name: "Lite Design System", url: SITE.ecosystem.lite } },
+  ],
 };
 
+/** Figma Application / Home: hero, styles, use, categories, ecosystem, what's new and the call to action. */
 export default function Home() {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <SiteHeader />
-      <IconBrowser />
-      <SiteFooter />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-    </div>
+    <main id="content">
+      <Hero />
+      <Styles />
+      <Use />
+      <Categories />
+      <Ecosystem />
+      <News />
+      <CallToAction />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+    </main>
   );
 }

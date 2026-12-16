@@ -1,27 +1,38 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import "@fontsource-variable/inter";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
+import { Footer } from "@/components/site/footer";
+import { SiteHeader } from "@/components/site/site-header";
+import { Toaster } from "@/components/toast";
+import { en as copy } from "@/content/en";
+import { KEYBOARD_SCRIPT } from "@/lib/keyboard";
 import { SITE } from "@/lib/site";
-
-const SITE_URL = SITE.url;
+import { THEME_SCRIPT } from "@/lib/theme";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Lite Icons — 1,253 free SVG icons in three styles",
-    template: "%s · Lite Icons",
-  },
-  description: SITE.description,
+  metadataBase: new URL(SITE.url),
+  title: { default: copy.meta.title, template: `%s · ${SITE.name}` },
+  description: copy.meta.description,
   applicationName: SITE.name,
   authors: [{ name: SITE.author }],
-  keywords: ["icons", "svg icons", "free icons", "react icons", "icon library", "stroke icons", "solid icons", "twotone icons"],
+  creator: SITE.author,
+  keywords: [...copy.meta.keywords],
   alternates: { canonical: "/" },
-  twitter: { card: "summary_large_image", title: "Lite Icons", description: SITE.description },
-  // The favicon follows the device's color scheme (not the site's theme toggle), so it stays visible in the
-  // browser's own tab bar: the dark logo on light systems, the light logo on dark ones.
+  openGraph: {
+    title: copy.meta.ogTitle,
+    description: copy.meta.ogDescription,
+    url: SITE.url,
+    siteName: SITE.name,
+    locale: SITE.locale.replace("-", "_"),
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: copy.meta.ogTitle, description: copy.meta.ogDescription },
+  // The favicon follows the device's color scheme (not the site's theme toggle), so it stays visible in the browser's
+  // own tab bar: the dark logo on light systems, the light logo on dark ones.
   icons: {
     icon: [
       { url: "/favicon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
@@ -30,13 +41,6 @@ export const metadata: Metadata = {
   },
   // Set GOOGLE_SITE_VERIFICATION in Vercel to verify the site in Google Search Console.
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
-  openGraph: {
-    title: "Lite Icons",
-    description: "1,253 icons in three styles, drawn on a 24px grid.",
-    url: SITE_URL,
-    siteName: "Lite Icons",
-    type: "website",
-  },
 };
 
 export const viewport: Viewport = {
@@ -44,19 +48,22 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
   ],
+  colorScheme: "light dark",
 };
-
-// Applies the saved or system theme before first paint to avoid a flash.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    // The theme script may set `data-theme` before React hydrates, hence suppressHydrationWarning on <html> only.
+    <html lang={SITE.lang} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ";" + KEYBOARD_SCRIPT }} />
       </head>
-      <body className="min-h-dvh bg-bg text-fg antialiased">
-        {children}
+      <body className="flex min-h-dvh flex-col bg-bg text-body text-fg antialiased">
+        <Toaster>
+          <SiteHeader />
+          <div className="flex flex-1 flex-col">{children}</div>
+          <Footer />
+        </Toaster>
         {/* Cookieless, anonymous page views and Core Web Vitals (Vercel). See /privacy. */}
         <Analytics />
         <SpeedInsights />

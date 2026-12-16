@@ -1,33 +1,42 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
-import { Glyph } from "./glyph";
+import { CheckCircleIcon, WarningCircleIcon } from "@liteds/icons-react";
+import { Toast, ToastBody, ToastProvider, ToastTitle, ToastViewport } from "@liteds/react/toast";
+import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { en as copy } from "@/content/en";
 
-type ToastMessage = { text: string; tone: "success" | "error"; id: number };
+type Tone = "success" | "danger";
+type Message = { id: number; text: string; tone: Tone };
 
+const ToastContext = createContext<(text: string, tone?: Tone) => void>(() => {});
+
+/** Shows a short confirmation ("SVG copied") in the Lite Toast, bottom right (full width on phones). */
 export function useToast() {
-  const [message, setMessage] = useState<ToastMessage | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const show = useCallback((text: string, tone: ToastMessage["tone"] = "success") => {
-    clearTimeout(timer.current);
-    setMessage({ text, tone, id: Date.now() });
-    timer.current = setTimeout(() => setMessage(null), 2200);
-  }, []);
-  return { message, show };
+  return { show: useContext(ToastContext) };
 }
 
-export function Toast({ message }: { message: ToastMessage | null }) {
+/** Wraps the site once: one toast at a time, replaced by the next. */
+export function Toaster({ children }: { children: ReactNode }) {
+  const [message, setMessage] = useState<Message | null>(null);
+  const show = useCallback((text: string, tone: Tone = "success") => setMessage({ id: Date.now(), text, tone }), []);
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-[60] flex justify-center px-4">
-      {message && (
-        <div
-          key={message.id}
-          className="inline-flex items-center gap-2 rounded-full bg-fg px-4 py-2.5 text-[13px] font-medium text-inverse shadow-pop motion-safe:animate-[toast-in_200ms_var(--ease-out-soft)]"
-        >
-          {message.tone === "success" && <Glyph name="check" size={16} />}
-          {message.text}
-        </div>
-      )}
-    </div>
+    <ToastContext.Provider value={show}>
+      <ToastProvider duration={2400} label={copy.toast.region}>
+        {children}
+        {message && (
+          <Toast key={message.id} tone={message.tone} onOpenChange={(open) => !open && setMessage(null)}>
+            {message.tone === "success" ? (
+              <CheckCircleIcon aria-hidden="true" className="size-5 shrink-0 text-success" />
+            ) : (
+              <WarningCircleIcon aria-hidden="true" className="size-5 shrink-0 text-danger" />
+            )}
+            <ToastBody>
+              <ToastTitle>{message.text}</ToastTitle>
+            </ToastBody>
+          </Toast>
+        )}
+        <ToastViewport label={copy.toast.region} />
+      </ToastProvider>
+    </ToastContext.Provider>
   );
 }

@@ -1,0 +1,47 @@
+## Install
+
+```bash
+npm install @liteds/icons-react
+```
+
+## Import icons
+
+Each icon comes as three components: `HeartIcon` (Stroke), `HeartSolidIcon` and `HeartTwotoneIcon`. Import only the ones you use.
+
+```tsx
+import { HeartIcon, StarSolidIcon } from "@liteds/icons-react";
+
+export function LikeButton() {
+  return (
+    <button aria-label="Like">
+      <HeartIcon size={20} />
+    </button>
+  );
+}
+
+<StarSolidIcon title="Favorite" color="#f59e0b" />
+```
+
+Props are `size` (default 24), `color` (default `currentColor`) and `title`, which makes the icon an accessible image. Any SVG attribute works as well.
+
+## One style per path
+
+To keep the names short, import a whole style from its own path:
+
+```tsx
+import { HeartIcon, StarIcon } from "@liteds/icons-react/solid";
+```
+
+## Without a dependency
+
+Prefer no package? **Copy JSX** on any icon gives you a self-contained component. Paste it into a file, export it, and use it like any other component:
+
+```tsx
+import { HeartIcon } from "./icons/heart";
+
+<button aria-label="Like">
+  <HeartIcon width={20} height={20} />
+</button>
+```
+
+The component spreads extra props onto the `<svg>`, so `className`, `style`, `aria-*` and event handlers all work.

@@ -1,220 +1,25 @@
 @import "tailwindcss";
+@import "@liteds/css";
+@import "@liteds/react/styles.css";
 
-/* Tokens mirror the Lite Icons Figma foundations (spacing & radius on a 4px base). */
-:root {
-  --bg: #ffffff;
-  --surface: #fafafa;
-  --muted: #f2f2f2;
-  --line: #e8e8e8;
-  --line-strong: #d4d4d4;
-  --fg: #0a0a0a;
-  --fg-muted: #616161;
-  --fg-subtle: #6b6b6b;
-  --inverse: #ffffff;
-  --ring: #0a0a0a;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -8px rgb(0 0 0 / 0.12);
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --bg: #0a0a0a;
-  --surface: #101010;
-  --muted: #1a1a1a;
-  --line: #222222;
-  --line-strong: #333333;
-  --fg: #fafafa;
-  --fg-muted: #a3a3a3;
-  --fg-subtle: #888888;
-  --inverse: #0a0a0a;
-  --ring: #fafafa;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.6);
-  color-scheme: dark;
-}
-
-/* Header switch point: below 1080px the text links don't fit next to the logo, so they move into the menu. */
-@theme {
-  --breakpoint-nav: 67.5rem;
-}
-
-@theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-fg: var(--fg);
-  --color-fg-muted: var(--fg-muted);
-  --color-fg-subtle: var(--fg-subtle);
-  --color-inverse: var(--inverse);
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --shadow-pop: var(--shadow);
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
+/* Site only: smooth in-page scrolling (Next turns it off between routes, `data-scroll-behavior` on <html>). */
 html {
-  background: var(--bg);
-  color: var(--fg);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "cv11", "ss01";
+  scroll-behavior: smooth;
 }
 
-body {
-  font-family: var(--font-sans);
-  background: var(--bg);
-}
-
-::selection {
-  background: var(--fg);
-  color: var(--inverse);
-}
-
-:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
-.scrollbar-thin {
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-  }
-}
-
-@keyframes menu-in {
-  from {
-    transform: translateY(-8px);
-    opacity: 0;
-  }
-}
-
-@keyframes sheet-in {
-  from {
-    transform: translateY(24px);
-    opacity: 0;
-  }
-}
-
-@keyframes toast-in {
-  from {
-    transform: translateY(8px) scale(0.98);
-    opacity: 0;
-  }
-}
-
-/* Long-form content (docs, license, legal) */
-.prose-lite {
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--fg-muted);
-}
-.prose-lite h2 {
-  margin: 48px 0 12px;
-  scroll-margin-top: 96px;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: var(--fg);
-}
-.prose-lite h2:first-child {
-  margin-top: 0;
-}
-.prose-lite h3 {
-  margin: 28px 0 8px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--fg);
-}
-.prose-lite p,
-.prose-lite ul,
-.prose-lite ol,
-.prose-lite pre,
-.prose-lite table {
-  margin: 0 0 16px;
-}
-.prose-lite ul {
-  list-style: disc;
-  padding-left: 20px;
-}
-.prose-lite ol {
-  list-style: decimal;
-  padding-left: 20px;
-}
-.prose-lite li + li {
-  margin-top: 6px;
-}
-.prose-lite a {
-  color: var(--fg);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--line-strong);
-}
-.prose-lite a:hover {
-  text-decoration-color: var(--fg);
-}
-.prose-lite strong {
-  color: var(--fg);
-  font-weight: 600;
-}
-.prose-lite code {
-  overflow-wrap: anywhere;
-  font-family: var(--font-mono);
-  font-size: 0.86em;
-  padding: 2px 5px;
-  border-radius: 4px;
-  background: var(--muted);
-  color: var(--fg);
-}
-.prose-lite pre {
-  /* Long lines wrap instead of scrolling sideways. */
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  font-size: 13px;
-  line-height: 1.6;
-}
-.prose-lite pre code,
-.prose-lite [data-install-command] code {
-  padding: 0;
-  background: none;
-}
-.prose-lite [data-install-command] {
-  margin: 0 0 16px;
-}
-.prose-lite table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-.prose-lite th,
-.prose-lite td {
-  padding: 10px 12px 10px 0;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
-}
-.prose-lite th {
-  color: var(--fg);
-  font-weight: 600;
-}
-.prose-lite kbd {
-  padding: 1px 6px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  color: var(--fg);
+/* Code highlighting (build time, `src/lib/highlight.tsx`): every token color is a Lite color token. */
+:root {
+  --liteds-code-foreground: var(--color-fg);
+  --liteds-code-background: transparent;
+  --liteds-code-token-keyword: var(--color-link);
+  --liteds-code-token-string: var(--color-success);
+  --liteds-code-token-string-expression: var(--color-success);
+  --liteds-code-token-constant: var(--color-warning);
+  --liteds-code-token-function: var(--color-info);
+  --liteds-code-token-parameter: var(--color-fg);
+  --liteds-code-token-comment: var(--color-fg-muted);
+  --liteds-code-token-punctuation: var(--color-fg-muted);
+  --liteds-code-token-link: var(--color-link);
+  --liteds-code-token-inserted: var(--color-success);
+  --liteds-code-token-deleted: var(--color-danger);
 }

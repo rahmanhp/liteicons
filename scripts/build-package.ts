@@ -207,6 +207,15 @@ export function buildReact(outDir = path.join(root, "packages/icons-react/dist")
 
   // License travels with the package.
   fs.copyFileSync(path.join(root, "LICENSE"), path.join(outDir, "..", "LICENSE"));
+  // Plain SVG files next to dist (`@liteds/icons/stroke/heart.svg`), for the CDN and for bundlers that import files.
+  for (const style of STYLES) {
+    const svgDir = path.join(outDir, "..", style);
+    fs.rmSync(svgDir, { recursive: true, force: true });
+    fs.mkdirSync(svgDir, { recursive: true });
+    for (const icon of manifest) {
+      fs.copyFileSync(path.join(root, "icons", style, `${icon.slug}.svg`), path.join(svgDir, `${icon.slug}.svg`));
+    }
+  }
   return { icons: manifest.length, exports: names.stroke.length * 3 };
 }
 
@@ -322,6 +331,15 @@ export function buildCore(outDir = path.join(root, "packages/icons/dist")) {
   fs.writeFileSync(path.join(outDir, "index.d.ts"), dtsIndex.join("\n") + "\n");
   fs.writeFileSync(path.join(outDir, "index.d.cts"), dtsIndex.join("\n").replace(/"\.\/(\w[\w-]*)\.js"/g, '"./$1.cjs"') + "\n");
   fs.copyFileSync(path.join(root, "LICENSE"), path.join(outDir, "..", "LICENSE"));
+  // Plain SVG files next to dist (`@liteds/icons/stroke/heart.svg`), for the CDN and for bundlers that import files.
+  for (const style of STYLES) {
+    const svgDir = path.join(outDir, "..", style);
+    fs.rmSync(svgDir, { recursive: true, force: true });
+    fs.mkdirSync(svgDir, { recursive: true });
+    for (const icon of manifest) {
+      fs.copyFileSync(path.join(root, "icons", style, `${icon.slug}.svg`), path.join(svgDir, `${icon.slug}.svg`));
+    }
+  }
   return { icons: manifest.length, exports: names.stroke.length * 3 };
 }
 

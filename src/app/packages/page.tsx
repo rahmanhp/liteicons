@@ -1,248 +1,196 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { InstallCommand } from "@/components/install-command";
-import { DownloadAllLinks } from "@/components/packages-actions";
-import { isFigmaPluginLive, npmVersion } from "@/lib/availability";
-import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { ICONS } from "@/lib/icons";
+import { CodeIcon, DownloadSimpleIcon, FileCodeIcon, GlobeIcon, GridFourIcon, LayoutIcon } from "@liteds/icons-react";
+import { Badge } from "@liteds/react/badge";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@liteds/react/breadcrumb";
+import { Button } from "@liteds/react/button";
+import NextLink from "next/link";
+import type { ReactNode } from "react";
+import { Code } from "@/components/docs/code";
+import { CopyUrl } from "@/components/packages/copy-url";
+import { en as copy } from "@/content/en";
+import { getPageEntry } from "@/lib/nav";
+import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Packages & tools",
-  description: `Use Lite Icons from npm in JavaScript, React, Vue, Svelte, Astro, React Native or Angular, download all ${ICONS.length.toLocaleString("en-US")} icons as SVG and PNG, or build your own bundle.`,
-  alternates: { canonical: "/packages" },
-};
+const t = copy.packages;
+const entry = getPageEntry("packages")!;
+const CDN_EXAMPLE = `${SITE.cdn}/stroke/heart.svg`;
+const zip = (variant: "black" | "white") => `/downloads/lite-icons-v${SITE.version}-${variant}.zip`;
 
-// Checked hourly: npm versions, and whether the Figma plugin has passed Figma's review.
-export const revalidate = 3600; // same as REVALIDATE_SECONDS (Next.js needs a literal here)
+export const metadata = pageMeta(entry);
 
-const count = ICONS.length.toLocaleString("en-US");
-
-type Card = {
-  icon: string;
-  name: string;
-  badge: string;
-  description: string;
-  /** Packages to install, peer dependencies included. */
-  install?: string[];
-  links?: { label: string; href: string; primary?: boolean; external?: boolean }[];
-  extra?: React.ReactNode;
-};
-
-const PACKAGES: Card[] = [
-  {
-    icon: "brackets-curly",
-    name: "@liteds/icons",
-    badge: `v${SITE.version}`,
-    description: `SVG data for all ${count} icons in three styles, with toSvg and createSvgElement. For plain JavaScript and any framework. Tree-shakable, TypeScript-ready.`,
-    install: ["@liteds/icons"],
-    links: [
-      { label: "Guide", href: "/docs#javascript", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons", external: true },
-    ],
-  },
-  {
-    icon: "atom",
-    name: "@liteds/icons-react",
-    badge: `v${SITE.version}`,
-    description: "React components for every icon: HeartIcon, HeartSolidIcon, HeartTwotoneIcon. Size, color and title props. Tree-shakable, TypeScript-ready.",
-    install: ["@liteds/icons-react"],
-    links: [
-      { label: "Guide", href: "/docs#react", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons-react", external: true },
-    ],
-  },  {
-    icon: "hexagon",
-    name: "@liteds/icons-vue",
-    badge: `v${SITE.version}`,
-    description: "Vue 3 components with the same names and props: HeartIcon, HeartSolidIcon, HeartTwotoneIcon. Server rendering (Nuxt) ready.",
-    install: ["@liteds/icons-vue"],
-    links: [
-      { label: "Guide", href: "/docs#frameworks", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons-vue", external: true },
-    ],
-  },
-  {
-    icon: "flame",
-    name: "@liteds/icons-svelte",
-    badge: `v${SITE.version}`,
-    description: "Svelte components for Svelte 4 and 5 and SvelteKit. Same names and props; only the icons you import are bundled.",
-    install: ["@liteds/icons-svelte"],
-    links: [
-      { label: "Guide", href: "/docs#frameworks", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons-svelte", external: true },
-    ],
-  },
-  {
-    icon: "lightning",
-    name: "@liteds/icons-astro",
-    badge: `v${SITE.version}`,
-    description: "Astro components that render plain SVG on the server, with no client JavaScript.",
-    install: ["@liteds/icons-astro"],
-    links: [
-      { label: "Guide", href: "/docs#frameworks", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons-astro", external: true },
-    ],
-  },
-  {
-    icon: "device-mobile",
-    name: "@liteds/icons-react-native",
-    badge: `v${SITE.version}`,
-    description: "React Native components built on react-native-svg, for Expo and bare apps.",
-    install: ["@liteds/icons-react-native", "react-native-svg"],
-    links: [
-      { label: "Guide", href: "/docs#frameworks", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons-react-native", external: true },
-    ],
-  },
-  {
-    icon: "brackets-angle",
-    name: "@liteds/icons-angular",
-    badge: `v${SITE.version}`,
-    description: "A standalone <lite-icon> component plus icon data for Angular 16 and later, with SSR support.",
-    install: ["@liteds/icons-angular"],
-    links: [
-      { label: "Guide", href: "/docs#frameworks", primary: true },
-      { label: "npm", href: "https://www.npmjs.com/package/@liteds/icons-angular", external: true },
-    ],
-  },
-];
-
-const TOOLS: Card[] = [
-  {
-    icon: "file-zip",
-    name: "Download all",
-    badge: "SVG + PNG",
-    description: `Every icon in Stroke, Solid and Twotone as SVG and 512px PNG in one ZIP. Black for light backgrounds, white for dark.`,
-    extra: <DownloadAllLinks />,
-  },
-  {
-    icon: "shopping-bag",
-    name: "Bundle",
-    badge: "ZIP",
-    description: "Pick icons one by one, each in its own style and color, and download them together as one ZIP.",
-    links: [
-      { label: "Guide", href: "/docs#bundle", primary: true },
-      { label: "Browse icons", href: "/" },
-    ],
-  },
-  {
-    icon: "bezier-curve",
-    name: "Figma plugin",
-    badge: "Figma · FigJam",
-    description: "Search Lite Icons inside Figma and FigJam, pick a style, size and color, and click or drag to insert editable vectors.",
-    links: [{ label: "Open in Figma Community", href: SITE.figmaPluginUrl, primary: true, external: true }],
-  },
-  {
-    icon: "grid-four",
-    name: "Figma file",
-    badge: "Components",
-    description: `All ${count} icons as Figma components with a Style variant (Stroke, Solid, Twotone), grouped by category. Duplicate it and use the icons from the Assets panel.`,
-    links: [{ label: "Duplicate from Figma Community", href: SITE.figmaFileUrl, primary: true, external: true }],
-  },
-];
-
-/** Shows the live npm version; a package that isn't on npm yet is marked "Coming soon" without install links. */
-async function withNpm(cards: Card[]): Promise<Card[]> {
-  const versions = await Promise.all(cards.map((c) => npmVersion(c.name)));
-  return cards.map((c, i) =>
-    versions[i]
-      ? { ...c, badge: `v${versions[i]}` }
-      : { ...c, badge: "Coming soon", install: undefined, links: c.links?.filter((l) => !l.href.includes("npmjs.com")) },
-  );
-}
-
-/** The plugin card links to Figma Community only once the plugin is public. */
-async function withPlugin(cards: Card[]): Promise<Card[]> {
-  if (await isFigmaPluginLive()) return cards;
-  return cards.map((c) =>
-    c.name === "Figma plugin" ? { ...c, badge: "In review", description: `${c.description} Coming soon: it’s in review at Figma.`, links: [] } : c,
-  );
-}
-
-export default async function PackagesPage() {
-  const [packages, tools] = await Promise.all([withNpm(PACKAGES), withPlugin(TOOLS)]);
+/** Figma `Packages`: one card per way to use the icons, then the versions. */
+export default function PackagesPage() {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <SiteHeader />
-      <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-10 sm:px-6 sm:py-14">
-        <p className="text-[13px] font-medium text-fg-muted">Packages</p>
-        <h1 className="mt-2 text-[32px] font-semibold leading-tight tracking-[-0.03em] sm:text-[44px]">Packages & tools</h1>
-        <p className="mt-4 max-w-[60ch] text-[16px] leading-relaxed text-fg-muted">
-          Use Lite Icons in code from npm, or take the files with you. Everything is free for personal and commercial use,
-          with credit, under the <Link href="/license" className="text-fg underline underline-offset-4">Lite Icons License</Link>.
-        </p>
+    <main id="content" className="mx-auto w-full max-w-260 flex-1 px-5 pt-10 pb-20 md:px-8">
+      <Breadcrumb aria-label={copy.docs.breadcrumb}>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <NextLink href="/">{copy.docs.home}</NextLink>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{t.title}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+      <h1 className="mt-4 text-display-mobile text-fg md:text-display">{t.title}</h1>
+      <p className="mt-4 max-w-200 text-body-lg text-fg-muted">{t.description}</p>
 
-        <Section title="npm packages" cards={packages} />
-        <Section title="Tools & downloads" cards={tools} />
-      </main>
-      <SiteFooter />
-    </div>
+      <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <Card icon={<CodeIcon />} eyebrow={t.react.eyebrow} title="@liteds/icons-react" text={t.react.text}>
+          <Code code="npm install @liteds/icons-react" language="bash" />
+          <Actions>
+            <Button variant="secondary" asChild>
+              <External href={SITE.npm("@liteds/icons-react")}>{t.viewNpm}</External>
+            </Button>
+            <TextLink href="/docs/react">{t.readDocs}</TextLink>
+          </Actions>
+        </Card>
+        <Card icon={<FileCodeIcon />} eyebrow={t.svg.eyebrow} title="@liteds/icons" text={t.svg.text}>
+          <Code code="npm install @liteds/icons" language="bash" />
+          <Actions>
+            <Button variant="secondary" asChild>
+              <External href={SITE.npm("@liteds/icons")}>{t.viewNpm}</External>
+            </Button>
+            <TextLink href="/docs/svg">{t.readDocs}</TextLink>
+          </Actions>
+        </Card>
+        <Card icon={<GlobeIcon />} eyebrow={t.cdn.eyebrow} title={t.cdn.title} text={t.cdn.text}>
+          <Code code={CDN_EXAMPLE} title={t.cdn.label} className="[&_pre]:whitespace-pre-wrap [&_pre]:[overflow-wrap:anywhere]" />
+          <Actions>
+            <CopyUrl url={CDN_EXAMPLE} />
+          </Actions>
+        </Card>
+        <Card
+          id="figma-plugin"
+          icon={<LayoutIcon />}
+          eyebrow={t.plugin.eyebrow}
+          title={t.plugin.title}
+          text={t.plugin.text}
+          badge={SITE.figmaPluginLive ? undefined : t.soon}
+        >
+          {!SITE.figmaPluginLive && <p className="text-small text-fg-muted">{t.plugin.review}</p>}
+          {SITE.figmaPluginLive && (
+            <Actions>
+              <Button asChild>
+                <External href={SITE.figmaPluginUrl}>{t.plugin.open}</External>
+              </Button>
+            </Actions>
+          )}
+        </Card>
+        <Card icon={<GridFourIcon />} eyebrow={t.library.eyebrow} title={t.library.title} text={t.library.text}>
+          <Actions>
+            <Button variant="secondary" asChild>
+              <External href={SITE.figmaFileUrl}>{t.library.duplicate}</External>
+            </Button>
+          </Actions>
+        </Card>
+        <Card icon={<DownloadSimpleIcon />} eyebrow={t.zip.eyebrow} title={t.zip.title} text={t.zip.text}>
+          <Actions>
+            {(["black", "white"] as const).map((variant) => (
+              <Button key={variant} variant="secondary" asChild>
+                <a href={zip(variant)} download={`lite-icons-v${SITE.version}-${variant}.zip`}>
+                  <DownloadSimpleIcon aria-hidden="true" />
+                  {t.zip[variant]}
+                </a>
+              </Button>
+            ))}
+          </Actions>
+        </Card>
+      </div>
+
+      <section aria-labelledby="versions" className="mt-16 border-t border-line pt-10">
+        <h2 id="versions" className="text-h2 text-fg">
+          {t.versions.title}
+        </h2>
+        <div tabIndex={0} role="region" aria-labelledby="versions" className="mt-6 overflow-x-auto rounded-lg border border-line">
+          <table className="w-full min-w-120 text-left text-small">
+            <thead className="bg-surface text-caption text-fg-muted">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-medium">{t.versions.package}</th>
+                <th scope="col" className="px-4 py-3 font-medium">{t.versions.version}</th>
+                <th scope="col" className="px-4 py-3 font-medium">{t.versions.changed}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line border-t border-line">
+              {["@liteds/icons-react", "@liteds/icons", t.versions.plugin].map((name) => (
+                <tr key={name}>
+                  <td className="px-4 py-3 text-fg">{name}</td>
+                  <td className="px-4 py-3 text-fg-muted tabular-nums">{SITE.version}</td>
+                  <td className="px-4 py-3 text-fg-muted">{t.versions.first}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
   );
 }
 
-function Section({ title, cards }: { title: string; cards: Card[] }) {
+function Card({
+  id,
+  icon,
+  eyebrow,
+  title,
+  text,
+  badge,
+  children,
+}: {
+  id?: string;
+  icon: ReactNode;
+  eyebrow: string;
+  title: string;
+  text: string;
+  badge?: string;
+  children?: ReactNode;
+}) {
   return (
-    <section className="mt-12" aria-labelledby={`h-${title}`}>
-      <h2 id={`h-${title}`} className="text-[18px] font-semibold tracking-[-0.01em]">
-        {title}
-      </h2>
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {cards.map((c) => (
-          <li key={c.name} className="flex flex-col rounded-2xl border border-line p-5">
-            <div className="flex items-start justify-between gap-3">
-              <span className="grid size-11 place-items-center rounded-xl border border-line bg-bg">
-                <span
-                  aria-hidden
-                  className="size-6 bg-current [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]"
-                  style={{ maskImage: `url(/svg/stroke/${c.icon}.svg)` }}
-                />
-              </span>
-              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-medium tabular-nums text-fg-muted">
-                {c.badge}
-              </span>
-            </div>
-            <h3 className={`mt-4 text-[16px] font-semibold ${c.name.startsWith("@liteds/icons") ? "font-mono text-[15px]" : ""}`}>{c.name}</h3>
-            <p className="mt-2 flex-1 text-[14px] leading-relaxed text-fg-muted">{c.description}</p>
-            {c.install && (
-              <div className="mt-4">
-                <InstallCommand packages={c.install} />
-              </div>
-            )}
-            {c.extra && <div className="mt-4">{c.extra}</div>}
-            {c.links && c.links.length > 0 && (
-              <div className="mt-4 flex flex-wrap gap-2">
-                {c.links.map((l) =>
-                  l.external ? (
-                    <a
-                      key={l.label}
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex h-9 items-center rounded-lg px-3 text-[13px] font-medium transition-colors ${
-                        l.primary ? "bg-fg text-inverse hover:opacity-90" : "border border-line hover:border-line-strong hover:bg-surface"
-                      }`}
-                    >
-                      {l.label}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    <Link
-                      key={l.label}
-                      href={l.href}
-                      className={`inline-flex h-9 items-center rounded-lg px-3 text-[13px] font-medium transition-colors ${
-                        l.primary ? "bg-fg text-inverse hover:opacity-90" : "border border-line hover:border-line-strong hover:bg-surface"
-                      }`}
-                    >
-                      {l.label}
-                    </Link>
-                  ),
-                )}
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
+    <section id={id} aria-labelledby={`${id ?? eyebrow}-title`} className="flex scroll-mt-24 flex-col gap-4 rounded-lg border border-line bg-surface p-5 sm:p-6">
+      <div className="flex items-start gap-3">
+        <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-md border border-line bg-bg text-link [&_svg]:size-4">
+          {icon}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-caption text-fg-muted">{eyebrow}</p>
+          <h2 id={`${id ?? eyebrow}-title`} className="text-h5 break-words text-fg">
+            {title}
+          </h2>
+        </div>
+        {badge && <Badge variant="secondary" size="sm">{badge}</Badge>}
+      </div>
+      <p className="text-small text-fg-muted">{text}</p>
+      {children}
     </section>
+  );
+}
+
+function Actions({ children }: { children: ReactNode }) {
+  return <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-2">{children}</div>;
+}
+
+function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <NextLink href={href} className="text-small font-medium text-link hover:underline">
+      {children}
+    </NextLink>
+  );
+}
+
+function External({ href, children, ...props }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" {...props}>
+      {children}
+      <span className="sr-only"> {copy.newTab}</span>
+    </a>
   );
 }

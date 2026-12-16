@@ -1,0 +1,23 @@
+<CardGrid>
+  <DocCard icon="star-stroke" title="Stroke">Outlined shapes on a 1.5px stroke. Calm enough for most interface work. The default.</DocCard>
+  <DocCard icon="star-solid" title="Solid">Filled shapes for strong emphasis, active states and very small sizes.</DocCard>
+  <DocCard icon="star-twotone" title="Twotone">A soft filled layer under the outline, for friendly accents and empty states.</DocCard>
+</CardGrid>
+
+## When to use each
+
+| Style | Use it for |
+| --- | --- |
+| Stroke | Default UI icons: navigation, toolbars, lists. Light and neutral. |
+| Solid | Selected or active states, small sizes, and places that need more weight. |
+| Twotone | Illustrative spots such as empty states and feature lists. The second layer is 20% opacity. |
+
+## Switching styles
+
+All three styles share the same keylines, so you can switch style for a state change, such as a tab that turns Solid when it’s selected, without the icon shifting.
+
+In React, each style is its own component: `HeartIcon` (Stroke), `HeartSolidIcon` and `HeartTwotoneIcon`. One style per import path also works:
+
+```tsx
+import { HeartIcon } from "@liteds/icons-react/solid";
+```

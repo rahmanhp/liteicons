@@ -1,0 +1,177 @@
+"use client";
+
+import { ArrowRightIcon, FileIcon, HashtagIcon, MagnifyingIcon } from "@liteds/icons-react";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@liteds/react/command";
+import { DialogOverlay } from "@liteds/react/dialog";
+import { iconButtonVariants } from "@liteds/react/icon-button";
+import { Kbd } from "@liteds/react/kbd";
+import { useRouter } from "next/navigation";
+import { Dialog as DialogPrimitive } from "radix-ui";
+import { useEffect, useMemo, useState } from "react";
+import { IconSvg } from "@/components/icon-svg";
+import { en as copy } from "@/content/en";
+import { cn } from "@/lib/cn";
+import { ICONS, loadStyle, type StyleData } from "@/lib/icons";
+import { createIconSearch } from "@/lib/search";
+import { Shortcut } from "./shortcut";
+
+const t = copy.site.search;
+const OPEN_EVENT = "liteds:open-search";
+/** Icons shown in the dialog's icon row; "See all" opens the rest in the icon browser. */
+const ICON_LIMIT = 12;
+
+const searchIcons = createIconSearch(ICONS);
+
+/** Opens the search dialog from anywhere (the menu drawer's search field, the 404 page). */
+export function openSearch() {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+}
+
+export type SearchPage = { label: string; trail: string; href: string; sections: { id: string; label: string }[] };
+
+/**
+ * Figma `Search`: the header field (256px above 1024px, an icon button below) opens a dialog over icons and pages, also
+ * with ⌘K or Ctrl+K. Icons show as a row of tiles with the match count; pages and their sections (`## ` headings)
+ * below. Everything ships with the header, so searching needs no request; only the icon drawings load on first open.
+ */
+export function SiteSearch({ pages }: { pages: SearchPage[] }) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [bodies, setBodies] = useState<StyleData | null>(null);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        setOpen((value) => !value);
+      }
+    };
+    const onOpen = () => setOpen(true);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener(OPEN_EVENT, onOpen);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (open && !bodies) loadStyle("stroke").then(setBodies, () => {});
+  }, [open, bodies]);
+
+  const q = query.trim().toLowerCase();
+  const icons = useMemo(() => (q ? searchIcons(q) : []), [q]);
+  const results = useMemo(() => {
+    if (!q) return pages.map((page) => ({ ...page, hits: [] as SearchPage["sections"] }));
+    return pages.flatMap((page) => {
+      const own = `${page.label} ${page.trail}`.toLowerCase().includes(q);
+      const hits = page.sections.filter((section) => section.label.toLowerCase().includes(q));
+      return own || hits.length ? [{ ...page, hits: own ? hits : hits }] : [];
+    });
+  }, [q, pages]);
+  const total = icons.length + results.reduce((sum, page) => sum + 1 + page.hits.length, 0);
+
+  const go = (href: string) => {
+    setOpen(false);
+    setQuery("");
+    router.push(href);
+  };
+
+  return (
+    <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
+      <DialogPrimitive.Trigger
+        aria-keyshortcuts="Meta+K Control+K"
+        className={cn(
+          iconButtonVariants({ variant: "ghost", size: "md" }),
+          "[&_svg]:size-5 wide:w-64 wide:justify-start wide:gap-2 wide:rounded-lg wide:border wide:border-line wide:bg-surface wide:pr-1.5 wide:pl-3 wide:text-small wide:text-fg-muted wide:hover:border-line-strong wide:hover:bg-surface wide:[&_svg]:size-4",
+        )}
+      >
+        <MagnifyingIcon aria-hidden="true" />
+        <span className="sr-only wide:not-sr-only wide:flex-1 wide:text-left">{t.open}</span>
+        <span className="hidden wide:contents">
+          <Shortcut keys="mod+K" />
+        </span>
+      </DialogPrimitive.Trigger>
+      <DialogPrimitive.Portal>
+        <DialogOverlay />
+        <DialogPrimitive.Content
+          aria-describedby={undefined}
+          className="fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-160 -translate-x-1/2 outline-none data-[state=open]:animate-pop-in data-[state=closed]:animate-pop-out"
+        >
+          <DialogPrimitive.Title className="sr-only">{t.dialog}</DialogPrimitive.Title>
+          <Command className="shadow-lg" shouldFilter={false} loop>
+            <CommandInput placeholder={t.placeholder} aria-label={t.label} value={query} onValueChange={setQuery} />
+            <CommandList className="max-h-[min(28rem,60vh)]">
+              <CommandEmpty>{t.empty}</CommandEmpty>
+              {icons.length > 0 && (
+                <CommandGroup heading={`${t.icons} · ${t.matches(icons.length)}`}>
+                  <div className="flex flex-wrap gap-1 px-1 pb-1">
+                    {icons.slice(0, ICON_LIMIT).map((icon) => (
+                      <CommandItem
+                        key={icon.slug}
+                        value={`icon:${icon.slug}`}
+                        onSelect={() => go(`/icons/${icon.slug}`)}
+                        aria-label={icon.name}
+                        title={icon.name}
+                        className="size-11 justify-center rounded-md border border-line p-0"
+                      >
+                        {bodies?.[icon.slug] ? <IconSvg body={bodies[icon.slug]} size={20} /> : <span className="size-5" />}
+                      </CommandItem>
+                    ))}
+                  </div>
+                  <CommandItem value="icon:all" onSelect={() => go(`/icons?q=${encodeURIComponent(query.trim())}`)}>
+                    <MagnifyingIcon aria-hidden="true" className="size-4 text-fg-muted" />
+                    <span className="flex-1">{copy.detail.seeAll(icons.length)}</span>
+                    <ArrowRightIcon aria-hidden="true" className="size-4 text-fg-subtle" />
+                  </CommandItem>
+                </CommandGroup>
+              )}
+              {results.length > 0 && (
+                <CommandGroup heading={t.pages}>
+                  {results.map((page) => (
+                    <div key={page.href} className="contents">
+                      <CommandItem value={`page:${page.href}`} onSelect={() => go(page.href)}>
+                        <FileIcon aria-hidden="true" className="size-4 text-fg-muted" />
+                        <span className="flex flex-1 flex-col">
+                          <span>{page.label}</span>
+                          <span className="text-caption text-fg-muted">{page.trail}</span>
+                        </span>
+                      </CommandItem>
+                      {page.hits.map((section) => (
+                        <CommandItem key={section.id} value={`section:${page.href}#${section.id}`} onSelect={() => go(`${page.href}#${section.id}`)}>
+                          <HashtagIcon aria-hidden="true" className="size-4 text-fg-muted" />
+                          <span className="flex flex-1 flex-col">
+                            <span>{section.label}</span>
+                            <span className="text-caption text-fg-muted">
+                              {page.trail} › {page.label}
+                            </span>
+                          </span>
+                        </CommandItem>
+                      ))}
+                    </div>
+                  ))}
+                </CommandGroup>
+              )}
+            </CommandList>
+            <div aria-hidden="true" className="flex items-center gap-4 border-t border-line px-4 py-2.5 text-caption text-fg-muted">
+              <span className="flex items-center gap-1.5">
+                <Kbd>↑↓</Kbd>
+                {t.move}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Kbd>↵</Kbd>
+                {t.openItem}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Kbd>Esc</Kbd>
+                {t.close}
+              </span>
+              {q && <span className="ml-auto">{t.results(total)}</span>}
+            </div>
+          </Command>
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
+  );
+}

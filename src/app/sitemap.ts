@@ -1,28 +1,20 @@
 import type { MetadataRoute } from "next";
 import { ICONS } from "@/lib/icons";
-import { SITE } from "@/lib/site";
+import { OWN_DOCS, PAGE_ENTRIES } from "@/lib/nav";
+import { SITE, absoluteUrl } from "@/lib/site";
 
 /**
- * Every page and icon page. `lastModified` is the live release's date (`SITE.releaseDate`, set by `release`), so
- * pages only look changed when a release ships, not on every build.
+ * Home, the browser, every ready page of the nav tree and every icon page. `lastModified` is the live release's date
+ * (`SITE.releaseDate`), so pages only look changed when a release ships, not on every build.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(`${SITE.releaseDate}T00:00:00Z`);
-  const pages: MetadataRoute.Sitemap = [
-    { url: SITE.url, lastModified, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE.url}/docs`, lastModified, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE.url}/packages`, lastModified, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE.url}/license`, lastModified, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${SITE.url}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${SITE.url}/terms`, lastModified, changeFrequency: "yearly", priority: 0.2 },
-  ];
+  const entry = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({ url: absoluteUrl(path), lastModified, priority });
   return [
-    ...pages,
-    ...ICONS.map((icon) => ({
-      url: `${SITE.url}/icons/${icon.slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
+    entry("/", 1),
+    entry("/icons", 0.9),
+    ...OWN_DOCS.map((doc) => entry(doc.href, 0.7)),
+    ...PAGE_ENTRIES.map((page) => entry(page.href, page.page.slug === "packages" ? 0.7 : 0.3)),
+    ...ICONS.map((icon) => entry(`/icons/${icon.slug}`, 0.6)),
   ];
 }

@@ -1,0 +1,69 @@
+The same icons, names and props (`size`, `color`, `title`) come as packages for Vue, Svelte, Astro, React Native and Angular. Each also has one entry per style, for example `@liteds/icons-vue/solid`.
+
+## Vue
+
+```bash
+npm install @liteds/icons-vue
+```
+
+```vue
+<script setup>
+import { HeartIcon, StarSolidIcon } from "@liteds/icons-vue";
+</script>
+
+<HeartIcon :size="20" />
+<StarSolidIcon title="Favorite" color="#f59e0b" />
+```
+
+## Svelte
+
+```bash
+npm install @liteds/icons-svelte
+```
+
+```svelte
+<script>
+  import { HeartIcon } from "@liteds/icons-svelte";
+</script>
+
+<HeartIcon size={20} />
+```
+
+## Astro
+
+```bash
+npm install @liteds/icons-astro
+```
+
+```astro
+---
+import { HeartIcon } from "@liteds/icons-astro";
+---
+
+<HeartIcon size={20} />
+```
+
+## React Native
+
+```bash
+npm install @liteds/icons-react-native react-native-svg
+```
+
+```tsx
+import { HeartIcon } from "@liteds/icons-react-native";
+
+<HeartIcon size={24} color="#e11d48" title="Like" />
+```
+
+## Angular
+
+```bash
+npm install @liteds/icons-angular
+```
+
+```ts
+import { LiteIconComponent, heartIcon } from "@liteds/icons-angular";
+
+// Add LiteIconComponent to your component's imports, then:
+// <lite-icon [icon]="heartIcon" [size]="20" title="Like" />
+```

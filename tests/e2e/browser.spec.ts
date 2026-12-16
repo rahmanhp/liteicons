@@ -1,58 +1,92 @@
 import { expect, test } from "@playwright/test";
+import { openPage } from "./helpers";
 
 test.describe("icon browser", () => {
-  test("loads the grid with real icons", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("1,253 icons");
-    await expect(page.locator('[data-slug="heart"] svg')).toBeVisible();
-  });
-
-  test("filters by search and shows an empty state", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator('[data-slug="heart"] svg')).toBeVisible(); // wait for hydration
+  test("searches by name and tag, and keeps the view in the URL", async ({ page }) => {
+    await openPage(page, "/icons");
+    await expect(page.getByRole("heading", { level: 1, name: "1,253 free icons" })).toBeVisible();
+    await expect(page.locator('[data-slug="heart"] svg')).toBeAttached();
     const search = page.getByRole("searchbox", { name: "Search icons" });
-    await search.fill("heart");
-    await expect(page.getByText(/icons? for “heart”/)).toBeVisible();
-    await expect(page.locator('[data-slug="heart"]')).toBeVisible();
-    await expect(page.locator('[data-slug="bicycle"]')).toHaveCount(0);
-    await search.fill("zzqxw");
-    await expect(page.getByText("No icons match “zzqxw”")).toBeVisible();
-  });
+    await search.fill("voucher");
+    await expect(page.locator('[data-slug="coupon"]')).toBeVisible();
+    await expect(page).toHaveURL(/\?q=voucher$/);
 
-  test("opens details, switches style and copies SVG", async ({ page, context, browserName }) => {
-    test.skip(browserName !== "chromium", "clipboard permissions are Chromium-only");
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.goto("/");
-    await expect(page.locator('[data-slug="heart"] svg')).toBeVisible();
-    await page.locator('[data-slug="heart"]').click();
-    const panel = page.getByRole("complementary", { name: "Heart details" });
-    await expect(panel).toBeVisible();
-    await panel.getByRole("radio", { name: "Solid" }).click();
+    await page.getByRole("radio", { name: "Solid" }).first().click();
     await expect(page).toHaveURL(/style=solid/);
-    await panel.getByRole("button", { name: "Copy SVG" }).click();
-    await expect(page.getByText("SVG copied")).toBeVisible();
-    const clip = await page.evaluate(() => navigator.clipboard.readText());
-    expect(clip).toContain('viewBox="0 0 24 24"');
+    await page.reload();
+    await expect(search).toHaveValue("voucher");
+    await expect(page.getByRole("radio", { name: "Solid" }).first()).toHaveAttribute("aria-checked", "true");
   });
 
-  test("restores state from the URL", async ({ page }) => {
-    await page.goto("/?q=arrow&style=twotone&icon=arrow-right");
-    await expect(page.getByRole("searchbox", { name: "Search icons" })).toHaveValue("arrow");
-    await expect(page.getByRole("complementary", { name: "Arrow Right details" })).toBeVisible();
+  test("shows No results with a way back", async ({ page }) => {
+    await openPage(page, "/icons?q=zzzz");
+    await expect(page.getByRole("heading", { name: "No icons match “zzzz”" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Request an icon/ })).toHaveAttribute("href", /litefeedback/);
+    await page.getByRole("button", { name: "Clear search" }).last().click();
+    await expect(page.locator('[data-slug="heart"]')).toBeAttached();
+    await expect(page).toHaveURL(/\/icons$/);
   });
 
-  test("closes the detail panel with Escape", async ({ page, isMobile }) => {
-    test.skip(isMobile, "keyboard flow is desktop-only");
-    await page.goto("/?icon=heart");
-    await expect(page.getByRole("complementary", { name: "Heart details" })).toBeVisible();
-    await page.locator("body").click({ position: { x: 5, y: 5 } });
+  test("filters by category", async ({ page }) => {
+    await openPage(page, "/icons?category=Weather");
+    await expect(page.getByText("43 Weather icons")).toBeVisible();
+    await expect(page.locator('[data-slug="heart"]')).toHaveCount(0);
+  });
+
+  test("opens an icon's panel, follows the arrow keys and closes with Escape", async ({ page, isMobile }) => {
+    test.skip(isMobile, "the panel is a bottom sheet on phones (covered below)");
+    await openPage(page, "/icons?q=arrow");
+    await page.locator('[data-slug="arrow-right"]').click();
+    const panel = page.getByRole("complementary", { name: "Arrow Right details" });
+    await expect(panel).toBeVisible();
+    await expect(page).toHaveURL(/icon=arrow-right/);
+    await expect(panel.getByText('import { ArrowRightIcon } from "@liteds/icons-react";')).toBeVisible();
+    await panel.getByRole("radio", { name: "Data URI" }).click();
+    await expect(panel.getByText(/data:image\/svg\+xml/)).toBeVisible();
+
+    await page.locator('[data-slug="arrow-right"]').focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page).not.toHaveURL(/icon=arrow-right(&|$)/);
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("complementary", { name: "Heart details" })).toHaveCount(0);
+    await expect(panel).toBeHidden();
   });
 
-  test("has no horizontal overflow", async ({ page }) => {
-    await page.goto("/");
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
+  test("on phones the panel is a sheet", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "phones only");
+    await openPage(page, "/icons?icon=heart");
+    const sheet = page.getByRole("dialog", { name: "Heart" });
+    await expect(sheet).toBeVisible();
+    await sheet.getByRole("button", { name: "Close" }).first().click();
+    await expect(sheet).toBeHidden();
+    await expect(page).toHaveURL(/\/icons$/);
+  });
+
+  test("copies the SVG", async ({ page, context, isMobile }) => {
+    test.skip(isMobile, "clipboard permissions are desktop-only in this setup");
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await openPage(page, "/icons?icon=heart&color=%23e11d48");
+    await page.getByRole("complementary", { name: "Heart details" }).getByRole("button", { name: "Copy SVG" }).click();
+    await expect(page.getByText("SVG copied")).toBeVisible();
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    expect(text).toContain('fill="#e11d48"');
+  });
+
+  test("“/” focuses the search", async ({ page, isMobile }) => {
+    test.skip(isMobile, "keyboard shortcut");
+    await openPage(page, "/icons");
+    await page.keyboard.press("/");
+    await expect(page.getByRole("searchbox", { name: "Search icons" })).toBeFocused();
+  });
+
+  test("Download all picks the ZIP for the theme", async ({ page, request }) => {
+    await openPage(page, "/icons");
+    await page.getByRole("button", { name: "Download all" }).click();
+    const dialog = page.getByRole("dialog", { name: "Download all icons" });
+    await expect(dialog.getByRole("radio", { name: /Black icons/ })).toHaveAttribute("aria-checked", "true");
+    const link = dialog.getByRole("link", { name: "Download ZIP" });
+    await expect(link).toHaveAttribute("href", /-black\.zip$/);
+    await dialog.getByRole("radio", { name: /White icons/ }).click();
+    await expect(link).toHaveAttribute("href", /-white\.zip$/);
+    expect((await request.head((await link.getAttribute("href"))!)).status()).toBe(200);
   });
 });

@@ -1,0 +1,29 @@
+## Copy or download
+
+Open any icon and select **Copy SVG**, or download the SVG or a PNG at 1x, 2x or 4x. Copied SVG looks like this:
+
+```html
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+     viewBox="0 0 24 24" fill="currentColor">
+  <path d="…"/>
+</svg>
+```
+
+Paste it inline in HTML, or save it as a file and use it in an `<img>`. Inline SVG follows the text color; an `<img>` does not, so use inline SVG when the icon needs to follow your theme.
+
+## From the CDN
+
+Every icon is in the `@liteds/icons` package as a plain file, so you can link to it on jsDelivr without installing anything. Replace the style and the name:
+
+```html
+<img src="https://cdn.jsdelivr.net/npm/@liteds/icons/stroke/heart.svg"
+     width="24" height="24" alt="" />
+```
+
+## From the package
+
+Installed, the same files sit in `node_modules/@liteds/icons/stroke`, `solid` and `twotone`, ready for any bundler that imports SVG files.
+
+```bash
+npm install @liteds/icons
+```

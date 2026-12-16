@@ -4,6 +4,9 @@ import tags from "../../icons/tags.json";
 export const STYLES = ["stroke", "solid", "twotone"] as const;
 export type IconStyle = (typeof STYLES)[number];
 
+/** The order styles are shown in (Figma): Solid, Stroke, Twotone. Stroke stays the default. */
+export const STYLE_ORDER: readonly IconStyle[] = ["solid", "stroke", "twotone"];
+
 export const STYLE_LABEL: Record<IconStyle, string> = {
   stroke: "Stroke",
   solid: "Solid",
@@ -24,7 +27,7 @@ export const CATEGORIES: { name: string; count: number }[] = Object.entries(
   }, {}),
 )
   .map(([name, count]) => ({ name, count }))
-  .sort((a, b) => a.name.localeCompare(b.name));
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
 export const ICON_BY_SLUG = new Map(ICONS.map((icon) => [icon.slug, icon]));
 
@@ -55,6 +58,53 @@ export function componentName(icon: IconMeta) {
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join("");
   return `${/^\d/.test(pascal) ? "Icon" : ""}${pascal}Icon`;
+}
+
+const STYLE_SUFFIX: Record<IconStyle, string> = { stroke: "", solid: "Solid", twotone: "Twotone" };
+
+/** The component's name in @liteds/icons-react: HeartIcon (Stroke), HeartSolidIcon, HeartTwotoneIcon. */
+export function reactName(icon: IconMeta, style: IconStyle) {
+  return componentName(icon).replace(/Icon$/, `${STYLE_SUFFIX[style]}Icon`);
+}
+
+/** How to use the icon from the React package, as shown in the Code format tabs and on the icon page. */
+export function reactUsage(icon: IconMeta, style: IconStyle, size = 24) {
+  const name = reactName(icon, style);
+  return `import { ${name} } from "@liteds/icons-react";\n\n<${name} size={${size}} />`;
+}
+
+/** The icon's data export in @liteds/icons: heartIcon (Stroke), heartSolidIcon, heartTwotoneIcon. */
+export function dataName(icon: IconMeta, style: IconStyle) {
+  const camel = icon.slug.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
+  return `${/^\d/.test(camel) ? "icon" : ""}${camel}${STYLE_SUFFIX[style]}Icon`;
+}
+
+/** "How to use" on the icon page: install and use the icon from React, as an SVG file, or from plain JavaScript. */
+export function usageSnippets(icon: IconMeta, style: IconStyle, cdn: string) {
+  const name = reactName(icon, style);
+  const data = dataName(icon, style);
+  return {
+    react: {
+      install: "npm install @liteds/icons-react",
+      code: `import { ${name} } from "@liteds/icons-react";\n\nexport function Example() {\n  return (\n    <button type="button">\n      <${name} size={20} aria-hidden="true" />\n      ${icon.name}\n    </button>\n  );\n}`,
+      language: "tsx",
+    },
+    svg: {
+      install: "npm install @liteds/icons",
+      code: `<img\n  src="${cdn}/${style}/${icon.slug}.svg"\n  alt="${icon.name}"\n  width="24"\n  height="24"\n/>`,
+      language: "html",
+    },
+    javascript: {
+      install: "npm install @liteds/icons",
+      code: `import { ${data}, toSvg } from "@liteds/icons";\n\nbutton.innerHTML = toSvg(${data}, { size: 20, title: "${icon.name}" });`,
+      language: "js",
+    },
+  } as const;
+}
+
+/** The SVG as a CSS-ready data URI (url("data:image/svg+xml,…")). */
+export function toDataUri(svg: string) {
+  return `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, "%27").replace(/"/g, "%22")}")`;
 }
 
 export function toJsx(icon: IconMeta, body: string, { size = 24, color = "currentColor" } = {}) {

@@ -62,10 +62,14 @@
       }
     },
     "./icons.json": "./dist/icons.json",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./*.svg": "./*.svg"
   },
   "files": [
     "dist",
+    "stroke",
+    "solid",
+    "twotone",
     "LICENSE",
     "README.md"
   ],

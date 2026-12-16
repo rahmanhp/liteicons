@@ -1,0 +1,38 @@
+## Size
+
+Icons are drawn at **24px**. They also read well at 16, 20, 32 and 48px. Keep sizes on the 4px grid and on whole pixels to stay sharp.
+
+```tsx
+<HeartIcon size={16} />
+<HeartIcon size={20} />
+<HeartIcon /> {/* 24 */}
+<HeartIcon size={32} />
+```
+
+## Color
+
+Color comes from `currentColor`, so an icon follows the text color around it. Set `color` on the icon or on a parent:
+
+```tsx
+<span className="text-red-600">
+  <HeartIcon />
+</span>
+<StarSolidIcon color="#f59e0b" />
+```
+
+If you pick a color in the icon browser, it is written into the copied code instead of `currentColor`.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| size | number \| string | 24 |
+| color | string | currentColor |
+| title | string | — |
+| className | string | — |
+
+Any other SVG attribute, `style`, `aria-*` and event handlers are passed to the `<svg>` too.
+
+## Cut-outs
+
+Some Solid icons use an SVG mask for cut-outs, for example the eyes in [Smiley](/icons/smiley). They work on any background color.

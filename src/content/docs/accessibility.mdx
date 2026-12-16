@@ -1,0 +1,31 @@
+## Decorative icons
+
+An icon next to visible text adds nothing for screen readers. Hide it:
+
+```tsx
+<button>
+  <HeartIcon aria-hidden="true" /> Like
+</button>
+```
+
+## Icons that carry meaning
+
+An icon that stands alone, like an icon-only button, needs a name. Put it on the button and keep a visible tooltip:
+
+```tsx
+<button aria-label="Delete file">
+  <TrashIcon aria-hidden="true" />
+</button>
+```
+
+A meaningful icon that isn’t inside a control gets a `title`, which makes it an accessible image:
+
+```tsx
+<WarningIcon title="Warning" />
+```
+
+## Contrast and size
+
+- Keep at least 3:1 contrast between an icon and its background.
+- Give icon-only controls a touch target of at least 24 × 24px, ideally 44 × 44px on touch screens.
+- Don’t use color alone to carry meaning; pair it with a shape or text.

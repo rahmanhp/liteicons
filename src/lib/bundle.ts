@@ -12,7 +12,9 @@ export type BundleItem = {
   color: string;
 };
 
-export const BUNDLE_STORAGE_KEY = "lite-icons-bundle";
+export const BUNDLE_STORAGE_KEY = "liteds:icons-bundle";
+/** Where bundles were saved before the Lite rename; moved to the new key on first read. */
+const LEGACY_KEY = "lite-icons-bundle";
 export const BUNDLE_MAX = 300;
 export const BUNDLE_FILE = "lite-icons-bundle.zip";
 
@@ -71,6 +73,11 @@ const listeners = new Set<() => void>();
 
 function read() {
   try {
+    const legacy = localStorage.getItem(LEGACY_KEY);
+    if (legacy !== null) {
+      if (localStorage.getItem(BUNDLE_STORAGE_KEY) === null) localStorage.setItem(BUNDLE_STORAGE_KEY, legacy);
+      localStorage.removeItem(LEGACY_KEY);
+    }
     return sanitize(JSON.parse(localStorage.getItem(BUNDLE_STORAGE_KEY) || "[]"));
   } catch {
     return EMPTY;

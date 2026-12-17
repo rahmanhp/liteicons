@@ -1,6 +1,6 @@
 "use client";
 
-import { CopyIcon } from "@liteds/icons-react";
+import { CopyStrokeIcon } from "@liteds/icons-react";
 import { Button } from "@liteds/react/button";
 import { useToast } from "@/components/toast";
 import { en as copy } from "@/content/en";
@@ -18,7 +18,7 @@ export function CopyUrl({ url }: { url: string }) {
         )
       }
     >
-      <CopyIcon aria-hidden="true" />
+      <CopyStrokeIcon aria-hidden="true" />
       {copy.packages.copyUrl}
     </Button>
   );

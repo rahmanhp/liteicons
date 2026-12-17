@@ -1,8 +1,8 @@
 import {
-  CancelIcon,
-  CheckCircleIcon,
-  HeartIcon,
-  StarIcon,
+  CancelStrokeIcon,
+  CheckCircleStrokeIcon,
+  HeartStrokeIcon,
+  StarStrokeIcon,
   StarSolidIcon,
   StarTwotoneIcon,
 } from "@liteds/icons-react";
@@ -11,11 +11,11 @@ import { cn } from "@/lib/cn";
 
 const ICONS = {
   "star-solid": StarSolidIcon,
-  "star-stroke": StarIcon,
+  "star-stroke": StarStrokeIcon,
   "star-twotone": StarTwotoneIcon,
-  check: CheckCircleIcon,
-  heart: HeartIcon,
-  cancel: CancelIcon,
+  check: CheckCircleStrokeIcon,
+  heart: HeartStrokeIcon,
+  cancel: CancelStrokeIcon,
 } as const;
 
 /** Cards in a responsive grid: one column on phones, `cols` from 640px in the content column. */

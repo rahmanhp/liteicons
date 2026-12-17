@@ -67,7 +67,7 @@ free for personal and commercial use with credit under the Lite Icons License; t
 - Footer with product and legal links and "© <year> Lite Icons · Created by Rahman Haryanto".
 
 ### 5.7 npm packages
-- Same icon names and props everywhere (`HeartIcon`, `HeartSolidIcon`, `HeartTwotoneIcon`; `size`, `color`,
+- Same icon names and props everywhere (`HeartStrokeIcon`, `HeartSolidIcon`, `HeartTwotoneIcon`, as in Figma; per-style entries drop the style; `size`, `color`,
   `title`), per-style entries, tree-shakable, typed, with `icons.json` metadata.
 
 ### 5.8 Figma

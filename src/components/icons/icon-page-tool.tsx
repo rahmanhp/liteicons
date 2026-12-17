@@ -1,6 +1,6 @@
 "use client";
 
-import { CodeIcon, CopyIcon, DownloadSimpleIcon } from "@liteds/icons-react";
+import { CodeStrokeIcon, CopyStrokeIcon, DownloadSimpleStrokeIcon } from "@liteds/icons-react";
 import { Badge } from "@liteds/react/badge";
 import { Button } from "@liteds/react/button";
 import { ToggleGroup, ToggleGroupItem } from "@liteds/react/toggle-group";
@@ -83,11 +83,11 @@ export function IconPageTool({ icon, bodies }: { icon: IconMeta; bodies: Record<
 
         <div className="flex flex-wrap gap-2">
           <Button onClick={actions.copySvg}>
-            <CopyIcon aria-hidden="true" />
+            <CopyStrokeIcon aria-hidden="true" />
             {t.copySvg}
           </Button>
           <Button variant="secondary" onClick={actions.copyJsx}>
-            <CodeIcon aria-hidden="true" />
+            <CodeStrokeIcon aria-hidden="true" />
             {t.copyJsx}
           </Button>
           <AddToBundle slug={icon.slug} style={style} color={color} />
@@ -96,12 +96,12 @@ export function IconPageTool({ icon, bodies }: { icon: IconMeta; bodies: Record<
         <Field label={t.download}>
           <div className="flex flex-wrap gap-2">
             <Button variant="secondary" size="sm" onClick={actions.downloadSvg}>
-              <DownloadSimpleIcon aria-hidden="true" />
+              <DownloadSimpleStrokeIcon aria-hidden="true" />
               {t.svg}
             </Button>
             {[1, 2, 4].map((scale) => (
               <Button key={scale} variant="secondary" size="sm" onClick={() => actions.downloadPng(scale)}>
-                <DownloadSimpleIcon aria-hidden="true" />
+                <DownloadSimpleStrokeIcon aria-hidden="true" />
                 {t.png(scale)}
               </Button>
             ))}

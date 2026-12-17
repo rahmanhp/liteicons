@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CATEGORIES, ICONS, ICON_BY_SLUG, componentName, toJsx, toSvg } from "@/lib/icons";
+import { CATEGORIES, ICONS, ICON_BY_SLUG, componentName, dataName, reactName, toJsx, toSvg } from "@/lib/icons";
 
 const heart = ICON_BY_SLUG.get("heart")!;
 
@@ -16,6 +16,14 @@ describe("icon helpers", () => {
     expect(componentName({ name: "3D", slug: "3d", category: "Design" })).toBe("Icon3dIcon");
   });
 
+  it("names every style in the package exports, like Figma", () => {
+    expect(reactName(heart, "stroke")).toBe("HeartStrokeIcon");
+    expect(reactName(heart, "solid")).toBe("HeartSolidIcon");
+    expect(reactName(heart, "twotone")).toBe("HeartTwotoneIcon");
+    expect(dataName(heart, "stroke")).toBe("heartStrokeIcon");
+    expect(dataName({ name: "3D", slug: "3d", category: "Design" }, "solid")).toBe("icon3dSolidIcon");
+  });
+
   it("wraps a body in a sized, colored SVG", () => {
     const svg = toSvg('<path d="M0 0"/>', { size: 32, color: "#ff0000" });
     expect(svg).toContain('width="32" height="32"');
@@ -29,7 +37,8 @@ describe("icon helpers", () => {
 
   it("converts SVG attributes to JSX", () => {
     const jsx = toJsx(heart, '<path d="M1 1" fill-rule="evenodd" clip-rule="evenodd"/>');
-    expect(jsx).toContain("export function HeartIcon(props)");
+    expect(jsx).toContain("export function HeartStrokeIcon(props)");
+    expect(toJsx(heart, "", { style: "solid" })).toContain("export function HeartSolidIcon(props)");
     expect(jsx).toContain('fillRule="evenodd"');
     expect(jsx).toContain('clipRule="evenodd"');
     expect(jsx).not.toContain("fill-rule");

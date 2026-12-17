@@ -3,10 +3,10 @@
 Icons are drawn at **24px**. They also read well at 16, 20, 32 and 48px. Keep sizes on the 4px grid and on whole pixels to stay sharp.
 
 ```tsx
-<HeartIcon size={16} />
-<HeartIcon size={20} />
-<HeartIcon /> {/* 24 */}
-<HeartIcon size={32} />
+<HeartStrokeIcon size={16} />
+<HeartStrokeIcon size={20} />
+<HeartStrokeIcon /> {/* 24 */}
+<HeartStrokeIcon size={32} />
 ```
 
 ## Color
@@ -15,7 +15,7 @@ Color comes from `currentColor`, so an icon follows the text color around it. Se
 
 ```tsx
 <span className="text-red-600">
-  <HeartIcon />
+  <HeartStrokeIcon />
 </span>
 <StarSolidIcon color="#f59e0b" />
 ```

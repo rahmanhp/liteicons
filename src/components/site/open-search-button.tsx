@@ -1,6 +1,6 @@
 "use client";
 
-import { MagnifyingIcon } from "@liteds/icons-react";
+import { MagnifyingStrokeIcon } from "@liteds/icons-react";
 import { Button } from "@liteds/react/button";
 import { openSearch } from "./site-search";
 
@@ -8,7 +8,7 @@ import { openSearch } from "./site-search";
 export function OpenSearchButton({ label }: { label: string }) {
   return (
     <Button variant="secondary" size="lg" onClick={openSearch}>
-      <MagnifyingIcon aria-hidden="true" />
+      <MagnifyingStrokeIcon aria-hidden="true" />
       {label}
     </Button>
   );

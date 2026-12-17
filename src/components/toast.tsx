@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircleIcon, WarningCircleIcon } from "@liteds/icons-react";
+import { CheckCircleStrokeIcon, WarningCircleStrokeIcon } from "@liteds/icons-react";
 import { Toast, ToastBody, ToastProvider, ToastTitle, ToastViewport } from "@liteds/react/toast";
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { en as copy } from "@/content/en";
@@ -26,9 +26,9 @@ export function Toaster({ children }: { children: ReactNode }) {
         {message && (
           <Toast key={message.id} tone={message.tone} onOpenChange={(open) => !open && setMessage(null)}>
             {message.tone === "success" ? (
-              <CheckCircleIcon aria-hidden="true" className="size-5 shrink-0 text-success" />
+              <CheckCircleStrokeIcon aria-hidden="true" className="size-5 shrink-0 text-success" />
             ) : (
-              <WarningCircleIcon aria-hidden="true" className="size-5 shrink-0 text-danger" />
+              <WarningCircleStrokeIcon aria-hidden="true" className="size-5 shrink-0 text-danger" />
             )}
             <ToastBody>
               <ToastTitle>{message.text}</ToastTitle>

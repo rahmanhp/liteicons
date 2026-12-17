@@ -1,4 +1,4 @@
-import { CodeIcon, DownloadSimpleIcon, FileCodeIcon, GlobeIcon, GridFourIcon, LayoutIcon } from "@liteds/icons-react";
+import { CodeStrokeIcon, DownloadSimpleStrokeIcon, FileCodeStrokeIcon, GlobeStrokeIcon, GridFourStrokeIcon, LayoutStrokeIcon } from "@liteds/icons-react";
 import { Badge } from "@liteds/react/badge";
 import {
   Breadcrumb,
@@ -46,7 +46,7 @@ export default function PackagesPage() {
       <p className="mt-4 max-w-200 text-body-lg text-fg-muted">{t.description}</p>
 
       <div className="mt-10 grid gap-4 md:grid-cols-2">
-        <Card icon={<CodeIcon />} eyebrow={t.react.eyebrow} title="@liteds/icons-react" text={t.react.text}>
+        <Card icon={<CodeStrokeIcon />} eyebrow={t.react.eyebrow} title="@liteds/icons-react" text={t.react.text}>
           <Code code="npm install @liteds/icons-react" language="bash" />
           <Actions>
             <Button variant="secondary" asChild>
@@ -55,7 +55,7 @@ export default function PackagesPage() {
             <TextLink href="/docs/react">{t.readDocs}</TextLink>
           </Actions>
         </Card>
-        <Card icon={<FileCodeIcon />} eyebrow={t.svg.eyebrow} title="@liteds/icons" text={t.svg.text}>
+        <Card icon={<FileCodeStrokeIcon />} eyebrow={t.svg.eyebrow} title="@liteds/icons" text={t.svg.text}>
           <Code code="npm install @liteds/icons" language="bash" />
           <Actions>
             <Button variant="secondary" asChild>
@@ -64,7 +64,7 @@ export default function PackagesPage() {
             <TextLink href="/docs/svg">{t.readDocs}</TextLink>
           </Actions>
         </Card>
-        <Card icon={<GlobeIcon />} eyebrow={t.cdn.eyebrow} title={t.cdn.title} text={t.cdn.text}>
+        <Card icon={<GlobeStrokeIcon />} eyebrow={t.cdn.eyebrow} title={t.cdn.title} text={t.cdn.text}>
           <Code code={CDN_EXAMPLE} title={t.cdn.label} className="[&_pre]:whitespace-pre-wrap [&_pre]:[overflow-wrap:anywhere]" />
           <Actions>
             <CopyUrl url={CDN_EXAMPLE} />
@@ -72,7 +72,7 @@ export default function PackagesPage() {
         </Card>
         <Card
           id="figma-plugin"
-          icon={<LayoutIcon />}
+          icon={<LayoutStrokeIcon />}
           eyebrow={t.plugin.eyebrow}
           title={t.plugin.title}
           text={t.plugin.text}
@@ -87,19 +87,19 @@ export default function PackagesPage() {
             </Actions>
           )}
         </Card>
-        <Card icon={<GridFourIcon />} eyebrow={t.library.eyebrow} title={t.library.title} text={t.library.text}>
+        <Card icon={<GridFourStrokeIcon />} eyebrow={t.library.eyebrow} title={t.library.title} text={t.library.text}>
           <Actions>
             <Button variant="secondary" asChild>
               <External href={SITE.figmaFileUrl}>{t.library.duplicate}</External>
             </Button>
           </Actions>
         </Card>
-        <Card icon={<DownloadSimpleIcon />} eyebrow={t.zip.eyebrow} title={t.zip.title} text={t.zip.text}>
+        <Card icon={<DownloadSimpleStrokeIcon />} eyebrow={t.zip.eyebrow} title={t.zip.title} text={t.zip.text}>
           <Actions>
             {(["black", "white"] as const).map((variant) => (
               <Button key={variant} variant="secondary" asChild>
                 <a href={zip(variant)} download={`lite-icons-v${SITE.version}-${variant}.zip`}>
-                  <DownloadSimpleIcon aria-hidden="true" />
+                  <DownloadSimpleStrokeIcon aria-hidden="true" />
                   {t.zip[variant]}
                 </a>
               </Button>

@@ -1,6 +1,6 @@
 "use client";
 
-import { CancelIcon } from "@liteds/icons-react";
+import { CancelStrokeIcon } from "@liteds/icons-react";
 import { IconButton } from "@liteds/react/icon-button";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
@@ -45,7 +45,7 @@ export function ColorField({
       </label>
       {value && reset && (
         <IconButton variant="ghost" size="sm" aria-label={t.resetColor} onClick={() => onChange("")}>
-          <CancelIcon aria-hidden="true" />
+          <CancelStrokeIcon aria-hidden="true" />
         </IconButton>
       )}
     </div>

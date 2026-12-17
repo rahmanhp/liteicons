@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRightIcon, FileIcon, HashtagIcon, MagnifyingIcon } from "@liteds/icons-react";
+import { ArrowRightStrokeIcon, FileStrokeIcon, HashtagStrokeIcon, MagnifyingStrokeIcon } from "@liteds/icons-react";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@liteds/react/command";
 import { DialogOverlay } from "@liteds/react/dialog";
 import { iconButtonVariants } from "@liteds/react/icon-button";
@@ -87,7 +87,7 @@ export function SiteSearch({ pages }: { pages: SearchPage[] }) {
           "[&_svg]:size-5 wide:w-64 wide:justify-start wide:gap-2 wide:rounded-lg wide:border wide:border-line wide:bg-surface wide:pr-1.5 wide:pl-3 wide:text-small wide:text-fg-muted wide:hover:border-line-strong wide:hover:bg-surface wide:[&_svg]:size-4",
         )}
       >
-        <MagnifyingIcon aria-hidden="true" />
+        <MagnifyingStrokeIcon aria-hidden="true" />
         <span className="sr-only wide:not-sr-only wide:flex-1 wide:text-left">{t.open}</span>
         <span className="hidden wide:contents">
           <Shortcut keys="mod+K" />
@@ -121,9 +121,9 @@ export function SiteSearch({ pages }: { pages: SearchPage[] }) {
                     ))}
                   </div>
                   <CommandItem value="icon:all" onSelect={() => go(`/icons?q=${encodeURIComponent(query.trim())}`)}>
-                    <MagnifyingIcon aria-hidden="true" className="size-4 text-fg-muted" />
+                    <MagnifyingStrokeIcon aria-hidden="true" className="size-4 text-fg-muted" />
                     <span className="flex-1">{copy.detail.seeAll(icons.length)}</span>
-                    <ArrowRightIcon aria-hidden="true" className="size-4 text-fg-subtle" />
+                    <ArrowRightStrokeIcon aria-hidden="true" className="size-4 text-fg-subtle" />
                   </CommandItem>
                 </CommandGroup>
               )}
@@ -132,7 +132,7 @@ export function SiteSearch({ pages }: { pages: SearchPage[] }) {
                   {results.map((page) => (
                     <div key={page.href} className="contents">
                       <CommandItem value={`page:${page.href}`} onSelect={() => go(page.href)}>
-                        <FileIcon aria-hidden="true" className="size-4 text-fg-muted" />
+                        <FileStrokeIcon aria-hidden="true" className="size-4 text-fg-muted" />
                         <span className="flex flex-1 flex-col">
                           <span>{page.label}</span>
                           <span className="text-caption text-fg-muted">{page.trail}</span>
@@ -140,7 +140,7 @@ export function SiteSearch({ pages }: { pages: SearchPage[] }) {
                       </CommandItem>
                       {page.hits.map((section) => (
                         <CommandItem key={section.id} value={`section:${page.href}#${section.id}`} onSelect={() => go(`${page.href}#${section.id}`)}>
-                          <HashtagIcon aria-hidden="true" className="size-4 text-fg-muted" />
+                          <HashtagStrokeIcon aria-hidden="true" className="size-4 text-fg-muted" />
                           <span className="flex flex-1 flex-col">
                             <span>{section.label}</span>
                             <span className="text-caption text-fg-muted">

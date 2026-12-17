@@ -38,7 +38,7 @@ test.describe("icon page", () => {
     await styles.getByRole("radio", { name: "Heart, Solid" }).click();
     await expect(styles.getByRole("radio", { name: "Heart, Solid" })).toHaveAttribute("aria-checked", "true");
     await page.getByRole("tab", { name: "JavaScript" }).click();
-    await expect(page.getByText("toSvg(heartIcon", { exact: false })).toBeVisible();
+    await expect(page.getByText("toSvg(heartStrokeIcon", { exact: false })).toBeVisible();
     await expect(page.getByRole("link", { name: /^See all/ })).toHaveAttribute("href", /\/icons\?category=/);
     const ld = await page.locator('script[type="application/ld+json"]').textContent();
     expect(ld).toContain('"ImageObject"');

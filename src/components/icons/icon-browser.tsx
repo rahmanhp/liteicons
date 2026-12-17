@@ -1,6 +1,6 @@
 "use client";
 
-import { CancelIcon, GridFourIcon, ListIcon, MagnifyingIcon } from "@liteds/icons-react";
+import { CancelStrokeIcon, GridFourStrokeIcon, ListStrokeIcon, MagnifyingStrokeIcon } from "@liteds/icons-react";
 import { Button } from "@liteds/react/button";
 import { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@liteds/react/empty-state";
 import { IconButton } from "@liteds/react/icon-button";
@@ -219,7 +219,7 @@ export function IconBrowser() {
               size="lg"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              leadingIcon={<MagnifyingIcon />}
+              leadingIcon={<MagnifyingStrokeIcon />}
               placeholder={t.searchPlaceholder}
               aria-label={t.searchLabel}
               className="[&_input]:h-10 [&_input]:pr-11 [&_input::-webkit-search-cancel-button]:hidden"
@@ -227,7 +227,7 @@ export function IconBrowser() {
             <span className="absolute top-1/2 right-2 -translate-y-1/2">
               {query ? (
                 <IconButton variant="ghost" size="sm" aria-label={t.clearSearch} onClick={clearSearch} className="size-7">
-                  <CancelIcon aria-hidden="true" />
+                  <CancelStrokeIcon aria-hidden="true" />
                 </IconButton>
               ) : (
                 <Kbd size="sm" aria-hidden="true" className="mr-1 hidden kbd:inline-flex">
@@ -283,11 +283,11 @@ export function IconBrowser() {
             <DownloadAll />
             <ToggleGroup type="single" value={view} onValueChange={(value) => value && setView(value as View)} aria-label={t.view}>
               <ToggleGroupItem value="grid" aria-label={t.grid}>
-                <GridFourIcon aria-hidden="true" className="size-4 sm:hidden" />
+                <GridFourStrokeIcon aria-hidden="true" className="size-4 sm:hidden" />
                 <span className="max-sm:hidden">{t.grid}</span>
               </ToggleGroupItem>
               <ToggleGroupItem value="list" aria-label={t.list}>
-                <ListIcon aria-hidden="true" className="size-4 sm:hidden" />
+                <ListStrokeIcon aria-hidden="true" className="size-4 sm:hidden" />
                 <span className="max-sm:hidden">{t.list}</span>
               </ToggleGroupItem>
             </ToggleGroup>
@@ -306,7 +306,7 @@ export function IconBrowser() {
         {results.length === 0 ? (
           <EmptyState className="mt-6 py-16">
             <EmptyStateIcon>
-              <MagnifyingIcon />
+              <MagnifyingStrokeIcon />
             </EmptyStateIcon>
             <EmptyStateTitle>{q ? t.empty.title(q) : t.empty.titleNoQuery}</EmptyStateTitle>
             <EmptyStateDescription>{t.empty.text}</EmptyStateDescription>

@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from "@liteds/icons-react";
+import { ArrowRightStrokeIcon } from "@liteds/icons-react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -130,7 +130,7 @@ export default async function IconPage({ params }: { params: Promise<Params> }) 
             </h2>
             <NextLink href={categoryHref(icon.category)} className="inline-flex shrink-0 items-center gap-1 text-small font-medium text-link hover:underline">
               {t.seeAll(total)}
-              <ArrowRightIcon aria-hidden="true" className="size-4" />
+              <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
             </NextLink>
           </div>
           <ul className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-2">

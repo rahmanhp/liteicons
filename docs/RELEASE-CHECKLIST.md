@@ -36,6 +36,8 @@ On Dec 16, 2026: the revamp (R1–R6) is on `dev` for Rahman's review at https:/
 
 - [ ] Rahman reviewed `dev` (1440, 1024, 768, 375; Light and Dark) and said to release
 - [ ] `CHANGELOG.md` and `src/content/pages/changelog.mdx` agree on the 0.0.0 entry
+- [ ] Home hero glow: final fix just before the release, as the design may change (Rahman, Dec 17). Today it fades
+  out above the stats so their labels keep 4.5:1 contrast (axe); Figma `Hero glow` frames match.
 - [ ] `SITE.releaseDate` in `src/lib/site.ts` is the release day
 
 ### Release

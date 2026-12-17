@@ -1,0 +1,53 @@
+## Installation
+
+Needs Angular 16 or later. Published partially compiled, and renders with Angular SSR.
+
+```bash
+npm install @liteds/icons-angular
+```
+
+## Basic usage
+
+Import the icons you use by name.
+
+```angular
+import { Component } from "@angular/core";
+import { LiteIconComponent, heartStrokeIcon } from "@liteds/icons-angular";
+
+@Component({
+  selector: "app-like",
+  standalone: true,
+  imports: [LiteIconComponent],
+  template: `<lite-icon [icon]="heart" [size]="20" title="Like" />`,
+})
+export class LikeComponent {
+  heart = heartStrokeIcon;
+}
+```
+
+## Styles
+
+Each icon is three data exports: `heartStrokeIcon`, `heartSolidIcon` and `heartTwotoneIcon`, the same names as `@liteds/icons`. One style per import path drops the style from the name:
+
+```angular
+import { heartIcon } from "@liteds/icons-angular/solid";
+```
+
+## Inputs
+
+Set them on `<lite-icon>`.
+
+| Input | Type | Default |
+| --- | --- | --- |
+| `icon` | `string` | required |
+| `size` | `number \| string` | `24` |
+| `color` | `string` | `currentColor` |
+| `title` | `string` | — |
+
+## Accessibility
+
+Icons follow the same rules in every package.
+
+<Callout title="Decorative by default">
+  Without a `title` the icon gets `aria-hidden`. Give an icon that stands alone a `title`, or put an `aria-label` on the button around it.
+</Callout>

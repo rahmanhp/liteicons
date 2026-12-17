@@ -21,6 +21,8 @@ export const en = {
     mainNav: "Main",
     nav: { icons: "Icons", docs: "Docs", packages: "Packages", license: "License" },
     figmaPlugin: "Figma plugin",
+    version: "Version",
+    lastUpdated: (date: string, ago?: string | null) => (ago ? `Last updated ${date} · ${ago}` : `Last updated ${date}`),
     search: {
       open: "Search icons",
       placeholder: "Search icons and docs…",
@@ -71,7 +73,7 @@ export const en = {
     code: {
       copy: "Copy code",
       copied: "Copied",
-      languages: { bash: "Terminal", tsx: "React", jsx: "React", ts: "TypeScript", js: "JavaScript", html: "HTML", vue: "Vue", svelte: "Svelte", astro: "Astro", text: "Text", css: "CSS" },
+      languages: { bash: "Terminal", tsx: "React", jsx: "React", ts: "TypeScript", js: "JavaScript", html: "HTML", vue: "Vue", svelte: "Svelte", astro: "Astro", "react-native": "React Native", angular: "Angular", text: "Text", css: "CSS" },
     },
   },
   home: {
@@ -242,19 +244,26 @@ export const en = {
   packages: {
     title: "Packages & tools",
     description:
-      "Use Lite Icons the way your project works: React components, plain SVG files, a Figma plugin and library, or one ZIP with everything.",
+      "Use Lite Icons the way your project works: packages for JavaScript, React, Vue, React Native, Svelte, Astro and Angular, a CDN, a Figma plugin and library, or one ZIP with everything.",
     soon: "Coming soon",
     viewNpm: "View on npm",
     readDocs: "Read the docs",
     copyUrl: "Copy URL",
     copied: "Copied",
-    react: { eyebrow: "React", text: "Tree-shakable components with size, color and title props. TypeScript types included." },
-    svg: { eyebrow: "SVG", text: "Every icon as an optimized SVG file in three folders: solid, stroke and twotone." },
+    /** One card per npm package, in this order; `docs` is the slug of its docs page. */
+    list: [
+      { name: "@liteds/icons", eyebrow: "JavaScript", docs: "javascript", text: "Icon data and SVG strings for any JavaScript app, plus every icon as an SVG file." },
+      { name: "@liteds/icons-react", eyebrow: "React", docs: "react", text: "Tree-shakable components with size, color and title props. TypeScript types included." },
+      { name: "@liteds/icons-vue", eyebrow: "Vue", docs: "vue", text: "Vue 3 components with size, color and title props. TypeScript types included." },
+      { name: "@liteds/icons-react-native", eyebrow: "React Native", docs: "react-native", text: "Native components built on react-native-svg, with size and color props." },
+      { name: "@liteds/icons-svelte", eyebrow: "Svelte", docs: "svelte", text: "Svelte components with size, color and title props. Works with Svelte 4 and 5." },
+      { name: "@liteds/icons-astro", eyebrow: "Astro", docs: "astro", text: "Astro components rendered to plain SVG, with no client JavaScript." },
+      { name: "@liteds/icons-angular", eyebrow: "Angular", docs: "angular", text: "A standalone <lite-icon> component plus icon data for every style." },
+    ],
     cdn: { eyebrow: "CDN", title: "jsDelivr", text: "Link to any icon without installing anything. Good for prototypes and plain HTML.", label: "URL" },
     plugin: { eyebrow: "Figma plugin", title: "Lite Icons for Figma", text: "Search all 1,253 icons inside Figma and drop them on the canvas in the style and size you pick.", open: "Open in Figma", guide: "Plugin guide", review: "In review at Figma. It opens here once it’s published." },
     library: { eyebrow: "Figma library", title: "Lite Icons on Figma Community", text: "Every icon as a component with a Style variant, ready to publish as a team library.", duplicate: "Duplicate file", open: "Open in Figma" },
     zip: { eyebrow: "Download all", title: "ZIP · SVG and PNG", text: "All icons in one archive, in black or white, with SVG and 512px PNG.", black: "Download · Black", white: "Download · White" },
-    frameworks: { eyebrow: "More frameworks", text: "The same icons, names and props for Vue, Svelte, Astro, React Native and Angular." },
     versions: { title: "Versions", package: "Package", version: "Version", changed: "What changed", first: "First release", plugin: "Lite Icons for Figma" },
   },
   notFound: {
@@ -267,7 +276,7 @@ export const en = {
     pages: {
       icons: { title: "Browse icons", text: (count: number) => `All ${n(count)} icons in Solid, Stroke and Twotone.` },
       docs: { title: "Documentation", text: "Install, use and customize the icons in code." },
-      packages: { title: "Packages & tools", text: "React, SVG, CDN and the Figma plugin." },
+      packages: { title: "Packages & tools", text: "Seven npm packages, the CDN and the Figma plugin." },
     },
   },
   changelog: { latest: "Latest" },

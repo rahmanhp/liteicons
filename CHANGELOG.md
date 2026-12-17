@@ -14,13 +14,15 @@ The first release of Lite Icons as part of the Lite Design System.
 - 1,253 icons in Solid, Stroke and Twotone, drawn on a 24px grid, in 34 categories.
 - A new Home and an icon browser at `/icons`: Style and Categories on the left, search, size and color on top,
   Grid or List, and a panel for the picked icon with Copy SVG, Copy JSX, code as React, SVG or a data URI, and
-  downloads as SVG or PNG. Every view lives in the URL, so it can be shared; old links to `/?q=…` open `/icons`.
+  downloads as SVG or PNG. The heading, search and filters stay on screen while only the icons scroll. Every view
+  lives in the URL, so it can be shared; old links to `/?q=…` open `/icons`.
 - A page for every icon with its three styles, size and color, downloads up to PNG 4x, how to use it in React,
   SVG and JavaScript, and more icons from its category.
 - Bundles: collect icons one by one, each in its own style and color, and download them as one ZIP. Download all
   gives every icon in one ZIP, in black or white.
-- Docs in twelve pages with a sidebar, search (⌘K or Ctrl+K) over icons and pages, Packages, License, Terms,
-  Privacy and this Changelog.
+- Docs in sixteen pages, with one page for each npm package, a sidebar and search (⌘K or Ctrl+K) over icons and
+  pages, plus Packages, License, Terms, Privacy and this Changelog. The header shows the version and, on hover or
+  tap, the date of the last release.
 - npm packages `@liteds/icons`, `@liteds/icons-react`, `-vue`, `-svelte`, `-astro`, `-react-native` and
   `-angular`, with the same icon names and props. Every name says its style, as in Figma: `HeartStrokeIcon`,
   `HeartSolidIcon`, `HeartTwotoneIcon` (and `heartStrokeIcon` … in `@liteds/icons`). `@liteds/icons` also ships every icon as an SVG file, so the CDN

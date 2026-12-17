@@ -89,4 +89,12 @@ test.describe("icon browser", () => {
     await expect(link).toHaveAttribute("href", /-white\.zip$/);
     expect((await request.head((await link.getAttribute("href"))!)).status()).toBe(200);
   });
+
+  test("keeps the search and the meta row on screen while the icons scroll", async ({ page }) => {
+    await openPage(page, "/icons");
+    await page.mouse.wheel(0, 2000);
+    await expect(page.locator("[data-slug]").first()).not.toBeInViewport();
+    await expect(page.getByRole("searchbox", { name: "Search icons" })).toBeInViewport();
+    await expect(page.getByText("Showing all 1,253 icons")).toBeInViewport();
+  });
 });

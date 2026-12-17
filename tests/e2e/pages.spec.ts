@@ -48,9 +48,15 @@ test.describe("icon page", () => {
 test.describe("packages", () => {
   test("lists the packages, the CDN, the plugin and the downloads", async ({ page }) => {
     await openPage(page, "/packages");
-    for (const name of ["@liteds/icons-react", "@liteds/icons", "jsDelivr", "Lite Icons for Figma", "Lite Icons on Figma Community", "ZIP · SVG and PNG"]) {
+    const packages = ["icons", "icons-react", "icons-vue", "icons-react-native", "icons-svelte", "icons-astro", "icons-angular"].map((name) => `@liteds/${name}`);
+    for (const name of [...packages, "jsDelivr", "Lite Icons for Figma", "Lite Icons on Figma Community", "ZIP · SVG and PNG"]) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }
+    // The cards keep the npm order, and every package has a row in Versions.
+    const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
+    expect(headings.slice(0, packages.length)).toEqual(packages);
+    for (const name of packages) await expect(page.getByRole("cell", { name, exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Read the docs" }).nth(3)).toHaveAttribute("href", "/docs/react-native");
     await expect(page.locator("#figma-plugin")).toBeVisible();
     await expect(page.getByRole("link", { name: /Download · Black/ })).toHaveAttribute("href", /\/downloads\/lite-icons-v.+-black\.zip$/);
   });
@@ -78,3 +84,14 @@ test.describe("SEO files", () => {
     expect((await response.text()).trim()).toBe(key);
   });
 });
+
+test.describe("header", () => {
+  test("shows the version, and the release date on tap or hover", async ({ page }) => {
+    await openPage(page, "/");
+    const chip = page.getByRole("banner").getByRole("button", { name: /^Version v\d+\.\d+\.\d+$/ });
+    await expect(chip).toBeVisible();
+    await chip.click();
+    await expect(page.getByRole("tooltip")).toContainText("Last updated");
+  });
+});
+

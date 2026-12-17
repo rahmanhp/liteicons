@@ -19,7 +19,7 @@ export function useIconActions(icon: IconMeta, style: IconStyle, size: number, c
   const toast = useToast();
   const fill = color || "currentColor";
   const svg = body ? toSvg(body, { size, color: fill }) : "";
-  const jsx = body ? toJsx(icon, body, { size, color: fill }) : "";
+  const jsx = body ? toJsx(icon, body, { size, color: fill, style }) : "";
   const file = `${icon.slug}-${style}`;
 
   const copyText = async (text: string, what: string) => {

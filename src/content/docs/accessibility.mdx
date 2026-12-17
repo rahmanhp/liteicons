@@ -4,7 +4,7 @@ An icon next to visible text adds nothing for screen readers. Hide it:
 
 ```tsx
 <button>
-  <HeartIcon aria-hidden="true" /> Like
+  <HeartStrokeIcon aria-hidden="true" /> Like
 </button>
 ```
 
@@ -14,14 +14,14 @@ An icon that stands alone, like an icon-only button, needs a name. Put it on the
 
 ```tsx
 <button aria-label="Delete file">
-  <TrashIcon aria-hidden="true" />
+  <TrashStrokeIcon aria-hidden="true" />
 </button>
 ```
 
 A meaningful icon that isn’t inside a control gets a `title`, which makes it an accessible image:
 
 ```tsx
-<WarningIcon title="Warning" />
+<WarningStrokeIcon title="Warning" />
 ```
 
 ## Contrast and size

@@ -6,14 +6,14 @@ npm install @liteds/icons
 
 ## Use the icon data
 
-Every icon is SVG data (`heartIcon`, `heartSolidIcon`, `heartTwotoneIcon`). `toSvg` turns it into markup and `createSvgElement` into a DOM element.
+Every icon is SVG data (`heartStrokeIcon`, `heartSolidIcon`, `heartTwotoneIcon`). `toSvg` turns it into markup and `createSvgElement` into a DOM element.
 
 ```js
-import { heartIcon, toSvg, createSvgElement } from "@liteds/icons";
+import { heartStrokeIcon, toSvg, createSvgElement } from "@liteds/icons";
 
-button.innerHTML = toSvg(heartIcon, { size: 20, title: "Like" });
+button.innerHTML = toSvg(heartStrokeIcon, { size: 20, title: "Like" });
 
-document.body.append(createSvgElement(heartIcon, { color: "#e11d48" }));
+document.body.append(createSvgElement(heartStrokeIcon, { color: "#e11d48" }));
 ```
 
 Both take `size`, `color` and `title`. One style per path also works: `@liteds/icons/solid`.

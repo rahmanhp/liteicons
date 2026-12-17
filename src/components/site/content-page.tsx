@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ArrowRightIcon } from "@liteds/icons-react";
+import { ArrowLeftStrokeIcon, ArrowRightStrokeIcon } from "@liteds/icons-react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -20,7 +20,7 @@ import { SITE } from "@/lib/site";
 /** Figma docs Pager: a `line` card per direction with a caption and the page name in `link`. */
 function PagerLink({ entry, direction, alone }: { entry: NavEntry; direction: "prev" | "next"; alone: boolean }) {
   const prev = direction === "prev";
-  const Icon = prev ? ArrowLeftIcon : ArrowRightIcon;
+  const Icon = prev ? ArrowLeftStrokeIcon : ArrowRightStrokeIcon;
   return (
     <NextLink
       href={entry.href}

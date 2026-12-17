@@ -1,13 +1,13 @@
 "use client";
 
-import { ArrowRightIcon, CodeIcon, CopyIcon, DownloadSimpleIcon } from "@liteds/icons-react";
+import { ArrowRightStrokeIcon, CodeStrokeIcon, CopyStrokeIcon, DownloadSimpleStrokeIcon } from "@liteds/icons-react";
 import { Badge } from "@liteds/react/badge";
 import { Button } from "@liteds/react/button";
 import { CodeBlock } from "@liteds/react/code-block";
 import { IconButton } from "@liteds/react/icon-button";
 import { Sheet, SheetContent, SheetTitle } from "@liteds/react/sheet";
 import { ToggleGroup, ToggleGroupItem } from "@liteds/react/toggle-group";
-import { CancelIcon } from "@liteds/icons-react";
+import { CancelStrokeIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { IconSvg } from "@/components/icon-svg";
@@ -84,7 +84,7 @@ function PanelBody({ icon, style, size, color, body, onStyleChange, onClose, hea
         </div>
         {wide && (
           <IconButton variant="ghost" size="sm" aria-label={t.close} onClick={onClose} className="-mr-2">
-            <CancelIcon aria-hidden="true" />
+            <CancelStrokeIcon aria-hidden="true" />
           </IconButton>
         )}
       </div>
@@ -111,11 +111,11 @@ function PanelBody({ icon, style, size, color, body, onStyleChange, onClose, hea
 
       <div className="grid grid-cols-2 gap-2">
         <Button disabled={!actions.ready} onClick={actions.copySvg}>
-          <CopyIcon aria-hidden="true" />
+          <CopyStrokeIcon aria-hidden="true" />
           {t.copySvg}
         </Button>
         <Button variant="secondary" disabled={!actions.ready} onClick={actions.copyJsx}>
-          <CodeIcon aria-hidden="true" />
+          <CodeStrokeIcon aria-hidden="true" />
           {t.copyJsx}
         </Button>
       </div>
@@ -146,7 +146,7 @@ function PanelBody({ icon, style, size, color, body, onStyleChange, onClose, hea
       <Field label={t.download}>
         <div className="grid grid-cols-3 gap-2">
           <Button variant="secondary" size="sm" disabled={!actions.ready} onClick={actions.downloadSvg}>
-            <DownloadSimpleIcon aria-hidden="true" />
+            <DownloadSimpleStrokeIcon aria-hidden="true" />
             {t.svg}
           </Button>
           {[1, 2].map((scale) => (
@@ -176,7 +176,7 @@ function PanelBody({ icon, style, size, color, body, onStyleChange, onClose, hea
         className="inline-flex items-center justify-center gap-1 self-center text-small font-medium text-link hover:underline"
       >
         {t.openPage}
-        <ArrowRightIcon aria-hidden="true" className="size-4" />
+        <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
       </NextLink>
     </div>
   );

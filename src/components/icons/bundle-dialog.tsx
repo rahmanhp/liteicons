@@ -1,6 +1,6 @@
 "use client";
 
-import { DownloadSimpleIcon, ShoppingBagIcon, TrashIcon } from "@liteds/icons-react";
+import { DownloadSimpleStrokeIcon, ShoppingBagStrokeIcon, TrashStrokeIcon } from "@liteds/icons-react";
 import { Badge } from "@liteds/react/badge";
 import { Button } from "@liteds/react/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@liteds/react/dialog";
@@ -61,7 +61,7 @@ export function BundleDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="secondary" aria-label={copy.browser.bundleCount(count)}>
-          <ShoppingBagIcon aria-hidden="true" />
+          <ShoppingBagStrokeIcon aria-hidden="true" />
           {copy.browser.bundle}
           {count > 0 && (
             <Badge size="sm" data-testid="bundle-count" aria-hidden="true" className="tabular-nums">
@@ -79,7 +79,7 @@ export function BundleDialog() {
         {count === 0 ? (
           <EmptyState>
             <EmptyStateIcon>
-              <ShoppingBagIcon />
+              <ShoppingBagStrokeIcon />
             </EmptyStateIcon>
             <EmptyStateTitle>{t.emptyTitle}</EmptyStateTitle>
             <EmptyStateDescription>{t.empty}</EmptyStateDescription>
@@ -105,7 +105,7 @@ export function BundleDialog() {
                 {confirmClear ? t.confirmClear(count) : t.clear}
               </Button>
               <Button onClick={download} disabled={Boolean(busy)}>
-                <DownloadSimpleIcon aria-hidden="true" />
+                <DownloadSimpleStrokeIcon aria-hidden="true" />
                 {busy ?? t.download}
               </Button>
             </div>
@@ -171,7 +171,7 @@ function BundleRow({ item, body }: { item: BundleItem; body?: string }) {
         <ToggleGroupItem value="custom">{t.custom}</ToggleGroupItem>
       </ToggleGroup>
       <IconButton variant="ghost" size="sm" aria-label={t.remove(`${icon.name} (${style})`)} onClick={() => bundle.remove(item.slug, item.style)}>
-        <TrashIcon aria-hidden="true" />
+        <TrashStrokeIcon aria-hidden="true" />
       </IconButton>
     </li>
   );

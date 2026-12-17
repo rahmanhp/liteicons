@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircleIcon, DownloadSimpleIcon } from "@liteds/icons-react";
+import { CheckCircleStrokeIcon, DownloadSimpleStrokeIcon } from "@liteds/icons-react";
 import { Button } from "@liteds/react/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@liteds/react/dialog";
 import { useState } from "react";
@@ -39,7 +39,7 @@ export function DownloadAll({ className }: { className?: string }) {
     <Dialog onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
         <Button className={className}>
-          <DownloadSimpleIcon aria-hidden="true" />
+          <DownloadSimpleStrokeIcon aria-hidden="true" />
           {copy.browser.downloadAll}
         </Button>
       </DialogTrigger>
@@ -68,7 +68,7 @@ export function DownloadAll({ className }: { className?: string }) {
                   <span className={cn("text-body font-medium", selected ? "text-link" : "text-fg")}>{t[id].title}</span>
                   <span className="text-caption text-fg-muted">{size ? t.size(t[id].text, size) : t[id].text}</span>
                 </span>
-                {selected && <CheckCircleIcon aria-hidden="true" className="size-4 shrink-0 text-link" />}
+                {selected && <CheckCircleStrokeIcon aria-hidden="true" className="size-4 shrink-0 text-link" />}
               </button>
             );
           })}
@@ -77,7 +77,7 @@ export function DownloadAll({ className }: { className?: string }) {
           <p className="text-caption text-fg-muted sm:max-w-70">{t.note}</p>
           <Button asChild>
             <a href={info?.[variant].file ?? fileOf(variant)} download={`lite-icons-v${SITE.version}.zip`}>
-              <DownloadSimpleIcon aria-hidden="true" />
+              <DownloadSimpleStrokeIcon aria-hidden="true" />
               {t.download}
             </a>
           </Button>

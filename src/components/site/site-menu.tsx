@@ -1,6 +1,6 @@
 "use client";
 
-import { CancelIcon, HeartIcon, MagnifyingIcon, MenuIcon } from "@liteds/icons-react";
+import { CancelStrokeIcon, HeartStrokeIcon, MagnifyingStrokeIcon, MenuStrokeIcon } from "@liteds/icons-react";
 import { Button } from "@liteds/react/button";
 import { IconButton } from "@liteds/react/icon-button";
 import { NavDrawer, NavDrawerTrigger } from "@liteds/react/nav-drawer";
@@ -33,7 +33,7 @@ export function SiteMenu({ links, ecosystem, docs }: { links: SidebarItem[]; eco
       trigger={
         <NavDrawerTrigger asChild>
           <IconButton aria-label={open ? copy.site.menu.close : copy.site.menu.open} className="wide:hidden [&_svg]:size-5">
-            {open ? <CancelIcon aria-hidden="true" /> : <MenuIcon aria-hidden="true" />}
+            {open ? <CancelStrokeIcon aria-hidden="true" /> : <MenuStrokeIcon aria-hidden="true" />}
           </IconButton>
         </NavDrawerTrigger>
       }
@@ -47,7 +47,7 @@ export function SiteMenu({ links, ecosystem, docs }: { links: SidebarItem[]; eco
           }}
           className="flex h-10 w-full items-center gap-2 rounded-lg border border-line bg-bg px-3 text-small text-fg-muted transition-colors hover:border-line-strong"
         >
-          <MagnifyingIcon aria-hidden="true" className="size-4" />
+          <MagnifyingStrokeIcon aria-hidden="true" className="size-4" />
           {copy.site.search.open}
         </button>
         <nav aria-label={copy.site.mainNav} className="mt-4">
@@ -79,7 +79,7 @@ export function SiteMenu({ links, ecosystem, docs }: { links: SidebarItem[]; eco
         </Button>
         <Button asChild variant="secondary">
           <a href={SITE.supportUrl} target="_blank" rel="noopener">
-            <HeartIcon aria-hidden="true" />
+            <HeartStrokeIcon aria-hidden="true" />
             {copy.site.footer.support}
             <span className="sr-only"> {copy.newTab}</span>
           </a>

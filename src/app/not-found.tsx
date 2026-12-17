@@ -1,4 +1,4 @@
-import { CubeIcon, FileTextIcon, GridFourIcon } from "@liteds/icons-react";
+import { CubeStrokeIcon, FileTextStrokeIcon, GridFourStrokeIcon } from "@liteds/icons-react";
 import { Badge } from "@liteds/react/badge";
 import { Button } from "@liteds/react/button";
 import NextLink from "next/link";
@@ -9,9 +9,9 @@ import { ICONS } from "@/lib/icons";
 const t = copy.notFound;
 
 const PAGES = [
-  { href: "/icons", icon: GridFourIcon, title: t.pages.icons.title, text: t.pages.icons.text(ICONS.length) },
-  { href: "/docs", icon: FileTextIcon, title: t.pages.docs.title, text: t.pages.docs.text },
-  { href: "/packages", icon: CubeIcon, title: t.pages.packages.title, text: t.pages.packages.text },
+  { href: "/icons", icon: GridFourStrokeIcon, title: t.pages.icons.title, text: t.pages.icons.text(ICONS.length) },
+  { href: "/docs", icon: FileTextStrokeIcon, title: t.pages.docs.title, text: t.pages.docs.text },
+  { href: "/packages", icon: CubeStrokeIcon, title: t.pages.packages.title, text: t.pages.packages.text },
 ];
 
 /** Figma `404`: what happened, two ways on (browse or search) and the popular pages. */
@@ -26,7 +26,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Button size="lg" asChild>
           <NextLink href="/icons">
-            <GridFourIcon aria-hidden="true" />
+            <GridFourStrokeIcon aria-hidden="true" />
             {t.browse}
           </NextLink>
         </Button>

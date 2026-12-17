@@ -6,15 +6,15 @@ npm install @liteds/icons-react
 
 ## Import icons
 
-Each icon comes as three components: `HeartIcon` (Stroke), `HeartSolidIcon` and `HeartTwotoneIcon`. Import only the ones you use.
+Each icon comes as three components: `HeartStrokeIcon`, `HeartSolidIcon` and `HeartTwotoneIcon`. Import only the ones you use.
 
 ```tsx
-import { HeartIcon, StarSolidIcon } from "@liteds/icons-react";
+import { HeartStrokeIcon, StarSolidIcon } from "@liteds/icons-react";
 
 export function LikeButton() {
   return (
     <button aria-label="Like">
-      <HeartIcon size={20} />
+      <HeartStrokeIcon size={20} />
     </button>
   );
 }
@@ -37,10 +37,10 @@ import { HeartIcon, StarIcon } from "@liteds/icons-react/solid";
 Prefer no package? **Copy JSX** on any icon gives you a self-contained component. Paste it into a file, export it, and use it like any other component:
 
 ```tsx
-import { HeartIcon } from "./icons/heart";
+import { HeartStrokeIcon } from "./icons/heart";
 
 <button aria-label="Like">
-  <HeartIcon width={20} height={20} />
+  <HeartStrokeIcon width={20} height={20} />
 </button>
 ```
 

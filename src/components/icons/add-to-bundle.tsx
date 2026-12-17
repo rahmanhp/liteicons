@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon, ShoppingBagIcon } from "@liteds/icons-react";
+import { CheckStrokeIcon, ShoppingBagStrokeIcon } from "@liteds/icons-react";
 import { Button } from "@liteds/react/button";
 import { useToast } from "@/components/toast";
 import { en as copy } from "@/content/en";
@@ -29,7 +29,7 @@ export function AddToBundle({ slug, style, color, className }: { slug: string; s
 
   return (
     <Button variant="secondary" aria-pressed={state === "remove"} onClick={onClick} className={className}>
-      {state === "remove" ? <CheckIcon aria-hidden="true" /> : <ShoppingBagIcon aria-hidden="true" />}
+      {state === "remove" ? <CheckStrokeIcon aria-hidden="true" /> : <ShoppingBagStrokeIcon aria-hidden="true" />}
       {state === "add" ? t.addToBundle : state === "update" ? t.updateInBundle : t.inBundle}
     </Button>
   );

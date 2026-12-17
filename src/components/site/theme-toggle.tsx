@@ -1,6 +1,6 @@
 "use client";
 
-import { MoonIcon, SunIcon } from "@liteds/icons-react";
+import { MoonStrokeIcon, SunStrokeIcon } from "@liteds/icons-react";
 import { iconButtonVariants } from "@liteds/react/icon-button";
 import { useEffect } from "react";
 import { en as copy } from "@/content/en";
@@ -39,8 +39,8 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   return (
     <button type="button" onClick={toggle} className={cn(iconButtonVariants({ variant: "ghost", size: "md" }), "[&_svg]:size-5", className)}>
-      <MoonIcon aria-hidden="true" className="dark:hidden" />
-      <SunIcon aria-hidden="true" className="hidden dark:block" />
+      <MoonStrokeIcon aria-hidden="true" className="dark:hidden" />
+      <SunStrokeIcon aria-hidden="true" className="hidden dark:block" />
       <span className="sr-only dark:hidden">{copy.site.theme.toDark}</span>
       <span className="sr-only hidden dark:inline">{copy.site.theme.toLight}</span>
     </button>

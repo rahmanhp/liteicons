@@ -1,17 +1,17 @@
 import {
-  ArrowRightIcon,
-  BellIcon, BellSolidIcon, BellTwotoneIcon,
-  CameraIcon, CameraSolidIcon, CameraTwotoneIcon,
-  CodeIcon,
-  DownloadIcon,
-  GearIcon, GearSolidIcon, GearTwotoneIcon,
-  GridFourIcon,
-  HeartIcon, HeartSolidIcon, HeartTwotoneIcon,
-  SparkleIcon,
-  StarIcon,
+  ArrowRightStrokeIcon,
+  BellStrokeIcon, BellSolidIcon, BellTwotoneIcon,
+  CameraStrokeIcon, CameraSolidIcon, CameraTwotoneIcon,
+  CodeStrokeIcon,
+  DownloadStrokeIcon,
+  GearStrokeIcon, GearSolidIcon, GearTwotoneIcon,
+  GridFourStrokeIcon,
+  HeartStrokeIcon, HeartSolidIcon, HeartTwotoneIcon,
+  SparkleStrokeIcon,
+  StarStrokeIcon,
   StarSolidIcon,
-  CubeIcon,
-  RocketIcon,
+  CubeStrokeIcon,
+  RocketStrokeIcon,
 } from "@liteds/icons-react";
 import { Badge } from "@liteds/react/badge";
 import NextLink from "next/link";
@@ -31,7 +31,7 @@ const CARD = "flex flex-col gap-3 rounded-xl border border-line bg-surface p-6";
 /** Figma `Section / Styles`: one card per style with a sample row of four icons. */
 export function Styles() {
   const cards = [
-    { title: "Stroke", text: t.styles.stroke, badge: t.styles.default, icons: [HeartIcon, BellIcon, GearIcon, CameraIcon], tone: "text-fg" },
+    { title: "Stroke", text: t.styles.stroke, badge: t.styles.default, icons: [HeartStrokeIcon, BellStrokeIcon, GearStrokeIcon, CameraStrokeIcon], tone: "text-fg" },
     { title: "Solid", text: t.styles.solid, icons: [HeartSolidIcon, BellSolidIcon, GearSolidIcon, CameraSolidIcon], tone: "text-fg" },
     { title: "Twotone", text: t.styles.twotone, icons: [HeartTwotoneIcon, BellTwotoneIcon, GearTwotoneIcon, CameraTwotoneIcon], tone: "text-link" },
   ];
@@ -80,11 +80,11 @@ export function Use() {
   return (
     <HomeSection id="use" eyebrow={t.use.eyebrow} title={t.use.title} lead={t.use.lead}>
       <div className="grid gap-4 lg:grid-cols-3">
-        <UseCard icon={<SparkleIcon />} title={t.use.figma.title} text={t.use.figma.text} link={t.use.figma.link} href={FIGMA_PLUGIN_HREF} external={SITE.figmaPluginLive} />
-        <UseCard icon={<CodeIcon />} title={t.use.react.title} text={t.use.react.text} link={t.use.react.link} href={hrefOf("react")}>
+        <UseCard icon={<SparkleStrokeIcon />} title={t.use.figma.title} text={t.use.figma.text} link={t.use.figma.link} href={FIGMA_PLUGIN_HREF} external={SITE.figmaPluginLive} />
+        <UseCard icon={<CodeStrokeIcon />} title={t.use.react.title} text={t.use.react.text} link={t.use.react.link} href={hrefOf("react")}>
           <Code code="npm install @liteds/icons-react" language="bash" className="mt-2" />
         </UseCard>
-        <UseCard icon={<DownloadIcon />} title={t.use.svg.title} text={t.use.svg.text} link={t.use.svg.link} href={hrefOf("packages", "page")}>
+        <UseCard icon={<DownloadStrokeIcon />} title={t.use.svg.title} text={t.use.svg.text} link={t.use.svg.link} href={hrefOf("packages", "page")}>
           <Code code={`<img src="…/icons/stroke/heart.svg" />`} language="html" className="mt-2" />
         </UseCard>
       </div>
@@ -115,7 +115,7 @@ export function Categories() {
           className="inline-flex h-9 items-center gap-1.5 self-start rounded-md border border-line bg-bg px-3.5 text-small font-medium text-fg transition-colors hover:bg-muted"
         >
           {t.categories.browse}
-          <ArrowRightIcon aria-hidden="true" className="size-4" />
+          <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
         </NextLink>
       </div>
     </HomeSection>
@@ -130,7 +130,7 @@ export function Ecosystem() {
       <div className="grid gap-4 lg:grid-cols-3">
         <div className={CARD}>
           <IconTile className="size-10 border-0 bg-primary text-primary-fg">
-            <CubeIcon />
+            <CubeStrokeIcon />
           </IconTile>
           <h3 className="mt-3 text-h5 font-semibold text-fg">{e.lite.title}</h3>
           <p className="text-small text-fg-muted">{e.lite.text}</p>
@@ -141,7 +141,7 @@ export function Ecosystem() {
         <div className="flex flex-col gap-3 rounded-xl border border-link bg-primary-subtle p-6">
           <div className="flex items-start justify-between">
             <IconTile className="size-10 border-0 bg-primary text-primary-fg">
-              <StarIcon />
+              <StarStrokeIcon />
             </IconTile>
             <Badge size="sm" className="bg-primary text-primary-fg">
               {e.here}
@@ -153,7 +153,7 @@ export function Ecosystem() {
         </div>
         <div className={CARD}>
           <IconTile className="size-10 border-0 bg-primary text-primary-fg">
-            <GridFourIcon />
+            <GridFourStrokeIcon />
           </IconTile>
           <h3 className="mt-3 text-h5 font-semibold text-fg">{e.logos.title}</h3>
           <p className="text-small text-fg-muted">{e.logos.text}</p>
@@ -209,22 +209,22 @@ export function CallToAction() {
       <div className="relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-xl bg-primary px-6 py-16 text-center text-primary-fg md:px-20 md:py-22">
         <div aria-hidden="true" inert className="pointer-events-none absolute inset-0">
           <span className={cn(TILE, "top-4 left-4 size-10 -rotate-12 md:size-14 lg:top-6 lg:left-6 lg:size-16")}>
-            <HeartIcon />
+            <HeartStrokeIcon />
           </span>
           <span className={cn(TILE, "bottom-10 left-1/5 hidden size-12 rotate-8 opacity-70 lg:flex")}>
             <StarSolidIcon />
           </span>
           <span className={cn(TILE, "bottom-4 -left-2 size-10 rotate-14 opacity-70 md:size-14 lg:bottom-14")}>
-            <SparkleIcon />
+            <SparkleStrokeIcon />
           </span>
           <span className={cn(TILE, "top-4 right-4 size-10 rotate-10 md:size-14 lg:top-6 lg:right-12 lg:size-14")}>
-            <BellIcon />
+            <BellStrokeIcon />
           </span>
           <span className={cn(TILE, "right-1/5 bottom-10 hidden size-14 -rotate-8 lg:flex")}>
-            <RocketIcon />
+            <RocketStrokeIcon />
           </span>
           <span className={cn(TILE, "-right-2 -bottom-2 size-10 -rotate-14 opacity-70 md:size-14 lg:top-1/2 lg:bottom-auto")}>
-            <CameraIcon />
+            <CameraStrokeIcon />
           </span>
         </div>
         <h2 id="cta-title" className="relative text-display-cta-mobile text-balance md:text-display-cta-tablet lg:text-display-cta-laptop xl:text-display-cta">
@@ -238,7 +238,7 @@ export function CallToAction() {
           {hrefOf("react") && (
             <NextLink href={hrefOf("react")!} className="inline-flex items-center gap-1.5 rounded-sm text-body font-medium hover:underline">
               {c.install}
-              <ArrowRightIcon aria-hidden="true" className="size-4" />
+              <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
             </NextLink>
           )}
         </div>

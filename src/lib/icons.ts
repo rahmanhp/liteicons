@@ -60,9 +60,9 @@ export function componentName(icon: IconMeta) {
   return `${/^\d/.test(pascal) ? "Icon" : ""}${pascal}Icon`;
 }
 
-const STYLE_SUFFIX: Record<IconStyle, string> = { stroke: "", solid: "Solid", twotone: "Twotone" };
+const STYLE_SUFFIX: Record<IconStyle, string> = { stroke: "Stroke", solid: "Solid", twotone: "Twotone" };
 
-/** The component's name in @liteds/icons-react: HeartIcon (Stroke), HeartSolidIcon, HeartTwotoneIcon. */
+/** The component's name in @liteds/icons-react: HeartStrokeIcon, HeartSolidIcon, HeartTwotoneIcon. */
 export function reactName(icon: IconMeta, style: IconStyle) {
   return componentName(icon).replace(/Icon$/, `${STYLE_SUFFIX[style]}Icon`);
 }
@@ -73,7 +73,7 @@ export function reactUsage(icon: IconMeta, style: IconStyle, size = 24) {
   return `import { ${name} } from "@liteds/icons-react";\n\n<${name} size={${size}} />`;
 }
 
-/** The icon's data export in @liteds/icons: heartIcon (Stroke), heartSolidIcon, heartTwotoneIcon. */
+/** The icon's data export in @liteds/icons: heartStrokeIcon, heartSolidIcon, heartTwotoneIcon. */
 export function dataName(icon: IconMeta, style: IconStyle) {
   const camel = icon.slug.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
   return `${/^\d/.test(camel) ? "icon" : ""}${camel}${STYLE_SUFFIX[style]}Icon`;
@@ -107,14 +107,14 @@ export function toDataUri(svg: string) {
   return `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, "%27").replace(/"/g, "%22")}")`;
 }
 
-export function toJsx(icon: IconMeta, body: string, { size = 24, color = "currentColor" } = {}) {
+export function toJsx(icon: IconMeta, body: string, { size = 24, color = "currentColor", style = "stroke" as IconStyle } = {}) {
   const jsxBody = body
     .replace(/fill-rule=/g, "fillRule=")
     .replace(/clip-rule=/g, "clipRule=")
     .replace(/><\//g, ">\n      </")
     .replace(/(<(?:path|g|mask|rect|defs)\b)/g, "\n      $1")
     .trim();
-  return `export function ${componentName(icon)}(props) {
+  return `export function ${reactName(icon, style)}(props) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

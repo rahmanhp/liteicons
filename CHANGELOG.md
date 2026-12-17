@@ -22,7 +22,8 @@ The first release of Lite Icons as part of the Lite Design System.
 - Docs in twelve pages with a sidebar, search (⌘K or Ctrl+K) over icons and pages, Packages, License, Terms,
   Privacy and this Changelog.
 - npm packages `@liteds/icons`, `@liteds/icons-react`, `-vue`, `-svelte`, `-astro`, `-react-native` and
-  `-angular`, with the same icon names and props. `@liteds/icons` also ships every icon as an SVG file, so the CDN
+  `-angular`, with the same icon names and props. Every name says its style, as in Figma: `HeartStrokeIcon`,
+  `HeartSolidIcon`, `HeartTwotoneIcon` (and `heartStrokeIcon` … in `@liteds/icons`). `@liteds/icons` also ships every icon as an SVG file, so the CDN
   link `cdn.jsdelivr.net/npm/@liteds/icons/stroke/heart.svg` works.
 - The Lite Icons plugin for Figma and the Figma Community file with every icon as a component.
 

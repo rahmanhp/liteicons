@@ -40,7 +40,7 @@ test.describe("icon browser", () => {
     const panel = page.getByRole("complementary", { name: "Arrow Right details" });
     await expect(panel).toBeVisible();
     await expect(page).toHaveURL(/icon=arrow-right/);
-    await expect(panel.getByText('import { ArrowRightIcon } from "@liteds/icons-react";')).toBeVisible();
+    await expect(panel.getByText('import { ArrowRightStrokeIcon } from "@liteds/icons-react";')).toBeVisible();
     await panel.getByRole("radio", { name: "Data URI" }).click();
     await expect(panel.getByText(/data:image\/svg\+xml/)).toBeVisible();
 

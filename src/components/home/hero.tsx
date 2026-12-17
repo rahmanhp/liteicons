@@ -1,17 +1,17 @@
 import {
-  ArrowRightIcon,
-  BellIcon, BellSolidIcon, BellTwotoneIcon,
-  CalendarIcon, CalendarSolidIcon, CalendarTwotoneIcon,
-  CameraIcon, CameraSolidIcon, CameraTwotoneIcon,
-  ChatCircleIcon, ChatCircleSolidIcon, ChatCircleTwotoneIcon,
-  CloudIcon, CloudSolidIcon, CloudTwotoneIcon,
-  CodeIcon, CodeSolidIcon, CodeTwotoneIcon,
-  CubeIcon, CubeSolidIcon, CubeTwotoneIcon,
-  GearIcon, GearSolidIcon, GearTwotoneIcon,
-  HeartIcon, HeartSolidIcon, HeartTwotoneIcon,
-  HomeIcon, HomeSolidIcon, HomeTwotoneIcon,
-  LockIcon, LockSolidIcon, LockTwotoneIcon,
-  StarIcon, StarSolidIcon, StarTwotoneIcon,
+  ArrowRightStrokeIcon,
+  BellStrokeIcon, BellSolidIcon, BellTwotoneIcon,
+  CalendarStrokeIcon, CalendarSolidIcon, CalendarTwotoneIcon,
+  CameraStrokeIcon, CameraSolidIcon, CameraTwotoneIcon,
+  ChatCircleStrokeIcon, ChatCircleSolidIcon, ChatCircleTwotoneIcon,
+  CloudStrokeIcon, CloudSolidIcon, CloudTwotoneIcon,
+  CodeStrokeIcon, CodeSolidIcon, CodeTwotoneIcon,
+  CubeStrokeIcon, CubeSolidIcon, CubeTwotoneIcon,
+  GearStrokeIcon, GearSolidIcon, GearTwotoneIcon,
+  HeartStrokeIcon, HeartSolidIcon, HeartTwotoneIcon,
+  HomeStrokeIcon, HomeSolidIcon, HomeTwotoneIcon,
+  LockStrokeIcon, LockSolidIcon, LockTwotoneIcon,
+  StarStrokeIcon, StarSolidIcon, StarTwotoneIcon,
 } from "@liteds/icons-react";
 import { Button } from "@liteds/react/button";
 import NextLink from "next/link";
@@ -29,7 +29,7 @@ type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
 /** The sample row of the hero card, one component per style (Figma `Hero / Styles`). */
 export const SAMPLE: Record<(typeof STYLES)[number], Icon[]> = {
-  stroke: [HeartIcon, StarIcon, BellIcon, HomeIcon, GearIcon, CameraIcon, ChatCircleIcon, CalendarIcon, CloudIcon, LockIcon, CodeIcon, CubeIcon],
+  stroke: [HeartStrokeIcon, StarStrokeIcon, BellStrokeIcon, HomeStrokeIcon, GearStrokeIcon, CameraStrokeIcon, ChatCircleStrokeIcon, CalendarStrokeIcon, CloudStrokeIcon, LockStrokeIcon, CodeStrokeIcon, CubeStrokeIcon],
   solid: [HeartSolidIcon, StarSolidIcon, BellSolidIcon, HomeSolidIcon, GearSolidIcon, CameraSolidIcon, ChatCircleSolidIcon, CalendarSolidIcon, CloudSolidIcon, LockSolidIcon, CodeSolidIcon, CubeSolidIcon],
   twotone: [HeartTwotoneIcon, StarTwotoneIcon, BellTwotoneIcon, HomeTwotoneIcon, GearTwotoneIcon, CameraTwotoneIcon, ChatCircleTwotoneIcon, CalendarTwotoneIcon, CloudTwotoneIcon, LockTwotoneIcon, CodeTwotoneIcon, CubeTwotoneIcon],
 };
@@ -58,7 +58,7 @@ export function Hero() {
         >
           <span className="rounded-full bg-primary-subtle px-2.5 py-0.5 text-caption font-medium text-link">{t.badge.label}</span>
           {t.badge.text}
-          <ArrowRightIcon aria-hidden="true" className="size-4 text-fg-muted" />
+          <ArrowRightStrokeIcon aria-hidden="true" className="size-4 text-fg-muted" />
           <span className="sr-only"> {copy.newTab}</span>
         </a>
 
@@ -76,7 +76,7 @@ export function Hero() {
             <Button asChild size="lg">
               <NextLink href="/icons">
                 {t.browse}
-                <ArrowRightIcon aria-hidden="true" />
+                <ArrowRightStrokeIcon aria-hidden="true" />
               </NextLink>
             </Button>
             {hrefOf("") && (

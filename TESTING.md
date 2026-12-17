@@ -31,6 +31,18 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
   unique mask ids, require(), types and tree-shaking.
 - **`release.test.ts`**: the release date format ("1 Dec 2026").
 
+### Component tests — `tests/unit/components`
+
+React components rendered in jsdom with Testing Library, as in Lite (`// @vitest-environment jsdom` per file;
+`vitest.setup.ts` adds jest-dom matchers and the jsdom shims Radix needs, and clears the DOM and LocalStorage
+after each test). `helpers.tsx` renders inside the Toaster and reads an icon's SVG body.
+
+- **`controls.test.tsx`**: `ColorField` (Auto, lower-case hex, reset) and `AddToBundle` (add, update the color,
+  remove, a toast for each, one entry per style).
+- **`dialogs.test.tsx`**: `BundleDialog` (empty state, list, remove, clear only after confirming) and `IconPanel`
+  (bottom sheet with the name and `HeartStrokeIcon` code, style switch, Copy SVG in the picked size and color,
+  close).
+
 ## End-to-end tests — `tests/e2e`
 
 Playwright starts the production server (`npm run start`), so build first:

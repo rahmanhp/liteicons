@@ -2,10 +2,10 @@
  * Builds the npm packages from icons/ (the framework packages are in build-frameworks.ts):
  *
  *   @liteds/icons (packages/icons/dist)            plain JavaScript, any framework
- *     heartIcon (Stroke), heartSolidIcon, heartTwotoneIcon … SVG data, plus toSvg() and createSvgElement()
+ *     heartStrokeIcon, heartSolidIcon, heartTwotoneIcon … SVG data, plus toSvg() and createSvgElement()
  *     @liteds/icons/stroke | /solid | /twotone             one style per entry, same names (heartIcon …)
  *   @liteds/icons-react (packages/icons-react/dist) React components
- *     HeartIcon (Stroke), HeartSolidIcon, HeartTwotoneIcon …, createIcon
+ *     HeartStrokeIcon, HeartSolidIcon, HeartTwotoneIcon …, createIcon
  *     @liteds/icons-react/stroke | /solid | /twotone
  *
  * Both also ship icons.json (name, slug, category, tags, export names). Every module is generated as ESM (.js)
@@ -55,7 +55,7 @@ export function componentBase(slug: string) {
   return /^\d/.test(pascal) ? `Icon${pascal}` : pascal;
 }
 
-const SUFFIX: Record<Style, string> = { stroke: "", solid: "Solid", twotone: "Twotone" };
+const SUFFIX: Record<Style, string> = { stroke: "Stroke", solid: "Solid", twotone: "Twotone" };
 
 const CREATE_ICON_ESM = `import { createElement, forwardRef, useId } from "react";
 
@@ -184,12 +184,12 @@ export function buildReact(outDir = path.join(root, "packages/icons-react/dist")
       slug: icon.slug,
       category: icon.category,
       tags: tags[icon.slug] ?? [],
-      components: { stroke: `${base}Icon`, solid: `${base}SolidIcon`, twotone: `${base}TwotoneIcon` },
+      components: { stroke: `${base}StrokeIcon`, solid: `${base}SolidIcon`, twotone: `${base}TwotoneIcon` },
     };
   });
   fs.writeFileSync(path.join(outDir, "icons.json"), JSON.stringify(meta));
 
-  // Root entry: Stroke as XIcon, the others as XSolidIcon / XTwotoneIcon.
+  // Root entry: every style says its name (XStrokeIcon, XSolidIcon, XTwotoneIcon).
   const esmIndex = ['export { createIcon } from "./create-icon.js";'];
   const cjsIndex = ['"use strict";', 'exports.createIcon = require("./create-icon.cjs").createIcon;'];
   const dtsIndex = ['export { createIcon } from "./create-icon.js";', 'export type { LiteIcon, LiteIconProps, IconNode } from "./create-icon.js";'];
@@ -310,7 +310,7 @@ export function buildCore(outDir = path.join(root, "packages/icons/dist")) {
       slug: icon.slug,
       category: icon.category,
       tags: tags[icon.slug] ?? [],
-      exports: { stroke: `${base}Icon`, solid: `${base}SolidIcon`, twotone: `${base}TwotoneIcon` },
+      exports: { stroke: `${base}StrokeIcon`, solid: `${base}SolidIcon`, twotone: `${base}TwotoneIcon` },
     };
   });
   fs.writeFileSync(path.join(outDir, "icons.json"), JSON.stringify(meta));

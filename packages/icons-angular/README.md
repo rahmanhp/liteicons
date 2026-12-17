@@ -13,26 +13,27 @@ A standalone `<lite-icon>` component plus the icon data. Import only the icons y
 
 ```ts
 import { Component } from "@angular/core";
-import { LiteIconComponent, heartIcon, heartSolidIcon } from "@liteds/icons-angular";
+import { LiteIconComponent, heartStrokeIcon, heartSolidIcon } from "@liteds/icons-angular";
 
 @Component({
   selector: "app-like",
   standalone: true,
   imports: [LiteIconComponent],
   template: `
-    <button aria-label="Like"><lite-icon [icon]="heartIcon" /></button>
+    <button aria-label="Like"><lite-icon [icon]="heartStrokeIcon" /></button>
     <lite-icon [icon]="heartSolidIcon" [size]="20" color="#e11d48" title="Liked" />
   `,
 })
 export class LikeComponent {
-  heartIcon = heartIcon;
+  heartStrokeIcon = heartStrokeIcon;
   heartSolidIcon = heartSolidIcon;
 }
 ```
 
-Each icon has three data exports: `xIcon` (Stroke), `xSolidIcon` and `xTwotoneIcon`, the same names as the
-[`@liteds/icons`](https://www.npmjs.com/package/@liteds/icons) package (`/icons/arrow-right` → `arrowRightIcon`). Every
-style is also its own entry with the same names (`@liteds/icons-angular/solid` exports `heartIcon` as the Solid heart).
+Each icon has three data exports: `xStrokeIcon`, `xSolidIcon` and `xTwotoneIcon`, the same names as the
+[`@liteds/icons`](https://www.npmjs.com/package/@liteds/icons) package (`/icons/arrow-right` → `arrowRightStrokeIcon`).
+Every style is also its own entry, with names that drop the style (`@liteds/icons-angular/solid` exports `heartIcon`
+as the Solid heart).
 
 Needs Angular 16 or later. The component is published partially compiled, so the Angular CLI links it for your
 version. It renders on the server (Angular SSR) too.
@@ -41,7 +42,7 @@ version. It renders on the server (Angular SSR) too.
 
 | Input   | Default          | Notes                                                              |
 | ------- | ---------------- | ------------------------------------------------------------------ |
-| `icon`  | required         | Icon data, e.g. `heartIcon`.                                        |
+| `icon`  | required         | Icon data, e.g. `heartStrokeIcon`.                                  |
 | `size`  | `24`             | Width and height (number or CSS length).                            |
 | `color` | `"currentColor"` | Follows the surrounding text color by default.                      |
 | `title` | —                | Accessible name. Without it the icon is decorative (`aria-hidden`). |

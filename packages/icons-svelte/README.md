@@ -11,16 +11,16 @@ npm install @liteds/icons-svelte
 
 ```svelte
 <script>
-  import { HeartIcon, HeartSolidIcon } from "@liteds/icons-svelte";
+  import { HeartStrokeIcon, HeartSolidIcon } from "@liteds/icons-svelte";
 </script>
 
-<button aria-label="Like"><HeartIcon /></button>
+<button aria-label="Like"><HeartStrokeIcon /></button>
 <HeartSolidIcon size={20} color="#e11d48" title="Liked" class="shrink-0" />
 ```
 
-Each icon has three components: `XIcon` (Stroke), `XSolidIcon` and `XTwotoneIcon`. Names come from the icon page
-on the website, for example `/icons/arrow-right` → `ArrowRightIcon`. Every style is also its own entry with the same
-names (`@liteds/icons-svelte/solid` exports `HeartIcon` as the Solid heart).
+Each icon has three components: `XStrokeIcon`, `XSolidIcon` and `XTwotoneIcon`. Names come from the icon page
+on the website, for example `/icons/arrow-right` → `ArrowRightStrokeIcon`. Every style is also its own entry, with names
+that drop the style (`@liteds/icons-svelte/solid` exports `HeartIcon` as the Solid heart).
 
 Works with Svelte 4 and 5 and SvelteKit server rendering. Only the icons you import end up in your bundle.
 

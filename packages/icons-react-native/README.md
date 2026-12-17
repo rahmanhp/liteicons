@@ -16,16 +16,16 @@ npx expo install react-native-svg   # or: npm install react-native-svg
 ```
 
 ```jsx
-import { HeartIcon, HeartSolidIcon } from "@liteds/icons-react-native";
+import { HeartStrokeIcon, HeartSolidIcon } from "@liteds/icons-react-native";
 
 export function Like({ liked }) {
-  return liked ? <HeartSolidIcon color="#e11d48" title="Liked" /> : <HeartIcon size={28} />;
+  return liked ? <HeartSolidIcon color="#e11d48" title="Liked" /> : <HeartStrokeIcon size={28} />;
 }
 ```
 
-Each icon has three components: `XIcon` (Stroke), `XSolidIcon` and `XTwotoneIcon`. Names come from the icon page
-on the website, for example `/icons/arrow-right` → `ArrowRightIcon`. Every style is also its own entry with the same
-names (`@liteds/icons-react-native/solid` exports `HeartIcon` as the Solid heart).
+Each icon has three components: `XStrokeIcon`, `XSolidIcon` and `XTwotoneIcon`. Names come from the icon page
+on the website, for example `/icons/arrow-right` → `ArrowRightStrokeIcon`. Every style is also its own entry, with names
+that drop the style (`@liteds/icons-react-native/solid` exports `HeartIcon` as the Solid heart).
 
 Only the icons you import end up in your bundle. Use a string color: `currentColor` has no text color to follow in React Native, so set `color` explicitly.
 

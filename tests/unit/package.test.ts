@@ -38,12 +38,12 @@ describe("npm package @liteds/icons-react", () => {
     expect(names).toHaveLength(1253 * 3);
     expect(new Set(names).size).toBe(names.length);
     expect(typeof esm.createIcon).toBe("function");
-    for (const n of ["HeartIcon", "HeartSolidIcon", "HeartTwotoneIcon", "ArrowRightIcon"]) expect(esm[n]).toBeDefined();
+    for (const n of ["HeartStrokeIcon", "HeartSolidIcon", "HeartTwotoneIcon", "ArrowRightStrokeIcon"]) expect(esm[n]).toBeDefined();
   });
 
   it("renders exactly the website's artwork", () => {
     for (const [name, style] of [
-      ["HeartIcon", "stroke"],
+      ["HeartStrokeIcon", "stroke"],
       ["HeartSolidIcon", "solid"],
       ["HeartTwotoneIcon", "twotone"],
     ] as const) {
@@ -53,11 +53,11 @@ describe("npm package @liteds/icons-react", () => {
   });
 
   it("is decorative by default, accessible with a title, and sizes and colors", () => {
-    const plain = render("HeartIcon");
+    const plain = render("HeartStrokeIcon");
     expect(plain).toContain('aria-hidden="true"');
     expect(plain).toContain('width="24"');
     expect(plain).toContain('fill="currentColor"');
-    const titled = render("HeartIcon", { title: "Like", size: 32, color: "#e11d48", className: "x" });
+    const titled = render("HeartStrokeIcon", { title: "Like", size: 32, color: "#e11d48", className: "x" });
     expect(titled).toContain('role="img"');
     expect(titled).toContain("<title>Like</title>");
     expect(titled).not.toContain("aria-hidden");
@@ -86,14 +86,14 @@ describe("npm package @liteds/icons-react", () => {
     const file = path.join(pkg, "usage.tsx");
     fs.writeFileSync(
       file,
-      `import { HeartIcon, HeartSolidIcon, type LiteIconProps } from "./dist/index.js";
+      `import { HeartStrokeIcon, HeartSolidIcon, type LiteIconProps } from "./dist/index.js";
 import { HeartIcon as Solid } from "./dist/solid.js";
 const p: LiteIconProps = { size: 20, title: "Like" };
-export const a = <HeartIcon {...p} className="x" onClick={() => {}} />;
+export const a = <HeartStrokeIcon {...p} className="x" onClick={() => {}} />;
 export const b = <HeartSolidIcon color="#000" />;
 export const c = <Solid size="1em" />;
 // @ts-expect-error unknown prop
-export const d = <HeartIcon notAProp />;
+export const d = <HeartStrokeIcon notAProp />;
 `,
     );
     const program = ts.createProgram([file], {
@@ -116,7 +116,7 @@ describe("npm package tree-shaking", () => {
   it("bundles only the icons you import", async () => {
     const { build } = await import("esbuild");
     const entry = path.join(pkg, "entry.js");
-    fs.writeFileSync(entry, 'import { HeartIcon, StarSolidIcon } from "./dist/index.js";\nexport { HeartIcon, StarSolidIcon };\n');
+    fs.writeFileSync(entry, 'import { HeartStrokeIcon, StarSolidIcon } from "./dist/index.js";\nexport { HeartStrokeIcon, StarSolidIcon };\n');
     const out = await build({ entryPoints: [entry], bundle: true, write: false, format: "esm", minify: true, external: ["react"] });
     const code = out.outputFiles[0].text;
     expect(code.length).toBeLessThan(8_000); // the whole library is about 4.7 MB of source
@@ -138,14 +138,14 @@ describe("npm package @liteds/icons (core)", () => {
   it("names icons safely for JavaScript", () => {
     expect(coreName("arrow-right")).toBe("arrowRight");
     expect(coreName("3d-box")).toBe("icon3dBox");
-    expect(core.newIcon).toBeDefined(); // "new" is a reserved word; the suffix keeps it usable
+    expect(core.newStrokeIcon).toBeDefined(); // "new" is a reserved word; the suffix keeps it usable
     const names = Object.keys(core).filter((k) => k.endsWith("Icon"));
     expect(names).toHaveLength(1253 * 3);
   });
 
   it("turns icon data into the website's SVG", () => {
     for (const [name, style] of [
-      ["heartIcon", "stroke"],
+      ["heartStrokeIcon", "stroke"],
       ["heartSolidIcon", "solid"],
       ["heartTwotoneIcon", "twotone"],
     ] as const) {
@@ -155,11 +155,11 @@ describe("npm package @liteds/icons (core)", () => {
   });
 
   it("handles size, color, title, class and escaping", () => {
-    const plain = core.toSvg(core.heartIcon);
+    const plain = core.toSvg(core.heartStrokeIcon);
     expect(plain).toContain('width="24"');
     expect(plain).toContain('fill="currentColor"');
     expect(plain).toContain('aria-hidden="true"');
-    const titled = core.toSvg(core.heartIcon, { size: 32, color: "#e11d48", title: 'Say "hi" <3', className: "a b" });
+    const titled = core.toSvg(core.heartStrokeIcon, { size: 32, color: "#e11d48", title: 'Say "hi" <3', className: "a b" });
     expect(titled).toContain('role="img"');
     expect(titled).toContain("<title>Say &quot;hi&quot; &lt;3</title>");
     expect(titled).toContain('class="a b"');
@@ -179,12 +179,12 @@ describe("npm package @liteds/icons (core)", () => {
     const file = path.join(corePkg, "usage.ts");
     fs.writeFileSync(
       file,
-      `import { heartIcon, toSvg, createSvgElement, type ToSvgOptions } from "./dist/index.js";
+      `import { heartStrokeIcon, toSvg, createSvgElement, type ToSvgOptions } from "./dist/index.js";
 const o: ToSvgOptions = { size: 20, title: "Like" };
-export const s: string = toSvg(heartIcon, o);
-export const make = () => createSvgElement(heartIcon).setAttribute("data-x", "1");
+export const s: string = toSvg(heartStrokeIcon, o);
+export const make = () => createSvgElement(heartStrokeIcon).setAttribute("data-x", "1");
 // @ts-expect-error wrong option
-toSvg(heartIcon, { sizes: 2 });
+toSvg(heartStrokeIcon, { sizes: 2 });
 `,
     );
     const program = ts.createProgram([file], {
@@ -203,7 +203,7 @@ toSvg(heartIcon, { sizes: 2 });
   it("bundles only the icons you import", async () => {
     const { build } = await import("esbuild");
     const entry = path.join(corePkg, "entry.js");
-    fs.writeFileSync(entry, 'export { heartIcon, toSvg } from "./dist/index.js";\n');
+    fs.writeFileSync(entry, 'export { heartStrokeIcon, toSvg } from "./dist/index.js";\n');
     const out = await build({ entryPoints: [entry], bundle: true, write: false, format: "esm", minify: true });
     expect(out.outputFiles[0].text.length).toBeLessThan(4_000);
   });

@@ -10,21 +10,21 @@ npm install @liteds/icons-react
 ## Usage
 
 ```jsx
-import { HeartIcon, HeartSolidIcon, HeartTwotoneIcon } from "@liteds/icons-react";
+import { HeartStrokeIcon, HeartSolidIcon, HeartTwotoneIcon } from "@liteds/icons-react";
 
 export function LikeButton() {
   return (
     <button aria-label="Like">
-      <HeartIcon />
+      <HeartStrokeIcon />
     </button>
   );
 }
 ```
 
-Each icon has three components: `XIcon` (Stroke), `XSolidIcon` and `XTwotoneIcon`. Names come from the icon page
-on the website, for example `/icons/arrow-right` → `ArrowRightIcon`.
+Each icon has three components: `XStrokeIcon`, `XSolidIcon` and `XTwotoneIcon`. Names come from the icon page
+on the website, for example `/icons/arrow-right` → `ArrowRightStrokeIcon`.
 
-Prefer one style per import path? Every style is also its own entry, with the same names:
+Prefer one style per import path? Every style is also its own entry, with names that drop the style:
 
 ```jsx
 import { HeartIcon } from "@liteds/icons-react/solid";

@@ -11,21 +11,21 @@ npm install @liteds/icons
 
 ## Usage
 
-Every icon is exported as SVG data: `heartIcon` (Stroke), `heartSolidIcon` and `heartTwotoneIcon`. Turn it into
+Every icon is exported as SVG data: `heartStrokeIcon`, `heartSolidIcon` and `heartTwotoneIcon`. Turn it into
 markup with `toSvg`, or into a DOM element with `createSvgElement`.
 
 ```js
-import { heartIcon, starSolidIcon, toSvg, createSvgElement } from "@liteds/icons";
+import { heartStrokeIcon, starSolidIcon, toSvg, createSvgElement } from "@liteds/icons";
 
 // A string of SVG markup
-button.innerHTML = toSvg(heartIcon, { size: 20, title: "Like" });
+button.innerHTML = toSvg(heartStrokeIcon, { size: 20, title: "Like" });
 
 // A DOM element
 document.body.append(createSvgElement(starSolidIcon, { color: "#f59e0b" }));
 ```
 
-Names come from the icon page on the website: `/icons/arrow-right` → `arrowRightIcon`. Each style is also its own
-entry with the same names:
+Names come from the icon page on the website: `/icons/arrow-right` → `arrowRightStrokeIcon`. Each style is also its own
+entry, with names that drop the style:
 
 ```js
 import { heartIcon } from "@liteds/icons/solid";

@@ -56,7 +56,7 @@ describe("npm package @liteds/icons-vue", () => {
       ["HeartSolidIcon", { size: 32, color: "red", title: "Like", class: "x" }],
       ["HearingAidSolidIcon", {}],
       ["HearingAidSolidIcon", {}],
-      ["HeartIcon", {}],
+      ["HeartStrokeIcon", {}],
     ]);
     expect(html).toContain('width="32"');
     expect(html).toContain('fill="red"');
@@ -72,14 +72,14 @@ describe("npm package @liteds/icons-vue", () => {
 
   it("works with require() and TypeScript", () => {
     const req = createRequire(path.join(dist, "x.cjs"));
-    expect(typeof req("./index.cjs").HeartIcon).toBe("object");
+    expect(typeof req("./index.cjs").HeartStrokeIcon).toBe("object");
     expect(typeof req("./solid.cjs").HeartIcon).toBe("object");
     const errors = typecheck(
       path.join(pkg, "usage.ts"),
-      `import { HeartIcon, HeartSolidIcon, type LiteIconProps } from "./dist/index.js";
+      `import { HeartStrokeIcon, HeartSolidIcon, type LiteIconProps } from "./dist/index.js";
 import { h } from "vue";
 const p: LiteIconProps = { size: 20, title: "Like" };
-export const a = h(HeartIcon, p);
+export const a = h(HeartStrokeIcon, p);
 export const b = h(HeartSolidIcon, { color: "#000" });
 // @ts-expect-error wrong prop type
 export const c: LiteIconProps = { size: true };
@@ -130,14 +130,14 @@ ${tags.map((t) => `const ${t} = make("${t === "ClipPath" ? "clipPath" : t.toLowe
 
   it("works with require() and TypeScript", () => {
     const req = createRequire(path.join(dist, "x.cjs"));
-    expect(typeof req("./index.cjs").HeartIcon).toBe("object");
+    expect(typeof req("./index.cjs").HeartStrokeIcon).toBe("object");
     const errors = typecheck(
       path.join(pkg, "usage.tsx"),
-      `import { HeartIcon, type LiteIconProps } from "./dist/index.js";
+      `import { HeartStrokeIcon, type LiteIconProps } from "./dist/index.js";
 const p: LiteIconProps = { size: 20, title: "Like", testID: "x" };
-export const a = <HeartIcon {...p} />;
+export const a = <HeartStrokeIcon {...p} />;
 // @ts-expect-error unknown prop
-export const b = <HeartIcon notAProp />;
+export const b = <HeartStrokeIcon notAProp />;
 `,
       { jsx: ts.JsxEmit.ReactJSX, typeRoots: [path.join(root, "node_modules/@types")], types: ["react"] },
     );
@@ -192,9 +192,9 @@ describe("npm package @liteds/icons-svelte", () => {
   it("type-checks", () => {
     const errors = typecheck(
       path.join(pkg, "usage.ts"),
-      `import { HeartIcon, HeartSolidIcon, Icon, type LiteIconProps } from "./dist/index.js";
+      `import { HeartStrokeIcon, HeartSolidIcon, Icon, type LiteIconProps } from "./dist/index.js";
 const p: LiteIconProps = { size: 20, title: "Like" };
-export const all = [HeartIcon, HeartSolidIcon, Icon, p];
+export const all = [HeartStrokeIcon, HeartSolidIcon, Icon, p];
 `,
     );
     expect(errors).toEqual([]);
@@ -223,9 +223,9 @@ describe("npm package @liteds/icons-astro", () => {
   it("type-checks", () => {
     const errors = typecheck(
       path.join(pkg, "usage.ts"),
-      `import { HeartIcon, HeartTwotoneIcon, type LiteIconProps } from "./dist/index.js";
+      `import { HeartStrokeIcon, HeartTwotoneIcon, type LiteIconProps } from "./dist/index.js";
 const p: LiteIconProps = { size: 20, title: "Like" };
-export const all = [HeartIcon, HeartTwotoneIcon, p];
+export const all = [HeartStrokeIcon, HeartTwotoneIcon, p];
 `,
     );
     expect(errors).toEqual([]);
@@ -248,7 +248,7 @@ describe("npm package @liteds/icons-angular", () => {
     expect(js).toContain("ɵɵngDeclareComponent");
     expect(js).toContain('selector: "lite-icon"');
     expect(js).toContain("isStandalone: true");
-    // The data names follow the core package (heartIcon …); the "Create" icon is createIcon here.
+    // The data names follow the core package (heartStrokeIcon …); the "Create" icon is createIcon here.
     expect(Object.keys(mod).filter((k) => k !== "LiteIconComponent")).toHaveLength(N);
     expect(mod.heartSolidIcon).toContain("<path");
   });
@@ -280,9 +280,9 @@ describe("npm package @liteds/icons-angular", () => {
   it("type-checks", () => {
     const errors = typecheck(
       path.join(pkg, "usage.ts"),
-      `import { LiteIconComponent, heartIcon, heartSolidIcon } from "./dist/index.js";
+      `import { LiteIconComponent, heartStrokeIcon, heartSolidIcon } from "./dist/index.js";
 import { heartIcon as twotone } from "./dist/twotone.js";
-export const all: [unknown, string, string, string] = [LiteIconComponent, heartIcon, heartSolidIcon, twotone];
+export const all: [unknown, string, string, string] = [LiteIconComponent, heartStrokeIcon, heartSolidIcon, twotone];
 `,
       { experimentalDecorators: true },
     );

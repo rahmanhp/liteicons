@@ -18,7 +18,7 @@ import { componentBase, coreName, parseBody } from "./build-package";
 const root = path.resolve(__dirname, "..");
 const STYLES = ["stroke", "solid", "twotone"] as const;
 type Style = (typeof STYLES)[number];
-const SUFFIX: Record<Style, string> = { stroke: "", solid: "Solid", twotone: "Twotone" };
+const SUFFIX: Record<Style, string> = { stroke: "Stroke", solid: "Solid", twotone: "Twotone" };
 const LABEL: Record<Style, string> = { stroke: "Stroke", solid: "Solid", twotone: "Twotone" };
 type Meta = { name: string; slug: string; category: string };
 
@@ -53,7 +53,7 @@ function writeMeta(outDir: string, names: (slug: string) => Record<Style, string
 
 const componentNames = (slug: string) => {
   const base = componentBase(slug);
-  return { stroke: `${base}Icon`, solid: `${base}SolidIcon`, twotone: `${base}TwotoneIcon` };
+  return { stroke: `${base}StrokeIcon`, solid: `${base}SolidIcon`, twotone: `${base}TwotoneIcon` };
 };
 
 /** Root index lines re-exporting each style's names with the style suffix. */
@@ -558,7 +558,7 @@ export function buildAngular(outDir = path.join(root, "packages/icons-angular/di
   write(path.join(outDir, "index.d.ts"), index.join("\n") + "\n");
   writeMeta(outDir, (slug) => {
     const base = coreName(slug);
-    return { stroke: `${base}Icon`, solid: `${base}SolidIcon`, twotone: `${base}TwotoneIcon` };
+    return { stroke: `${base}StrokeIcon`, solid: `${base}SolidIcon`, twotone: `${base}TwotoneIcon` };
   });
   return { icons: manifest.length, exports: manifest.length * 3 };
 }

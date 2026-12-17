@@ -3,12 +3,14 @@ import NextLink from "next/link";
 import { en as copy } from "@/content/en";
 import { getHeadings } from "@/lib/docs";
 import { DOC_ENTRIES, OWN_DOCS, PAGE_ENTRIES, getSidebar } from "@/lib/nav";
+import { formatReleaseDate } from "@/lib/release";
 import { FIGMA_PLUGIN_HREF, SITE } from "@/lib/site";
 import { MainNav } from "./main-nav";
 import { SiteLogo } from "./site-logo";
 import { SiteMenu } from "./site-menu";
 import { SiteSearch, type SearchPage } from "./site-search";
 import { ThemeToggle } from "./theme-toggle";
+import { VersionBadge } from "./version-badge";
 
 const t = copy.site;
 
@@ -38,9 +40,9 @@ function searchPages(): SearchPage[] {
 }
 
 /**
- * Figma `Site / Header`: a 64px sticky bar on `material/bar` with the bar blur and a `line` bottom border. Above 1024px:
- * the logo, the section links (the current one Semibold), search, theme and the Figma plugin button. Up to 1024px the
- * links move into the menu drawer.
+ * Figma `Site / Header`: a 64px sticky bar on `material/bar` with the bar blur and a `line` bottom border. The logo
+ * and its version chip show on every width. Above 1024px the bar also has the section links (the current one
+ * Semibold), search, theme and the Figma plugin button; up to 1024px the links move into the menu drawer.
  */
 export function SiteHeader() {
   const changelog = DOC_ENTRIES.find((entry) => entry.page.href === "/changelog");
@@ -63,9 +65,12 @@ export function SiteHeader() {
         {t.skip}
       </a>
       <div className="flex h-full items-center gap-10 px-4 md:px-8">
-        <NextLink href="/" className="inline-flex shrink-0 rounded-sm">
-          <SiteLogo />
-        </NextLink>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <NextLink href="/" className="inline-flex rounded-sm">
+            <SiteLogo />
+          </NextLink>
+          <VersionBadge version={SITE.version} updated={formatReleaseDate(SITE.releaseDate)} isoDate={SITE.releaseDate} />
+        </div>
         <MainNav links={LINKS} label={t.mainNav} />
         <div className="ml-auto flex items-center gap-2">
           <SiteSearch pages={searchPages()} />

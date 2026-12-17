@@ -43,13 +43,19 @@ export function Hero() {
     { value: "24px", label: t.stats.grid },
   ];
   return (
-    <div className="relative overflow-hidden">
-      {/* Figma `Hero glow`: soft primary light on the right of the hero. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[64rem] bg-[radial-gradient(30%_30%_at_95%_40%,var(--color-primary),transparent),radial-gradient(45%_40%_at_90%_35%,var(--color-primary-subtle),transparent)] opacity-90"
-      />
-      <div className={cn(GUTTER, "relative flex flex-col gap-10 pt-16 lg:pt-22")}>
+    <div className="relative overflow-hidden border-b border-line">
+      {/*
+        Figma `Hero glow`: three blurred circles (layer blur 220 → CSS blur 110px). Their sizes stay fixed while their
+        left edges sit at the same share of the width on every breakpoint. Light ends in a fade to the page; the hero
+        ends on a `line` border like the Figma sections.
+      */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute top-[-453px] left-[48.6%] size-[1100px] rounded-full bg-primary-subtle blur-[110px]" />
+        <div className="absolute top-[262px] left-[69.4%] size-[800px] rounded-full bg-primary blur-[110px]" />
+        <div className="absolute top-[418px] left-[-22.2%] size-[760px] rounded-full bg-primary-subtle blur-[110px]" />
+        <div className="absolute inset-x-0 bottom-0 h-[326px] bg-linear-to-b from-transparent to-bg dark:hidden" />
+      </div>
+      <div className={cn(GUTTER, "relative flex flex-col gap-10 pt-10 pb-12 md:pt-18 md:pb-20")}>
         <a
           href={SITE.ecosystem.lite}
           target="_blank"

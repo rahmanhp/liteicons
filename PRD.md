@@ -57,8 +57,9 @@ free for personal and commercial use with credit under the Lite Icons License; t
 - The Figma plugin card shows "Coming soon" until Figma has approved it.
 
 ### 5.5 Documentation and legal
-- Docs (`/docs/…`, MDX with a sidebar, pager and search): overview, styles, SVG, JavaScript, React, other
-  frameworks, size and color, bundle, accessibility, shortcuts, categories, FAQ; Changelog at `/changelog`.
+- Docs (`/docs/…`, MDX with a sidebar, pager and search): Getting started (overview, styles, size and color, SVG),
+  Packages (one page each for JavaScript, React, Vue, React Native, Svelte, Astro and Angular), then shortcuts,
+  bundle, categories, accessibility and FAQ; Changelog at `/changelog`.
 - License (Lite Icons License), Terms of use, Privacy & cookies.
 
 ### 5.6 Site chrome

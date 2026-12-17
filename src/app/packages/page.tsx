@@ -14,7 +14,7 @@ import type { ReactNode } from "react";
 import { Code } from "@/components/docs/code";
 import { CopyUrl } from "@/components/packages/copy-url";
 import { en as copy } from "@/content/en";
-import { getPageEntry } from "@/lib/nav";
+import { getPageEntry, hrefOf } from "@/lib/nav";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -46,24 +46,23 @@ export default function PackagesPage() {
       <p className="mt-4 max-w-200 text-body-lg text-fg-muted">{t.description}</p>
 
       <div className="mt-10 grid gap-4 md:grid-cols-2">
-        <Card icon={<CodeStrokeIcon />} eyebrow={t.react.eyebrow} title="@liteds/icons-react" text={t.react.text}>
-          <Code code="npm install @liteds/icons-react" language="bash" />
-          <Actions>
-            <Button variant="secondary" asChild>
-              <External href={SITE.npm("@liteds/icons-react")}>{t.viewNpm}</External>
-            </Button>
-            <TextLink href="/docs/react">{t.readDocs}</TextLink>
-          </Actions>
-        </Card>
-        <Card icon={<FileCodeStrokeIcon />} eyebrow={t.svg.eyebrow} title="@liteds/icons" text={t.svg.text}>
-          <Code code="npm install @liteds/icons" language="bash" />
-          <Actions>
-            <Button variant="secondary" asChild>
-              <External href={SITE.npm("@liteds/icons")}>{t.viewNpm}</External>
-            </Button>
-            <TextLink href="/docs/svg">{t.readDocs}</TextLink>
-          </Actions>
-        </Card>
+        {t.list.map((pkg) => (
+          <Card
+            key={pkg.name}
+            icon={pkg.docs === "javascript" ? <FileCodeStrokeIcon /> : <CodeStrokeIcon />}
+            eyebrow={pkg.eyebrow}
+            title={pkg.name}
+            text={pkg.text}
+          >
+            <Code code={`npm install ${pkg.name}`} language="bash" />
+            <Actions>
+              <Button variant="secondary" asChild>
+                <External href={SITE.npm(pkg.name)}>{t.viewNpm}</External>
+              </Button>
+              {hrefOf(pkg.docs) && <TextLink href={hrefOf(pkg.docs)!}>{t.readDocs}</TextLink>}
+            </Actions>
+          </Card>
+        ))}
         <Card icon={<GlobeStrokeIcon />} eyebrow={t.cdn.eyebrow} title={t.cdn.title} text={t.cdn.text}>
           <Code code={CDN_EXAMPLE} title={t.cdn.label} className="[&_pre]:whitespace-pre-wrap [&_pre]:[overflow-wrap:anywhere]" />
           <Actions>
@@ -122,7 +121,7 @@ export default function PackagesPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-line border-t border-line">
-              {["@liteds/icons-react", "@liteds/icons", t.versions.plugin].map((name) => (
+              {[...t.list.map((pkg) => pkg.name), t.versions.plugin].map((name) => (
                 <tr key={name}>
                   <td className="px-4 py-3 text-fg">{name}</td>
                   <td className="px-4 py-3 text-fg-muted tabular-nums">{SITE.version}</td>

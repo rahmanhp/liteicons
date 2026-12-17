@@ -1,23 +1,45 @@
-## Install
+## Installation
+
+Works in any framework, or none. The same package ships every icon as an SVG file.
 
 ```bash
 npm install @liteds/icons
 ```
 
-## Use the icon data
+## Basic usage
 
-Every icon is SVG data (`heartStrokeIcon`, `heartSolidIcon`, `heartTwotoneIcon`). `toSvg` turns it into markup and `createSvgElement` into a DOM element.
+Import the icons you use by name.
 
 ```js
 import { heartStrokeIcon, toSvg, createSvgElement } from "@liteds/icons";
 
 button.innerHTML = toSvg(heartStrokeIcon, { size: 20, title: "Like" });
-
-document.body.append(createSvgElement(heartStrokeIcon, { color: "#e11d48" }));
+document.body.append(createSvgElement(heartStrokeIcon));
 ```
 
-Both take `size`, `color` and `title`. One style per path also works: `@liteds/icons/solid`.
+## Styles
 
-## Icon list
+Each icon is three data exports: `heartStrokeIcon`, `heartSolidIcon` and `heartTwotoneIcon`. One style per import path drops the style from the name:
 
-`@liteds/icons/icons.json` lists every icon with its name, category, tags and export names, for building your own picker.
+```js
+import { heartIcon } from "@liteds/icons/solid";
+```
+
+## Options
+
+`toSvg` and `createSvgElement` take the same options.
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `size` | `number \| string` | `24` |
+| `color` | `string` | `currentColor` |
+| `title` | `string` | — |
+| `className` | `string` | — |
+
+## Accessibility
+
+Icons follow the same rules in every package.
+
+<Callout title="Decorative by default">
+  Without a `title` the icon gets `aria-hidden`. Give an icon that stands alone a `title`, or put an `aria-label` on the button around it.
+</Callout>

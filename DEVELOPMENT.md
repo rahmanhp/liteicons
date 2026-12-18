@@ -171,11 +171,14 @@ versions with the site again (`.versionrc.js`) and publishing goes back to `main
   check tree-shaking.
 - Publish from GitHub: Actions → **Publish npm packages** → Run workflow. Leave *Dry run* on to check first, then
   run it again with *Dry run* off. It publishes every package listed in `PACKAGES` in the workflow, core first.
-- A new package's first publish uses the `NPM_TOKEN` secret, because a trusted publisher can only be added once the
-  package exists. Add the trusted publisher on npmjs.com right after that first publish.
-- No token: publishing uses npm **Trusted Publishing**. On npmjs.com, each package has a trusted publisher set to
-  GitHub Actions, `rahmanhp/liteicons` (repository `liteicons`), workflow `publish-npm.yml`. The repository is private, so packages are
-  published without provenance.
+- Publishing uses npm Trusted Publishing (OIDC) only: every package lists GitHub Actions · `rahmanhp/liteicons` ·
+  `publish-npm.yml` as its trusted publisher (publish and dist-tag allowed), and its Publishing access is "disallow
+  bypass 2fa tokens". There is no npm token and no `NPM_TOKEN` secret (removed 18 Dec 2026). A brand-new package can
+  only get a trusted publisher once it exists on npm: for its first publish, Rahman creates a short-lived granular token
+  and saves it as the `NPM_TOKEN` secret, the Publish step gets `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}` for that one
+  run, then the trusted publisher is added and the token, the secret and the env line are removed. npm may hold a
+  brand-new package as staged: Rahman approves it in npmjs.com → Staged Packages (2FA). The repository is private, so
+  packages are published without provenance.
 - npm never accepts the same version twice: bump `version` in every `package.json` under `packages/` before publishing again.
 
 ## Figma plugin (`figma-plugin/`)

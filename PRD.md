@@ -91,5 +91,5 @@ free for personal and commercial use with credit under the Lite Icons License; t
 
 ## 8. Versioning
 
-- Website and npm packages share one version. 0.0.0 was the first full release (Dec 1, 2026); 0.0.1 added the
+- Website and npm packages share one version. 0.0.0 was the first full release (Dec 18, 2026); 0.0.1 added the
   Figma plugin and file and the framework packages (Dec 3, 2026). See [CHANGELOG.md](CHANGELOG.md).

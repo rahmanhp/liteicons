@@ -121,7 +121,7 @@ export const en = {
       title: "Fresh from the changelog.",
       link: "Read the changelog",
       items: [
-        { tag: "Release", date: "2026-12-01", title: "Lite Icons 0.0.0", text: "1,253 icons in Solid, Stroke and Twotone, with an icon browser, Docs and a page for every icon." },
+        { tag: "Release", date: "2026-12-18", title: "Lite Icons 0.0.0", text: "1,253 icons in Solid, Stroke and Twotone, with an icon browser, Docs and a page for every icon." },
         { tag: "Plugin", date: "2026-12-03", title: "Lite Icons for Figma", text: "Search the icons in Figma and FigJam, pick a style, size and color, then click or drag to insert." },
         { tag: "Packages", date: "2026-12-03", title: "More frameworks", text: "Vue, Svelte, Astro, React Native and Angular packages with the same icon names and props." },
       ],

@@ -28,7 +28,7 @@ version.
 ## Setup
 
 ```bash
-nvm use        # Node 22
+nvm use        # Node 24
 npm install
 npm run dev    # http://localhost:3000
 ```

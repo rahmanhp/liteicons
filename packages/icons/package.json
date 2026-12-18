@@ -1,6 +1,6 @@
 {
   "name": "@liteds/icons",
-  "version": "0.0.0-next.1",
+  "version": "0.0.0",
   "description": "1,253 free SVG icons in Solid, Stroke and Twotone for any JavaScript app or framework. Free with credit.",
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",
@@ -74,7 +74,6 @@
     "README.md"
   ],
   "publishConfig": {
-    "access": "public",
-    "tag": "next"
+    "access": "public"
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@liteds/icons-angular",
-  "version": "0.0.0-next.1",
+  "version": "0.0.0",
   "description": "1,253 free icons for Angular: a standalone <lite-icon> component plus icon data in Solid, Stroke and Twotone. Free with credit.",
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",
@@ -50,7 +50,6 @@
     "@angular/core": ">=16"
   },
   "publishConfig": {
-    "access": "public",
-    "tag": "next"
+    "access": "public"
   }
 }

@@ -17,6 +17,9 @@ dev ──▶ staging ──▶ main
 | `staging` | Release candidate      | https://liteicons-staging.vercel.app (preview) |
 | `main`    | Production             | https://liteicons.vercel.app |
 
+Vercel skips a preview build when the commits since the branch's last deployment change only `*.md` files or
+`docs/` (`ignoreCommand` in `vercel.json`); production always builds. This keeps Deployment Storage (a Hobby limit) low.
+
 Develop, fix and test only on `dev`; a push to `dev` only creates a Vercel preview, which is where changes get
 checked. `staging` and `main` are updated only by `deploy`, once Rahman confirms `dev` is bug-free and says to
 release. Fixes to a feature that has not reached production go into the pending release, not a separate patch

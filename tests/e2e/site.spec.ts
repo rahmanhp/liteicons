@@ -66,7 +66,7 @@ test.describe("site shell", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await openPage(page, "/docs/size-and-color");
     await page.getByRole("button", { name: "Copy page" }).click();
-    await expect(page.getByText("Page copied as Markdown")).toBeVisible();
+    await expect(page.getByText("Page copied as Markdown", { exact: true })).toBeVisible();
     const text = await page.evaluate(() => navigator.clipboard.readText());
     expect(text).toMatch(/^# Size & color\n/);
     expect(text).toContain("## Twotone colors");

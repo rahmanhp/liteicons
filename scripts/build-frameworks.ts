@@ -129,24 +129,29 @@ const { defineComponent, h } = Vue;
 const SVG_NS = "http://www.w3.org/2000/svg";
 let counter = 0;
 
-function render(nodes, prefix) {
+function render(nodes, prefix, secondary) {
   return nodes.map(([tag, attrs, children]) => {
     const props = {};
     for (const name in attrs) {
       let value = attrs[name];
+      // Twotone: the second tone takes secondaryColor in place of the 20% opacity.
+      if (name === "opacity" && value === ".2" && secondary) {
+        props.fill = secondary;
+        continue;
+      }
       // Masks get ids unique to this rendered icon, so several icons can share a page.
       if (name === "id") value = prefix + value;
       else if (value.startsWith("url(#")) value = "url(#" + prefix + value.slice(5);
       props[name] = value;
     }
-    return h(tag, props, children ? render(children, prefix) : undefined);
+    return h(tag, props, children ? render(children, prefix, secondary) : undefined);
   });
 }
 
 /**
  * Creates a Lite Icons Vue component from parsed SVG nodes.
- * Props: size (default 24), color (default "currentColor"), title (makes the icon an accessible image).
- * Other attributes (class, style, aria-*, listeners) pass through to the <svg>.
+ * Props: size (default 24), color (default "currentColor"), secondaryColor (Twotone: the second tone, otherwise the
+ * color at 20% opacity), title (makes the icon an accessible image). Other attributes (class, style, aria-*, listeners) pass through to the <svg>.
  */
 export function createIcon(name, nodes) {
   return defineComponent({
@@ -154,6 +159,7 @@ export function createIcon(name, nodes) {
     props: {
       size: { type: [Number, String], default: 24 },
       color: { type: String, default: "currentColor" },
+      secondaryColor: { type: String, default: undefined },
       title: { type: String, default: undefined },
     },
     setup(props, { slots }) {
@@ -173,7 +179,7 @@ export function createIcon(name, nodes) {
             "aria-hidden": props.title ? undefined : "true",
             focusable: "false",
           },
-          [props.title ? h("title", null, props.title) : null, ...render(nodes, prefix), slots.default ? slots.default() : null],
+          [props.title ? h("title", null, props.title) : null, ...render(nodes, prefix, props.secondaryColor), slots.default ? slots.default() : null],
         );
     },
   });
@@ -187,6 +193,8 @@ export interface LiteIconProps {
   size?: number | string;
   /** Icon color. Default "currentColor", so it follows the text color. */
   color?: string;
+  /** Twotone only: the color of the second tone. Default: the icon color at 20% opacity. */
+  secondaryColor?: string;
   /** Accessible name. Without it the icon is decorative (aria-hidden). */
   title?: string;
 }
@@ -223,26 +231,32 @@ import Svg, { Circle, ClipPath, Defs, Ellipse, G, Line, Mask, Path, Polygon, Pol
 
 const TAGS = { circle: Circle, clipPath: ClipPath, defs: Defs, ellipse: Ellipse, g: G, line: Line, mask: Mask, path: Path, polygon: Polygon, polyline: Polyline, rect: Rect };
 
-function render(nodes, prefix, key) {
+function render(nodes, prefix, key, secondary) {
   return nodes.map(([tag, attrs, children], i) => {
     const props = { key: key + i };
     for (const name in attrs) {
       let value = attrs[name];
+      // Twotone: the second tone takes secondaryColor in place of the 20% opacity.
+      if (name === "opacity" && value === ".2" && secondary) {
+        props.fill = secondary;
+        continue;
+      }
       // Masks get ids unique to this rendered icon, so several icons can share a screen.
       if (name === "id") value = prefix + value;
       else if (value.startsWith("url(#")) value = "url(#" + prefix + value.slice(5);
       props[name] = value;
     }
-    return createElement(TAGS[tag] || G, props, children ? render(children, prefix, key + i + "-") : undefined);
+    return createElement(TAGS[tag] || G, props, children ? render(children, prefix, key + i + "-", secondary) : undefined);
   });
 }
 
 /**
  * Creates a Lite Icons React Native component from parsed SVG nodes.
- * Props: size (default 24), color (default "currentColor"), title (accessible label), plus any react-native-svg Svg prop.
+ * Props: size (default 24), color (default "currentColor"), secondaryColor (Twotone: the second tone, otherwise the
+ * color at 20% opacity), title (accessible label), plus any react-native-svg Svg prop.
  */
 export function createIcon(displayName, nodes) {
-  const Icon = forwardRef(function LiteIcon({ size = 24, color = "currentColor", title, children, ...rest }, ref) {
+  const Icon = forwardRef(function LiteIcon({ size = 24, color = "currentColor", secondaryColor, title, children, ...rest }, ref) {
     const prefix = "li" + useId().replace(/[^a-zA-Z0-9_-]/g, "") + "-";
     return createElement(
       Svg,
@@ -257,7 +271,7 @@ export function createIcon(displayName, nodes) {
         accessibilityLabel: title,
         ...rest,
       },
-      render(nodes, prefix, ""),
+      render(nodes, prefix, "", secondaryColor),
       children,
     );
   });
@@ -274,6 +288,8 @@ export interface LiteIconProps extends Omit<SvgProps, "color"> {
   size?: number | string;
   /** Icon color. Default "currentColor". */
   color?: string;
+  /** Twotone only: the color of the second tone. Default: the icon color at 20% opacity. */
+  secondaryColor?: string;
   /** Accessible label read by screen readers. Without it the icon is decorative. */
   title?: string;
 }
@@ -309,13 +325,18 @@ const SVELTE_ICON = `<script context="module">
   export let size = 24;
   /** Icon color. Default "currentColor", so it follows the text color. */
   export let color = "currentColor";
+  /** Twotone only: the color of the second tone. Default: the icon color at 20% opacity. */
+  export let secondaryColor = undefined;
   /** Accessible name. Without it the icon is decorative (aria-hidden). */
   export let title = undefined;
   /** SVG data for the icon (set by each icon component). */
   export let body = "";
   // Masks get ids unique to this rendered icon, so several icons can share a page.
   const prefix = "li" + (++counter).toString(36) + "-";
-  $: html = body.replace(/id="([^"]+)"/g, 'id="' + prefix + '$1"').replace(/url\\(#/g, "url(#" + prefix);
+  const escape = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  $: ids = body.replace(/id="([^"]+)"/g, 'id="' + prefix + '$1"').replace(/url\\(#/g, "url(#" + prefix);
+  // Twotone: the second tone takes secondaryColor in place of the 20% opacity.
+  $: html = secondaryColor ? ids.replace(/ opacity="\\.2"/g, ' fill="' + escape(secondaryColor) + '"') : ids;
 </script>
 
 <svg
@@ -338,6 +359,8 @@ export interface LiteIconProps {
   size?: number | string;
   /** Icon color. Default "currentColor", so it follows the text color. */
   color?: string;
+  /** Twotone only: the color of the second tone. Default: the icon color at 20% opacity. */
+  secondaryColor?: string;
   /** Accessible name. Without it the icon is decorative (aria-hidden). */
   title?: string;
   /** Any other SVG attribute (class, style, aria-*). */
@@ -382,21 +405,25 @@ export function buildSvelte(outDir = path.join(root, "packages/icons-svelte/dist
 
 const ASTRO_ICON = `---
 /**
- * Lite Icons for Astro. Props: size (default 24), color (default "currentColor"), title (accessible name),
- * plus any SVG attribute. Icons render to plain SVG on the server: no client JavaScript.
+ * Lite Icons for Astro. Props: size (default 24), color (default "currentColor"), secondaryColor (Twotone: the second
+ * tone, otherwise the color at 20% opacity), title (accessible name), plus any SVG attribute. Icons render to plain SVG on the server: no client JavaScript.
  */
 interface Props {
   size?: number | string;
   color?: string;
+  secondaryColor?: string;
   title?: string;
   /** SVG data for the icon (set by each icon component). */
   body: string;
   [attribute: string]: unknown;
 }
-const { size = 24, color = "currentColor", title, body, ...rest } = Astro.props;
+const { size = 24, color = "currentColor", secondaryColor, title, body, ...rest } = Astro.props;
 // Masks get ids unique to this rendered icon, so several icons can share a page.
 const prefix = "li" + Math.random().toString(36).slice(2, 8) + "-";
-const html = body.replace(/id="([^"]+)"/g, 'id="' + prefix + '$1"').replace(/url\\(#/g, "url(#" + prefix);
+const escape = (value: unknown) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const ids = body.replace(/id="([^"]+)"/g, 'id="' + prefix + '$1"').replace(/url\\(#/g, "url(#" + prefix);
+// Twotone: the second tone takes secondaryColor in place of the 20% opacity.
+const html = secondaryColor ? ids.replace(/ opacity="\\.2"/g, ' fill="' + escape(secondaryColor) + '"') : ids;
 ---
 
 <svg
@@ -417,6 +444,8 @@ const ASTRO_DTS = `export interface LiteIconProps {
   size?: number | string;
   /** Icon color. Default "currentColor", so it follows the text color. */
   color?: string;
+  /** Twotone only: the color of the second tone. Default: the icon color at 20% opacity. */
+  secondaryColor?: string;
   /** Accessible name. Without it the icon is decorative (aria-hidden). */
   title?: string;
   /** Any other SVG attribute (class, style, aria-*). */
@@ -466,7 +495,7 @@ const escape = (value: unknown) => String(value).replace(/&/g, "&amp;").replace(
 
 /**
  * Renders one Lite Icon: <lite-icon [icon]="heartIcon" [size]="24" color="currentColor" title="Favorite" />.
- * Without a title the icon is decorative (aria-hidden).
+ * Twotone icons also take secondaryColor for their second tone. Without a title the icon is decorative (aria-hidden).
  */
 @Component({
   selector: "lite-icon",
@@ -482,6 +511,8 @@ export class LiteIconComponent implements OnChanges {
   @Input() size: number | string = 24;
   /** Icon color. Default "currentColor", so it follows the text color. */
   @Input() color = "currentColor";
+  /** Twotone only: the color of the second tone. Default: the icon color at 20% opacity. */
+  @Input() secondaryColor?: string;
   /** Accessible name. Without it the icon is decorative (aria-hidden). */
   @Input() title?: string;
 
@@ -494,7 +525,9 @@ export class LiteIconComponent implements OnChanges {
   ) {}
 
   ngOnChanges(): void {
-    const body = (this.icon || "").replace(/id="([^"]+)"/g, 'id="' + this.prefix + '$1"').replace(/url\\(#/g, "url(#" + this.prefix);
+    let body = (this.icon || "").replace(/id="([^"]+)"/g, 'id="' + this.prefix + '$1"').replace(/url\\(#/g, "url(#" + this.prefix);
+    // Twotone: the second tone takes secondaryColor in place of the 20% opacity.
+    if (this.secondaryColor) body = body.replace(/ opacity="\\.2"/g, ' fill="' + escape(this.secondaryColor) + '"');
     const a11y = this.title ? 'role="img"' : 'aria-hidden="true"';
     const svg =
       '<svg xmlns="' + SVG_NS + '" width="' + escape(this.size) + '" height="' + escape(this.size) + '" viewBox="0 0 24 24" fill="' + escape(this.color) + '" ' + a11y + ' focusable="false">' +

@@ -68,6 +68,9 @@ describe("npm package @liteds/icons-vue", () => {
     expect(masks.length).toBeGreaterThanOrEqual(2);
     expect(new Set(masks).size).toBe(masks.length);
     expect(html).not.toMatch(/fillRule|clipRule/);
+    const toned = await render([["HeartTwotoneIcon", { secondaryColor: "#e11d48" }]]);
+    expect(toned).toContain('fill="#e11d48"');
+    expect(toned).not.toContain("opacity");
   });
 
   it("works with require() and TypeScript", () => {
@@ -126,6 +129,9 @@ ${tags.map((t) => `const ${t} = make("${t === "ClipPath" ? "clipPath" : t.toLowe
     expect(masks).toHaveLength(2);
     expect(new Set(masks).size).toBe(2);
     expect(Object.keys(mod).filter((k) => k !== "createIcon" && k.endsWith("Icon"))).toHaveLength(N);
+    const toned = renderToStaticMarkup(createElement(mod.HeartTwotoneIcon as never, { secondaryColor: "#e11d48" }));
+    expect(toned).toContain('fill="#e11d48"');
+    expect(toned).not.toContain("opacity");
   });
 
   it("works with require() and TypeScript", () => {
@@ -187,6 +193,10 @@ describe("npm package @liteds/icons-svelte", () => {
     expect(c).toContain('class="x"');
     expect(a).toContain('aria-hidden="true"');
     expect(ids(a)[0]).not.toBe(ids(b)[0]);
+    expect(c).toContain('opacity=".2"');
+    const toned = render(heart, { props: { secondaryColor: "#e11d48" } }).body;
+    expect(toned).toContain('fill="#e11d48"');
+    expect(toned).not.toContain("opacity");
   });
 
   it("type-checks", () => {
@@ -208,6 +218,7 @@ describe("npm package @liteds/icons-astro", () => {
 
   it("ships one component per icon and style, and every file compiles", async () => {
     const { transform } = await import("@astrojs/compiler");
+    expect(fs.readFileSync(path.join(dist, "Icon.astro"), "utf8")).toMatch(/secondaryColor \? ids\.replace/);
     const files = ["Icon.astro", ...["stroke", "solid", "twotone"].flatMap((s) => fs.readdirSync(path.join(dist, s)).map((f) => `${s}/${f}`))];
     expect(files).toHaveLength(N + 1);
     const errors: string[] = [];
@@ -254,7 +265,7 @@ describe("npm package @liteds/icons-angular", () => {
   });
 
   it("renders the icon into its element with unique mask ids", () => {
-    type Comp = { icon: string; size: number | string; color: string; title?: string; ngOnChanges(): void };
+    type Comp = { icon: string; size: number | string; color: string; secondaryColor?: string; title?: string; ngOnChanges(): void };
     const Ctor = mod.LiteIconComponent as new (el: unknown, r: unknown) => Comp;
     const make = () => {
       const el = { nativeElement: { innerHTML: "" } };
@@ -275,6 +286,12 @@ describe("npm package @liteds/icons-angular", () => {
     expect(a.el.nativeElement.innerHTML).toContain("<title>Aid &quot;1&quot;</title>");
     expect(b.el.nativeElement.innerHTML).toContain('aria-hidden="true"');
     expect(ids(a.el.nativeElement.innerHTML)[0]).not.toBe(ids(b.el.nativeElement.innerHTML)[0]);
+    const c = make();
+    c.comp.icon = mod.heartTwotoneIcon as string;
+    c.comp.secondaryColor = "#e11d48";
+    c.comp.ngOnChanges();
+    expect(c.el.nativeElement.innerHTML).toContain('fill="#e11d48"');
+    expect(c.el.nativeElement.innerHTML).not.toContain("opacity");
   });
 
   it("type-checks", () => {

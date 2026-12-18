@@ -25,7 +25,7 @@ export const SITE = {
   /** The other members of the Lite ecosystem. `null` until that site is live. */
   ecosystem: {
     lite: "https://litedesignsystem.vercel.app",
-    liteLogos: null as string | null,
+    liteLogos: "https://litelogos.vercel.app",
   },
   npm: (name: string) => `https://www.npmjs.com/package/${name}`,
   cdn: "https://cdn.jsdelivr.net/npm/@liteds/icons",

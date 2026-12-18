@@ -26,7 +26,7 @@ import { FIGMA_PLUGIN_HREF, SITE } from "@/lib/site";
 import { ArrowLink, GUTTER, HomeSection, IconTile } from "./section";
 
 const t = copy.home;
-const CARD = "flex flex-col gap-3 rounded-xl border border-line bg-surface p-6";
+const CARD = "flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-surface p-6";
 
 /** Figma `Section / Styles`: one card per style with a sample row of four icons. */
 export function Styles() {

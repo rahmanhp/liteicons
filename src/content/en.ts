@@ -67,6 +67,7 @@ export const en = {
     breadcrumb: "Breadcrumb",
     onThisPage: "On this page",
     feedback: "Give feedback",
+    copyPage: { label: "Copy page", done: "Page copied as Markdown" },
     anchor: "Link to section",
     pager: { label: "Pages", prev: "Previous", next: "Next" },
     nav: "Docs",

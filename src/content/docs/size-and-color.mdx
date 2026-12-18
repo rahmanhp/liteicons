@@ -22,12 +22,23 @@ Color comes from `currentColor`, so an icon follows the text color around it. Se
 
 If you pick a color in the icon browser, it is written into the copied code instead of `currentColor`.
 
+## Twotone colors
+
+Twotone icons draw their second tone in the icon color at 20% opacity. Set `secondaryColor` to give it a color of its own:
+
+```tsx
+<HeartTwotoneIcon color="#e11d48" secondaryColor="#fecdd3" />
+```
+
+Every package has it: `secondaryColor` in React, React Native, Vue, Svelte, Astro and Angular, and in the `toSvg()` options of `@liteds/icons`. Stroke and Solid icons ignore it.
+
 ## Props
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | size | number \| string | 24 |
 | color | string | currentColor |
+| secondaryColor | string | — (Twotone: the color at 20%) |
 | title | string | — |
 | className | string | — |
 

@@ -66,7 +66,7 @@ test.describe("icon browser", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await openPage(page, "/icons?icon=heart&color=%23e11d48");
     await page.getByRole("complementary", { name: "Heart details" }).getByRole("button", { name: "Copy SVG" }).click();
-    await expect(page.getByText("SVG copied")).toBeVisible();
+    await expect(page.getByText("SVG copied", { exact: true })).toBeVisible();
     const text = await page.evaluate(() => navigator.clipboard.readText());
     expect(text).toContain('fill="#e11d48"');
   });

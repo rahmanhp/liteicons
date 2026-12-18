@@ -13,9 +13,10 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { CONTENT } from "@/content";
 import { en as copy } from "@/content/en";
-import { getHeadings } from "@/lib/docs";
+import { getHeadings, getMarkdown } from "@/lib/docs";
 import { type NavEntry, getPager } from "@/lib/nav";
 import { SITE } from "@/lib/site";
+import { CopyPage } from "./copy-page";
 
 /** Figma docs Pager: a `line` card per direction with a caption and the page name in `link`. */
 function PagerLink({ entry, direction, alone }: { entry: NavEntry; direction: "prev" | "next"; alone: boolean }) {
@@ -37,7 +38,8 @@ function PagerLink({ entry, direction, alone }: { entry: NavEntry; direction: "p
 }
 
 /**
- * A docs or legal page (Figma Application Docs, License, Terms, Privacy, Changelog): breadcrumb, H1 and lead, the MDX
+ * A docs or legal page (Figma Application Docs, License, Terms, Privacy, Changelog): breadcrumb, H1 and lead ("Copy
+ * page" on docs pages), the MDX
  * content, the pager, and "On this page" with "Give feedback" beside it above 1024px (a floating card below).
  */
 export async function ContentPage({ entry, children }: { entry: NavEntry; children?: ReactNode }) {
@@ -83,6 +85,11 @@ export async function ContentPage({ entry, children }: { entry: NavEntry; childr
           </Breadcrumb>
           <h1 className="text-display-mobile text-balance text-fg md:text-display">{title}</h1>
           {entry.page.description && <p className="text-body-lg text-pretty text-fg-muted">{entry.page.description}</p>}
+          {entry.kind === "docs" && (
+            <div>
+              <CopyPage markdown={getMarkdown(entry.file, title, entry.page.description, SITE.url)} />
+            </div>
+          )}
         </header>
 
         <div className="mt-12">

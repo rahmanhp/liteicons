@@ -154,7 +154,7 @@ function Card({
   children?: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id ?? eyebrow}-title`} className="flex scroll-mt-24 flex-col gap-4 rounded-lg border border-line bg-surface p-5 sm:p-6">
+    <section id={id} aria-labelledby={`${id ?? eyebrow}-title`} className="flex min-w-0 scroll-mt-24 flex-col gap-4 rounded-lg border border-line bg-surface p-5 sm:p-6">
       <div className="flex items-start gap-3">
         <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-md border border-line bg-bg text-link [&_svg]:size-4">
           {icon}

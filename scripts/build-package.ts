@@ -61,28 +61,33 @@ const CREATE_ICON_ESM = `import { createElement, forwardRef, useId } from "react
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
-function render(nodes, prefix, key) {
+function render(nodes, prefix, key, secondary) {
   return nodes.map((node, i) => {
     const [tag, attrs, children] = node;
     const props = { key: key + i };
     for (const name in attrs) {
       let value = attrs[name];
+      // Twotone: the second tone takes secondaryColor in place of the 20% opacity.
+      if (name === "opacity" && value === ".2" && secondary) {
+        props.fill = secondary;
+        continue;
+      }
       // Masks get ids unique to this rendered icon, so several icons can share a page.
       if (name === "id") value = prefix + value;
       else if (typeof value === "string" && value.startsWith("url(#")) value = "url(#" + prefix + value.slice(5);
       props[name] = value;
     }
-    return createElement(tag, props, children ? render(children, prefix, key + i + "-") : undefined);
+    return createElement(tag, props, children ? render(children, prefix, key + i + "-", secondary) : undefined);
   });
 }
 
 /**
  * Creates a Lite Icons React component from parsed SVG nodes.
- * Props: size (default 24), color (default "currentColor"), title (makes the icon an accessible image),
- * plus any SVG attribute.
+ * Props: size (default 24), color (default "currentColor"), secondaryColor (Twotone: the second tone, otherwise the
+ * color at 20% opacity), title (makes the icon an accessible image), plus any SVG attribute.
  */
 export function createIcon(displayName, nodes) {
-  const Icon = forwardRef(function LiteIcon({ size = 24, color = "currentColor", title, children, ...rest }, ref) {
+  const Icon = forwardRef(function LiteIcon({ size = 24, color = "currentColor", secondaryColor, title, children, ...rest }, ref) {
     const prefix = "li" + useId().replace(/[^a-zA-Z0-9_-]/g, "") + "-";
     return createElement(
       "svg",
@@ -99,7 +104,7 @@ export function createIcon(displayName, nodes) {
         ...rest,
       },
       title ? createElement("title", null, title) : null,
-      render(nodes, prefix, ""),
+      render(nodes, prefix, "", secondaryColor),
       children,
     );
   });
@@ -115,6 +120,8 @@ export interface LiteIconProps extends Omit<SVGProps<SVGSVGElement>, "ref" | "co
   size?: number | string;
   /** Icon color. Default "currentColor", so it follows the text color. */
   color?: string;
+  /** Twotone only: the color of the second tone. Default: the icon color at 20% opacity. */
+  secondaryColor?: string;
   /** Accessible name. Without it the icon is decorative (aria-hidden). */
   title?: string;
 }
@@ -226,13 +233,15 @@ const escape = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&l
 
 /**
  * Returns the icon as SVG markup.
- * Options: size (default 24), color (default "currentColor"), title (accessible name), className.
+ * Options: size (default 24), color (default "currentColor"), secondaryColor (Twotone: the color of the second
+ * tone, which is otherwise the icon color at 20% opacity), title (accessible name), className.
  * Mask ids are made unique per call, so the same icon can be used many times on a page.
  */
 export function toSvg(icon, options = {}) {
-  const { size = 24, color = "currentColor", title, className } = options;
+  const { size = 24, color = "currentColor", secondaryColor, title, className } = options;
   const prefix = "li" + (++counter).toString(36) + "-";
-  const body = icon.replace(/id="([^"]+)"/g, 'id="' + prefix + '$1"').replace(/url\\(#/g, "url(#" + prefix);
+  let body = icon.replace(/id="([^"]+)"/g, 'id="' + prefix + '$1"').replace(/url\\(#/g, "url(#" + prefix);
+  if (secondaryColor) body = body.replace(/ opacity="\\.2"/g, ' fill="' + escape(secondaryColor) + '"');
   const attrs = ['xmlns="' + SVG_NS + '"', 'width="' + escape(size) + '"', 'height="' + escape(size) + '"', 'viewBox="0 0 24 24"', 'fill="' + escape(color) + '"'];
   if (className) attrs.push('class="' + escape(className) + '"');
   attrs.push(title ? 'role="img"' : 'aria-hidden="true"', 'focusable="false"');
@@ -252,6 +261,8 @@ const HELPERS_DTS = `export interface ToSvgOptions {
   size?: number | string;
   /** Icon color. Default "currentColor", so it follows the text color. */
   color?: string;
+  /** Twotone only: the color of the second tone. Default: the icon color at 20% opacity. */
+  secondaryColor?: string;
   /** Accessible name. Without it the icon is decorative (aria-hidden). */
   title?: string;
   /** Added as the class attribute. */

@@ -66,6 +66,14 @@ describe("npm package @liteds/icons-react", () => {
     expect(titled).toContain('class="x"');
   });
 
+  it("colors the Twotone second tone with secondaryColor", () => {
+    expect(render("HeartTwotoneIcon")).toContain('opacity=".2"');
+    const toned = render("HeartTwotoneIcon", { color: "#111", secondaryColor: "#e11d48" });
+    expect(toned).toContain('fill="#e11d48"');
+    expect(toned).not.toContain("opacity");
+    expect(render("HeartStrokeIcon", { secondaryColor: "#e11d48" })).not.toContain("#e11d48");
+  });
+
   it("gives masked icons unique ids, so two on one page don't clash", () => {
     const html = renderToStaticMarkup(createElement(Fragment, null, createElement(esm.SmileySolidIcon as never), createElement(esm.SmileySolidIcon as never)));
     const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
@@ -164,6 +172,13 @@ describe("npm package @liteds/icons (core)", () => {
     expect(titled).toContain("<title>Say &quot;hi&quot; &lt;3</title>");
     expect(titled).toContain('class="a b"');
     expect(titled).toContain('width="32"');
+  });
+
+  it("colors the Twotone second tone with secondaryColor, escaped", () => {
+    expect(core.toSvg(core.heartTwotoneIcon)).toContain('opacity=".2"');
+    const toned = core.toSvg(core.heartTwotoneIcon, { secondaryColor: 'red"x' });
+    expect(toned).toContain('fill="red&quot;x"');
+    expect(toned).not.toContain("opacity");
   });
 
   it("gives every call its own mask ids", () => {

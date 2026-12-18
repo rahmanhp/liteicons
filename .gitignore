@@ -58,3 +58,6 @@ next-env.d.ts
 /packages/icons/stroke/
 /packages/icons/solid/
 /packages/icons/twotone/
+
+# Written by `next dev`
+AGENTS.md

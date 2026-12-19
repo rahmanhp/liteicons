@@ -37,10 +37,10 @@ archived notes: [docs/](docs).
   `PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium`.
 - A new flow or route gets an e2e test in `tests/e2e/`. Accessibility issues found by axe are fixed, not
   silenced, unless Rahman says otherwise.
-- After a push, wait for CI to be green before reporting the work as done.
-- Actions minutes are limited (private repos): CI runs e2e only on `staging`, so always run the full e2e suite in
-  the sandbox before pushing `dev`; bundle commits into one push when no preview is needed right away; docs-only
-  pushes start no CI.
+- After a push, wait for the Vercel preview to be Ready and check the change there before reporting the work as done.
+- Checks run only in the sandbox: CI (`ci.yml`) starts only by hand (a backup), so run every check above, the full
+  e2e suite included, before each push to `dev` and before `release`, and report what passed; bundle commits into
+  one push when no preview is needed right away.
 - Figma website snapshots are made once per major version, not every release: before releasing the next major
   (1.0.0, 2.0.0 …), snapshot production as it is, the last release of the current major (e.g. the last 0.x, then
   the last 1.x such as 1.2.8), in the "Lite Icons" file (page Application). The next major usually brings a redesign.

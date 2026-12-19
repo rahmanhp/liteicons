@@ -21,7 +21,10 @@ test.describe("icon browser", () => {
   test("shows No results with a way back", async ({ page }) => {
     await openPage(page, "/icons?q=zzzz");
     await expect(page.getByRole("heading", { name: "No icons match “zzzz”" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Request an icon/ })).toHaveAttribute("href", /litefeedback/);
+    await expect(page.getByRole("link", { name: /Request an icon/ })).toHaveAttribute(
+      "href",
+      "https://github.com/rahmanhp/litefeedback/issues/new?template=icon-request.yml&title=%5BIcon%5D%3A+zzzz&name=zzzz",
+    );
     await page.getByRole("button", { name: "Clear search" }).last().click();
     await expect(page.locator('[data-slug="heart"]')).toBeAttached();
     await expect(page).toHaveURL(/\/icons$/);

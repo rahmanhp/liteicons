@@ -11,8 +11,16 @@ export const SITE = {
   releaseDate: "2026-12-19",
   /** "Support" link (PayPal.me, so no email address is published). */
   supportUrl: "https://paypal.me/rahmanhape",
-  /** Where "Give feedback" and "Request an icon" go: the public feedback repo (the code repo is private). */
-  feedback: "https://github.com/rahmanhp/litefeedback/issues/new",
+  /**
+   * Lite Feedback, the public feedback repo for the whole ecosystem (the code repo is private). `issues` opens the
+   * form picker (bug, suggestion, requests); `discussions` is for questions and ideas; `iconRequest` is the
+   * Request an icon form.
+   */
+  feedback: {
+    issues: "https://github.com/rahmanhp/litefeedback/issues/new/choose",
+    discussions: "https://github.com/rahmanhp/litefeedback/discussions",
+    iconRequest: "https://github.com/rahmanhp/litefeedback/issues/new?template=icon-request.yml",
+  },
   /** The Lite Icons plugin on Figma Community. */
   figmaPluginUrl: "https://www.figma.com/community/plugin/1709631631139769940",
   /**
@@ -30,6 +38,13 @@ export const SITE = {
   npm: (name: string) => `https://www.npmjs.com/package/${name}`,
   cdn: "https://cdn.jsdelivr.net/npm/@liteds/icons",
 } as const;
+
+/** The Request an icon form on Lite Feedback, with the icon name (the search, when there is one) filled in. */
+export function iconRequestUrl(name = "") {
+  const query = name.trim().slice(0, 80);
+  if (!query) return SITE.feedback.iconRequest;
+  return `${SITE.feedback.iconRequest}&${new URLSearchParams({ title: `[Icon]: ${query}`, name: query })}`;
+}
 
 /** Absolute URL for a path on the site ("/" stays the bare origin, like the canonical). */
 export function absoluteUrl(path = "/") {

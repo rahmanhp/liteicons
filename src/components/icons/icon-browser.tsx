@@ -14,7 +14,7 @@ import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 import { CATEGORIES, ICONS, ICON_BY_SLUG, STYLES, STYLE_ORDER, STYLE_LABEL, loadStyle, type IconMeta, type IconStyle, type StyleData } from "@/lib/icons";
 import { createIconSearch } from "@/lib/search";
-import { SITE } from "@/lib/site";
+import { iconRequestUrl } from "@/lib/site";
 import { BundleDialog } from "./bundle-dialog";
 import { ColorField } from "./color-field";
 import { DownloadAll } from "./download-all";
@@ -333,7 +333,7 @@ export function IconBrowser() {
               <div className="mt-1 flex flex-wrap justify-center gap-2">
                 <Button onClick={clearSearch}>{t.empty.clear}</Button>
                 <Button variant="secondary" asChild>
-                  <a href={SITE.feedback} target="_blank" rel="noreferrer">
+                  <a href={iconRequestUrl(q)} target="_blank" rel="noreferrer">
                     {t.empty.request}
                     <span className="sr-only"> {copy.newTab}</span>
                   </a>

@@ -1,6 +1,6 @@
 // Lite Icons for Figma — main thread. The UI (ui.html) sends finished SVGs; this file places them on the canvas.
 
-figma.showUI(__html__, { width: 360, height: 560, themeColors: true });
+figma.showUI(__html__, { width: 360, height: 640, themeColors: true });
 
 /** Containers an icon can be dropped or inserted into. */
 const CONTAINERS = ["FRAME", "COMPONENT", "COMPONENT_SET", "SECTION", "GROUP"];

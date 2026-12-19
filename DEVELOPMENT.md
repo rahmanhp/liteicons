@@ -186,6 +186,8 @@ versions with the site again (`.versionrc.js`) and publishing goes back to `main
 
 ## Figma plugin (`figma-plugin/`)
 
-- Plain files, no build: `manifest.json`, `code.js`, `ui.html`. It fetches `/data/icons.json` and
-  `/data/<style>.json` from https://liteicons.vercel.app, so publish it only after those are live on `main`.
+- `manifest.json`, `code.js` and the panel, `ui.html`, built from `src/ui.html` by `npm run plugin:build`
+  (`scripts/build-plugin-ui.tsx` inlines the Lite tokens, Manrope, the logo and the UI icons; a unit test fails when
+  `ui.html` is stale). It fetches `/data/icons.json` and `/data/<style>.json` from https://liteicons.vercel.app, so
+  publish it only after those are live on `main`.
 - Test and publish steps are in `figma-plugin/README.md`.

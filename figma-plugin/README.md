@@ -1,8 +1,13 @@
 # Lite Icons — Figma plugin
 
-Search the 1,253 Lite Icons and insert them into Figma or FigJam: pick a style (Stroke, Solid, Twotone), a size and
-a color, then click an icon (or drag it onto the canvas). Clicking inserts into the selected frame, next to the
-selection, or in the middle of the view. Each icon arrives as editable vectors named like `Heart / Solid`.
+Search the 1,253 Lite Icons and insert them into Figma or FigJam: pick a style (Stroke, Solid, Twotone) and a
+category, click an icon to select it (the detail bar shows its code name, such as `HeartStrokeIcon`, with Copy name),
+then press **Insert**, double-click it or drag it onto the canvas. The size and color are in the footer; color
+**Auto** inserts the Lite text color. Inserting places the icon in the selected frame, next to the selection, or in
+the middle of the view, as editable vectors named like `Heart / Solid`.
+
+The window (360 × 640) follows the design in the Lite Icons Figma file (page Plugin, `Plugin / Design`): Lite tokens,
+Manrope, Light and Dark with the Figma theme.
 
 The plugin loads the icons from the live website (`https://liteicons.vercel.app/data/…`), so it always matches the
 site and stays small. It works once the site with `/data/icons.json` is live on `main`.
@@ -13,9 +18,10 @@ site and stays small. It works once the site with `/data/icons.json` is live on 
 | --- | --- |
 | `manifest.json` | Plugin settings (name, network access to liteicons.vercel.app). `id` is filled in when publishing. |
 | `code.js` | Runs inside Figma: places the SVG the panel sends, and handles drag-and-drop. |
-| `ui.html` | The panel: search, style, size, color, grid. Plain HTML, no build step. |
-| `assets/icon.png`, `assets/cover.png` | Community listing images (128 × 128 and 1920 × 1080). Rebuild with `npx tsx scripts/build-plugin-assets.ts`. |
-| `assets/carousel/` | 7 carousel slides (1920 × 1080) for the listing, in order. Rebuild with `node scripts/build-plugin-carousel.mjs . figma-plugin/assets/carousel`. |
+| `src/ui.html` | The panel's source: search, style, category, grid, detail bar, size, color, Insert. Edit this one. |
+| `ui.html` | The panel Figma loads, built from `src/ui.html` by `npm run plugin:build` (Lite tokens, Manrope, the logo and UI icons inlined, since the panel can't load them). Never edit it by hand; a unit test fails when it is out of date. |
+| `assets/icon.png`, `assets/cover.png` | Community listing images (128 × 128 and 1920 × 1080): the Lite mark, and the cover exported from `Plugin / Carousel` in the Lite Icons Figma file. |
+| `assets/carousel/` | 7 carousel slides (1920 × 1080) for the listing, in order, exported from `Plugin / Carousel` in the Lite Icons Figma file. |
 
 ## Try it in Figma (Desktop app)
 
@@ -48,5 +54,6 @@ site and stays small. It works once the site with `/data/icons.json` is live on 
 
 ## Updating
 
-Change `ui.html` or `code.js`, test with **Import plugin from manifest**, then **Publish → Publish new version**.
+Change `src/ui.html` (then `npm run plugin:build`) or `code.js`, test with **Import plugin from manifest**, then
+**Publish → Publish new version**.
 New icons on the website show up in the plugin without republishing.

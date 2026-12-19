@@ -60,3 +60,14 @@ describe("Figma plugin main thread", () => {
     expect(currentPage.children[0]).toMatchObject({ x: 488, y: 288 });
   });
 });
+
+describe("Figma plugin panel", () => {
+  it("ui.html is built from figma-plugin/src/ui.html (run npm run plugin:build)", async () => {
+    const { buildPluginUi, OUTPUT } = await import("../../scripts/build-plugin-ui");
+    expect(readFileSync(join(process.cwd(), OUTPUT), "utf8") === buildPluginUi()).toBe(true);
+  });
+
+  it("opens at the size of the design (360 × 640)", () => {
+    expect(CODE).toContain("width: 360, height: 640");
+  });
+});

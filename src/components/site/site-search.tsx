@@ -11,11 +11,14 @@ import { useEffect, useMemo, useState } from "react";
 import { IconSvg } from "@/components/icon-svg";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
+import { focusFieldWithKeyboardOnly } from "@/lib/keyboard";
 import { ICONS, loadStyle, type StyleData } from "@/lib/icons";
 import { createIconSearch } from "@/lib/search";
 import { Shortcut } from "./shortcut";
 
 const t = copy.site.search;
+/** Rows with a second line (a trail or a count) grow past the 32px menu row, so the two lines never overlap. */
+const TWO_LINE = "h-auto min-h-8 py-1.5";
 const OPEN_EVENT = "liteds:open-search";
 /** Icons shown in the dialog's icon row; "See all" opens the rest in the icon browser. */
 const ICON_LIMIT = 12;
@@ -97,12 +100,13 @@ export function SiteSearch({ pages }: { pages: SearchPage[] }) {
         <DialogOverlay />
         <DialogPrimitive.Content
           aria-describedby={undefined}
+          onOpenAutoFocus={focusFieldWithKeyboardOnly}
           className="fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-160 -translate-x-1/2 outline-none data-[state=open]:animate-pop-in data-[state=closed]:animate-pop-out"
         >
           <DialogPrimitive.Title className="sr-only">{t.dialog}</DialogPrimitive.Title>
           <Command className="shadow-lg" shouldFilter={false} loop>
             <CommandInput placeholder={t.placeholder} aria-label={t.label} value={query} onValueChange={setQuery} />
-            <CommandList className="max-h-[min(28rem,60vh)]">
+            <CommandList className="max-h-[min(28rem,60vh)] overscroll-contain">
               <CommandEmpty>{t.empty}</CommandEmpty>
               {icons.length > 0 && (
                 <CommandGroup heading={`${t.icons} · ${t.matches(icons.length)}`}>
@@ -131,7 +135,7 @@ export function SiteSearch({ pages }: { pages: SearchPage[] }) {
                 <CommandGroup heading={t.pages}>
                   {results.map((page) => (
                     <div key={page.href} className="contents">
-                      <CommandItem value={`page:${page.href}`} onSelect={() => go(page.href)}>
+                      <CommandItem value={`page:${page.href}`} onSelect={() => go(page.href)} className={TWO_LINE}>
                         <FileStrokeIcon aria-hidden="true" className="size-4 text-fg-muted" />
                         <span className="flex flex-1 flex-col">
                           <span>{page.label}</span>
@@ -139,7 +143,7 @@ export function SiteSearch({ pages }: { pages: SearchPage[] }) {
                         </span>
                       </CommandItem>
                       {page.hits.map((section) => (
-                        <CommandItem key={section.id} value={`section:${page.href}#${section.id}`} onSelect={() => go(`${page.href}#${section.id}`)}>
+                        <CommandItem key={section.id} value={`section:${page.href}#${section.id}`} onSelect={() => go(`${page.href}#${section.id}`)} className={TWO_LINE}>
                           <HashtagStrokeIcon aria-hidden="true" className="size-4 text-fg-muted" />
                           <span className="flex flex-1 flex-col">
                             <span>{section.label}</span>
@@ -154,16 +158,16 @@ export function SiteSearch({ pages }: { pages: SearchPage[] }) {
                 </CommandGroup>
               )}
             </CommandList>
-            <div aria-hidden="true" className="flex items-center gap-4 border-t border-line px-4 py-2.5 text-caption text-fg-muted">
-              <span className="flex items-center gap-1.5">
+            <div aria-hidden="true" className={cn("items-center gap-4 border-t border-line px-4 py-2.5 text-caption text-fg-muted", q ? "flex" : "hidden kbd:flex")}>
+              <span className="hidden items-center gap-1.5 kbd:flex">
                 <Kbd>↑↓</Kbd>
                 {t.move}
               </span>
-              <span className="flex items-center gap-1.5">
+              <span className="hidden items-center gap-1.5 kbd:flex">
                 <Kbd>↵</Kbd>
                 {t.openItem}
               </span>
-              <span className="flex items-center gap-1.5">
+              <span className="hidden items-center gap-1.5 kbd:flex">
                 <Kbd>Esc</Kbd>
                 {t.close}
               </span>

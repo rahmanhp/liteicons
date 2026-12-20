@@ -10,7 +10,7 @@
 | `sitemap.xml` with all 1,258 URLs, `lastModified` = the live release's date (`SITE.releaseDate`) | `src/app/sitemap.ts` |
 | `robots.txt` — production allows crawling; Vercel previews return `Disallow: /` | `src/app/robots.ts` |
 | Open Graph / Twitter image | `src/app/opengraph-image.tsx` |
-| Favicon and web manifest | `src/app/icon.svg`, `src/app/manifest.ts` |
+| Favicon and web manifest | `public/favicon-light.svg` / `-dark.svg` (follow the theme), `public/apple-touch-icon.png`, `public/icon-*.png`, `public/favicon.ico` (fallback), `src/app/manifest.ts` |
 | Fast static pages, no client-side-only content for icon pages | SSG at build time |
 | IndexNow key / submission | `public/d5fa2f979737962a90a22cc049fa1f9c.txt`, `.github/workflows/indexnow.yml` |
 

@@ -9,7 +9,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ChevronDownStrokeIcon, MagnifyingStrokeIcon } from "@liteds/icons-react";
-import { SiteLogo } from "../src/components/site/site-logo";
 
 const root = path.resolve(__dirname, "..");
 const read = (p: string) => fs.readFileSync(path.join(root, p));
@@ -36,7 +35,6 @@ export function buildPluginUi() {
     .replace("<!-- @generated-note -->", `<!-- Generated from ${SOURCE} by scripts/build-plugin-ui.tsx. Do not edit by hand: run \`npm run plugin:build\`. -->`)
     .replace("/* @font */", font())
     .replace("/* @tokens */", tokens())
-    .replace("<!-- @logo -->", renderToStaticMarkup(<SiteLogo className="logo" />))
     .replace("<!-- @icon-search -->", renderToStaticMarkup(<MagnifyingStrokeIcon aria-hidden />))
     .replaceAll("<!-- @icon-chevron -->", renderToStaticMarkup(<ChevronDownStrokeIcon aria-hidden />));
   const left = out.match(/<!-- @[\w-]+ -->|\/\* @\w+ \*\//);

@@ -21,9 +21,9 @@ Vercel skips a preview build when the commits since the branch's last deployment
 `docs/` (`ignoreCommand` in `vercel.json`); production always builds. This keeps Deployment Storage (a Hobby limit) low.
 
 Develop, fix and test only on `dev`; a push to `dev` only creates a Vercel preview, which is where changes get
-checked. `staging` and `main` are updated only by `deploy`, once Rahman confirms `dev` is bug-free and says to
-release. Fixes to a feature that has not reached production go into the pending release, not a separate patch
-version.
+checked. `staging` is
+updated only by `checkpoint` and `main` only by `deploy`, each after Rahman's go-ahead. Fixes to
+a feature that has not reached production go into the pending release, not a separate patch version.
 
 ## Setup
 
@@ -51,7 +51,7 @@ Rules for icon artwork: 24×24 frame, outlined shapes, primary color `#0E0E0E`, 
 
 ```bash
 npm run lint && npm run typecheck && npm test
-npm run build && npm run test:e2e
+npm run build && npx playwright test <file>   # only the e2e specs the change touches
 ```
 
 In the cloud sandbox, run e2e with the preinstalled browser:
@@ -73,10 +73,10 @@ While Lite Icons is in 0.0.x, pass the target version to `release` (see below) i
 
 ## Release and deploy
 
-`release` and `deploy` are separate: `release` only bumps the versions and commits
-`chore(release): X.Y.Z` on `dev`; `deploy` only syncs
-branches and ships to production. Run `release` once, then `deploy` on the same day, only after Rahman confirms
-`dev` is bug-free and says to release. Follow [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md).
+`release`, `checkpoint` and `deploy` are separate: `release` only bumps the versions and commits
+`chore(release): X.Y.Z` on `dev`; `checkpoint` ships `dev` to `staging` for the full tests and Rahman's review;
+`deploy` ships `staging` to production. Run `release` once, only after Rahman confirms `dev` is bug-free and says to
+release, and `deploy` only after he approves `staging`, on the same day as `release`. Follow [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md).
 
 ```bash
 node deploy.js build
@@ -101,8 +101,10 @@ node deploy.js preview [target-version]
 - `release` bumps every version together (`.versionrc.js`): `package.json`, `package-lock.json`, the seven
   `packages/*/package.json` and `src/lib/site.ts`, where `scripts/version-file.js` also sets `releaseDate` to today
   in Asia/Jakarta. `releaseDate` is the day of the push to `main`; if `deploy` runs on another day, fix it first.
-- `deploy` runs `checkpoint` (`dev` → `staging`), then merges `staging` into `main` with a merge commit and pushes
-  it; the push to `main` triggers Vercel. `main` content always equals `dev` right after a deploy. It then checks
+- `checkpoint` merges `dev` into `staging` and pushes it: CI runs the full e2e suite there. Fix any error on `dev` and
+  run `checkpoint` again. Once CI is green, Rahman reviews `staging`.
+- `deploy` runs only after his OK: it merges the pushed `staging` into `main` with a merge commit and pushes it, so
+  only what was tested and reviewed ships; the push to `main` triggers Vercel. `main` content always equals `dev` right after a deploy. It then checks
   the Vercel CLI login (`vercel whoami`) and runs `vercel --yes`; that step is optional, because the push already
   deploys.
 - Tags come from CI: cloud sessions can't push tags, so `release` pushes only `dev`, and after `deploy` pushes
@@ -120,8 +122,8 @@ Changelog, no `/stats`). Their tags `v0.0.1` and `v0.0.2` still exist on GitHub.
 
 ## Troubleshooting
 
-**`deploy` fails at `git checkout main` or later.** `dev` and `staging` are already pushed and nothing needs
-cleaning up; re-run `deploy`.
+**`deploy` fails halfway.** `staging` is already pushed and nothing needs cleaning up; go back to `dev` and re-run
+`deploy`.
 
 **Version came out wrong.** `prebump.js` output always wins, so `--release-as` passed straight to
 `commit-and-tag-version` has no effect. Check `node deploy.js preview`, then pass the target with
@@ -144,6 +146,7 @@ npm version 0.0.0 --no-git-tag-version        # only if package.json is not 0.0.
 # rewrite the CHANGELOG 0.0.0 entry by hand and commit it, then:
 git commit --allow-empty -m "chore(release): 0.0.0"
 git push origin dev
+npm run checkpoint   # wait for green CI on staging and Rahman's OK, then:
 npm run deploy
 gh api -X POST repos/rahmanhp/liteicons/actions/workflows/tag.yml/dispatches -f ref=main -f "inputs[retag]=0.0.0"
 ```

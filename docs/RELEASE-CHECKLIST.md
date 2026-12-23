@@ -43,7 +43,8 @@ On Dec 16, 2026: the revamp (R1–R6) is on `dev` for Rahman's review at https:/
 ### Release
 
 - [ ] Empty `chore(release): 0.0.0` commit on `dev`, pushed after the last change to `.github/workflows/`
-- [ ] `npm run deploy` (updates `staging` and `main`); Vercel production READY
+- [ ] `npm run checkpoint`; CI on `staging` green (full e2e suite; fix errors on `dev`), then Rahman reviews `staging`
+- [ ] After his OK: `npm run deploy` (`staging` → `main`); Vercel production READY
 - [ ] "Tag releases" run with `retag` 0.0.0 (`gh api -X POST repos/rahmanhp/liteicons/actions/workflows/tag.yml/dispatches -f ref=main -f "inputs[retag]=0.0.0"`);
       `v0.0.0` points at the new release commit (`git ls-remote --tags origin`)
 - [ ] The IndexNow run started by the production deployment is green

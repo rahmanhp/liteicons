@@ -26,21 +26,22 @@ archived notes: [docs/](docs).
 - Develop, fix and test only on `dev`. A push to `dev` only creates a Vercel preview
   (https://liteicons-dev.vercel.app) — that preview is where changes get checked.
 - Release only after Rahman confirms `dev` is bug-free and explicitly says to release; then `release` once and
-  `deploy` (updates `staging` and `main` together). Never push to `staging` or `main` on your own, and never run
-  `npm run checkpoint` / `npm run deploy` before that go-ahead.
+  `npm run checkpoint` (`dev` → `staging`, runs the full e2e suite). Fix errors on `dev` and run `checkpoint` again
+  until `staging` is green, then Rahman reviews `staging`; run `npm run deploy` (`staging` → `main`) only after his OK.
+  Never push to `staging` or `main` before those go-aheads.
 - Fixes to a feature that has not reached production go into the pending release, not a separate patch version.
 - `CHANGELOG.md` and the Docs changelog (`src/app/docs/page.tsx`) are written by hand (user-facing language, same
   style as earlier entries) before running `release`; `.versionrc.js` skips the generated changelog.
-- Before calling work done: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run test:e2e`,
-  then check the change in the browser at desktop (1440), the header breakpoint (1080 and 1079), tablet (768) and
+- Before calling work done: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and the e2e specs
+  the change touches, then check the change in the browser at desktop (1440), the header breakpoint (1080 and 1079), tablet (768) and
   mobile (375), in light and dark. In this cloud sandbox, run e2e with
   `PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium`.
 - A new flow or route gets an e2e test in `tests/e2e/`. Accessibility issues found by axe are fixed, not
   silenced, unless Rahman says otherwise.
 - After a push, wait for the Vercel preview to be Ready and check the change there before reporting the work as done.
-- Checks run only in the sandbox: CI (`ci.yml`) starts only by hand (a backup), so run every check above, the full
-  e2e suite included, before each push to `dev` and before `release`, and report what passed; bundle commits into
-  one push when no preview is needed right away.
+- E2e runs in GitHub Actions (`ci.yml`): the smoke set (`@smoke`) on a push to `dev`, the full suite on a push to
+  `staging`. In the sandbox run only the specs a change touches; wait for the CI run to be green after a push. When
+  Actions can't run, see RULES.md. Bundle commits into one push when no preview is needed right away.
 - Figma website snapshots are made once per major version, not every release: before releasing the next major
   (1.0.0, 2.0.0 …), snapshot production as it is, the last release of the current major (e.g. the last 0.x, then
   the last 1.x such as 1.2.8), in the "Lite Icons" file (page Application). The next major usually brings a redesign.

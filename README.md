@@ -64,8 +64,8 @@ source are cut-outs; the extractor converts them to SVG masks so icons work in a
 | `staging` | Release candidate         | https://liteicons-staging.vercel.app (preview) |
 | `main`    | Production                | https://liteicons.vercel.app       |
 
-Flow: `dev` → `staging` → `main`. Work happens on `dev`; `staging` and `main` are updated together by
-`node deploy.js deploy` at release (see [DEVELOPMENT.md](DEVELOPMENT.md)).
+Flow: `dev` → `staging` → `main`. Work happens on `dev`; at release `npm run checkpoint` updates
+`staging` (full tests, then Rahman's review) and `npm run deploy` ships it to `main` (see [DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ## More
 

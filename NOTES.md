@@ -2,7 +2,7 @@
 
 Lite Icons is a free icon set of 1,253 icons in three styles (Stroke, Solid, Twotone) drawn on a 24px grid, with a
 website to browse, customize and download them, npm packages for seven frameworks, a Figma plugin and a Figma
-Community file. Closed source, single author (Rahman HP); the icons are free with credit under the Lite Icons
+Community file. Public repo, not open source, single author (Rahman HP); the icons are free with credit under the Lite Icons
 License.
 
 ## Tech Stack:

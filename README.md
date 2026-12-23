@@ -1,7 +1,7 @@
 # Lite Icons
 
 Free lightweight icons for everyone: 1,253 icons in three styles — Solid, Stroke and Twotone — drawn
-on a 24px grid. A closed-source project by Rahman HP; the icons are free to use, with credit, under the Lite Icons License.
+on a 24px grid. By Rahman HP; the icons are free to use, with credit, under the Lite Icons License.
 Live at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 
 ## Features
@@ -75,4 +75,12 @@ Flow: `dev` → `staging` → `main`. Work happens on `dev`; at release `npm run
 - [CHANGELOG.md](CHANGELOG.md)
 - [docs/SEO.md](docs/SEO.md) — SEO setup and Google Search Console steps
 - [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md) — release checklist for the next version (past ones in `docs/history/`)
-- License: [Lite Icons License](LICENSE) — free for personal and commercial use, credit required, no reselling
+## Feedback
+
+[Request an icon](https://github.com/rahmanhp/liteicons/issues/new?template=icon-request.yml), or [open an issue](https://github.com/rahmanhp/liteicons/issues/new/choose)
+to report a bug or make a suggestion. Questions and ideas go to [Discussions](https://github.com/rahmanhp/liteicons/discussions).
+
+## License
+
+[Lite Icons License](LICENSE), © Rahman HP. Free for personal and commercial use, credit required, no reselling. The
+website code is public to read, not to reuse. Fonts keep [their own licenses](THIRD_PARTY_NOTICES.md).

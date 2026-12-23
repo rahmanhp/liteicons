@@ -10,12 +10,14 @@ The current version is **0.0.1**. The date is the push to `main` (Asia/Jakarta).
 ### Added
 
 - Install commands in the docs come in tabs for npm, pnpm, yarn and bun, and remember the one you pick on every page.
-- Every docs page has Ask in Discussions beside Give feedback, which now opens the Lite Feedback forms.
+- Every docs page has Ask in Discussions beside Give feedback, which now opens a form on GitHub.
 - Package names and the icon data in the docs link to the page that explains them.
 
 ### Changed
 
-- Request an icon opens the icon request form on Lite Feedback, with your search filled in.
+- The License page says what the Lite Icons License asks: free for personal and commercial work, credit once, no
+  reselling.
+- Request an icon opens the icon request form on GitHub, with your search filled in.
 - The docs sidebar opens only the section you are in, and the Lite ecosystem links, as on Lite.
 
 ### Fixed

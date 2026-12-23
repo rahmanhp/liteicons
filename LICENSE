@@ -36,5 +36,14 @@ code or otherwise), including versions you have modified.
    NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT
    OF OR IN CONNECTION WITH THE ICONS OR THEIR USE.
 
-This license covers the Icons only. The source code of the Lite Icons website is not covered by it
-and is not licensed for reuse.
+8. The rest of this repository. The code of the Lite Icons website and Figma plugin, the build scripts, the tests and
+   the documents are public so you can read them. They are not open source: you may not copy, republish, host or
+   sell them, or a modified version of them, without written permission from the author. GitHub's Terms of Service
+   still let you view and fork a public repository on GitHub; a fork gives you no further rights.
+   Exception: the code of the @liteds/icons* npm packages may be used, copied and modified as part of your projects,
+   under sections 1 to 7, together with the Icons it renders.
+
+9. Figma Community and other people's work. The free Lite Icons file on Figma Community is shared under Creative
+   Commons Attribution 4.0 (CC BY 4.0), as Figma requires, for copies taken from that file. Third-party software and
+   fonts stay under their own licenses (see THIRD_PARTY_NOTICES.md in the repository). This license does not limit
+   rights those licenses give you, or rights you already have in an earlier version released under another license.

@@ -5,6 +5,14 @@
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://liteicons.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahmanhp/liteicons.git",
+    "directory": "packages/icons-svelte"
+  },
+  "bugs": {
+    "url": "https://github.com/rahmanhp/liteicons/issues"
+  },
   "keywords": [
     "svelte",
     "sveltekit",

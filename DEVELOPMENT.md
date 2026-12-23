@@ -1,7 +1,7 @@
 # Development
 
-Lite Icons is a closed-source project with a single author, Rahman HP. The repository is private and
-every change comes from the author; outside contributions are not accepted. The icons themselves are free
+Lite Icons has a single author, Rahman HP. The repository is public to read, not open source (see
+[LICENSE](LICENSE)); nothing is merged without the author's review. The icons themselves are free
 to use, with credit, under the Lite Icons License (see [LICENSE](LICENSE)); the website source code is not
 licensed for reuse.
 
@@ -183,8 +183,11 @@ versions with the site again (`.versionrc.js`) and publishing goes back to `main
   only get a trusted publisher once it exists on npm: for its first publish, Rahman creates a short-lived granular token
   and saves it as the `NPM_TOKEN` secret, the Publish step gets `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}` for that one
   run, then the trusted publisher is added and the token, the secret and the env line are removed. npm may hold a
-  brand-new package as staged: Rahman approves it in npmjs.com → Staged Packages (2FA). The repository is private, so
-  packages are published without provenance.
+  brand-new package as staged: Rahman approves it in npmjs.com → Staged Packages (2FA). The repository is
+  public, so npm adds a provenance statement and checks that `repository.url` in every `packages/*/package.json` is this
+  repo. The workflow stamps the license and those links after the build (`scripts/stamp-packages.js`).
+- To publish an older release, dispatch from `dev` with that release as the source (`-f 'inputs[source]=<tag or commit>'`),
+  always oldest first: each publish takes the `latest` dist-tag.
 - npm never accepts the same version twice: bump `version` in every `package.json` under `packages/` before publishing again.
 
 ## Figma plugin (`figma-plugin/`)

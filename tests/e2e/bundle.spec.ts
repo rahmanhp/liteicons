@@ -4,7 +4,7 @@ import { unzipSync } from "fflate";
 import { openPage } from "./helpers";
 
 test.describe("bundle", () => {
-  test("adds icons with their own style and color, then downloads one ZIP", async ({ page }) => {
+  test("adds icons with their own style and color, then downloads one ZIP", { tag: "@smoke" }, async ({ page }) => {
     await openPage(page, "/icons/house");
     await page.getByRole("button", { name: "Add to bundle" }).click();
     await expect(page.getByRole("button", { name: "In bundle" })).toBeVisible();

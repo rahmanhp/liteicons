@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { ROUTES, openPage, useTheme } from "./helpers";
+import { ROUTES, openPage, smokeTag, useTheme } from "./helpers";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const PAGES = [...ROUTES, "/icons?icon=heart", "/icons?q=zzzz", "/not-a-page"];
@@ -13,7 +13,7 @@ for (const theme of ["light", "dark"] as const) {
     test.beforeEach(async ({ page }) => useTheme(page, theme));
 
     for (const url of PAGES) {
-      test(`${url} has no WCAG A/AA violations`, async ({ page }) => {
+      test(`${url} has no WCAG A/AA violations`, { tag: smokeTag(url) }, async ({ page }) => {
         await openPage(page, url);
         const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
         expect(summary(violations)).toEqual([]);

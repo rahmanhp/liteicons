@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { openPage } from "./helpers";
 
 test.describe("icon browser", () => {
-  test("searches by name and tag, and keeps the view in the URL", async ({ page }) => {
+  test("searches by name and tag, and keeps the view in the URL", { tag: "@smoke" }, async ({ page }) => {
     await openPage(page, "/icons");
     await expect(page.getByRole("heading", { level: 1, name: "1,253 free icons" })).toBeVisible();
     await expect(page.locator('[data-slug="heart"] svg')).toBeAttached();
@@ -36,7 +36,7 @@ test.describe("icon browser", () => {
     await expect(page.locator('[data-slug="heart"]')).toHaveCount(0);
   });
 
-  test("opens an icon's panel, follows the arrow keys and closes with Escape", async ({ page, isMobile }) => {
+  test("opens an icon's panel, follows the arrow keys and closes with Escape", { tag: "@smoke" }, async ({ page, isMobile }) => {
     test.skip(isMobile, "the panel is a bottom sheet on phones (covered below)");
     await openPage(page, "/icons?q=arrow");
     await page.locator('[data-slug="arrow-right"]').click();
@@ -54,7 +54,7 @@ test.describe("icon browser", () => {
     await expect(panel).toBeHidden();
   });
 
-  test("on phones the panel is a sheet", async ({ page, isMobile }) => {
+  test("on phones the panel is a sheet", { tag: "@smoke" }, async ({ page, isMobile }) => {
     test.skip(!isMobile, "phones only");
     await openPage(page, "/icons?icon=heart");
     const sheet = page.getByRole("dialog", { name: "Heart" });
@@ -64,7 +64,7 @@ test.describe("icon browser", () => {
     await expect(page).toHaveURL(/\/icons$/);
   });
 
-  test("copies the SVG", async ({ page, context, isMobile }) => {
+  test("copies the SVG", { tag: "@smoke" }, async ({ page, context, isMobile }) => {
     test.skip(isMobile, "clipboard permissions are desktop-only in this setup");
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await openPage(page, "/icons?icon=heart&color=%23e11d48");

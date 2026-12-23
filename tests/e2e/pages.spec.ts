@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { ROUTES, openPage } from "./helpers";
+import { ROUTES, openPage, smokeTag } from "./helpers";
 
 test.describe("every page", () => {
   for (const path of ROUTES) {
-    test(`${path} renders one h1, a description and a canonical URL`, async ({ page }) => {
+    test(`${path} renders one h1, a description and a canonical URL`, { tag: smokeTag(path) }, async ({ page }) => {
       const res = await page.goto(path);
       expect(res?.status()).toBe(200);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
@@ -13,7 +13,7 @@ test.describe("every page", () => {
     });
   }
 
-  test("an unknown page or icon answers 404 with ways on", async ({ page }) => {
+  test("an unknown page or icon answers 404 with ways on", { tag: "@smoke" }, async ({ page }) => {
     expect((await page.goto("/icons/not-a-real-icon"))?.status()).toBe(404);
     const res = await page.goto("/not-a-page");
     expect(res?.status()).toBe(404);
@@ -63,7 +63,7 @@ test.describe("packages", () => {
 });
 
 test.describe("SEO files", () => {
-  test("the sitemap lists the pages and every icon page", async ({ request }) => {
+  test("the sitemap lists the pages and every icon page", { tag: "@smoke" }, async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     expect(xml).toContain("<loc>https://liteicons.vercel.app/icons</loc>");
     expect(xml).toContain("<loc>https://liteicons.vercel.app/docs/react</loc>");

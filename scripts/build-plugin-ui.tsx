@@ -2,7 +2,7 @@
  * Builds the Figma plugin panel, figma-plugin/ui.html, from figma-plugin/src/ui.html. Figma loads the panel as one
  * file with no network access to anything but liteicons.vercel.app, so the build inlines what the page needs from
  * Lite: the color and type tokens (@liteds/tokens, Dark when Figma is dark), Manrope (latin, as a data URL), the
- * Lite Icons logo (the site's) and the UI icons (@liteds/icons-react).
+ * UI icons (@liteds/icons-react).
  * Run: npm run plugin:build. A unit test fails when figma-plugin/ui.html is out of date.
  */
 import fs from "node:fs";

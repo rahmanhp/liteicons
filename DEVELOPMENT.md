@@ -109,7 +109,7 @@ node deploy.js preview [target-version]
   deploys.
 - Tags come from CI: cloud sessions can't push tags, so `release` pushes only `dev`, and after `deploy` pushes
   `main` the "Tag releases" workflow (`.github/workflows/tag.yml`) tags every `chore(release): X.Y.Z` commit
-  since the newest tag as `vX.Y.Z`. If it fails or a tag is missing, the cloud session re-runs it
+  since the newest tag as `vX.Y.Z`. It then gives every tag without one a GitHub Release, with that version's notes from the site's changelog (`scripts/release-notes.js`). If it fails or a tag is missing, the cloud session re-runs it
   (`gh api -X POST repos/rahmanhp/liteicons/actions/workflows/tag.yml/dispatches -f ref=main`); tags are never
   made by hand. To move a tag after a version reset, see [Reset version](#reset-version).
 - After the deploy, publish the npm packages (see [npm packages](#npm-packages-packages)).

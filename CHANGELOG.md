@@ -5,6 +5,25 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 The current version is **0.0.1**. The date is the push to `main` (Asia/Jakarta).
 
+## [0.0.2] — Unreleased
+
+### Added
+
+- Install commands in the docs come in tabs for npm, pnpm, yarn and bun, and remember the one you pick on every page.
+- Every docs page has Ask in Discussions beside Give feedback, which now opens the Lite Feedback forms.
+- Package names and the icon data in the docs link to the page that explains them.
+
+### Changed
+
+- Request an icon opens the icon request form on Lite Feedback, with your search filled in.
+- The docs sidebar opens only the section you are in, and the Lite ecosystem links, as on Lite.
+
+### Fixed
+
+- Tabs and the search field no longer draw a blue ring or a gray tint when clicked or focused.
+- Inline code in the docs wraps on small screens instead of running off the page.
+- Safari on iPhone and iPad, home screens and older browsers show the Lite Icons icon instead of an old or blank one.
+
 ## [0.0.1] — 2026-12-19
 
 ### Fixed

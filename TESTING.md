@@ -74,7 +74,8 @@ Shared setup lives in `helpers.ts`: `ROUTES` (every static route; a new route ge
 - **`bundle.spec.ts`**: adding icons with their own style and color, migration from the old `lite-icons-bundle`
   key to `liteds:icons-bundle`, the ZIP contents, remove and clear.
 - **`site.spec.ts`**: the search dialog, header and menu navigation, the favicon following the site theme, "Find a
-  page" and the Lite ecosystem links in the sidebar and drawer, Copy page, and the theme toggle surviving a reload.
+  page", the sections that start open and the Lite ecosystem links in the sidebar and drawer, Copy page, and the theme
+  toggle surviving a reload.
 - **`layout.spec.ts`**: no route scrolls sideways at 1440, 1024, 768 or 375px (desktop project).
 - **`a11y.spec.ts`**: axe-core (WCAG 2.1 A/AA) on every route in `ROUTES`, the details panel, the no-results
   state and the 404 page, plus the bundle, Download all and search dialogs, in Light and Dark.

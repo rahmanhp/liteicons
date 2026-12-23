@@ -151,7 +151,8 @@ npm run deploy
 gh api -X POST repos/rahmanhp/liteicons/actions/workflows/tag.yml/dispatches -f ref=main -f "inputs[retag]=0.0.0"
 ```
 
-`retag` deletes `v0.0.0` and makes it again on the newest `chore(release): 0.0.0` commit; without it the old tag
+`retag` moves `v0.0.0` in place to the newest `chore(release): 0.0.0` commit (never delete a tag first: that turns its
+GitHub Release into a draft, which only Rahman can publish again); without it the old tag
 stays on the old release commit. Tags of versions above 0.0.0 (`v0.0.1`, `v0.0.2`) are not removed by it, so the
 next releases skip those numbers or the old tags are retagged the same way. The release commit must come after
 any change to `.github/workflows/`: GitHub refuses (403) a workflow token that tags a commit whose workflow files

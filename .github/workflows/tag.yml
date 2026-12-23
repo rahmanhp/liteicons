@@ -39,11 +39,15 @@ jobs:
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "Not a version: $VERSION"; exit 1; fi
           sha=$(git log -1 --format=%H --fixed-strings --grep="chore(release): $VERSION" HEAD)
           if [ -z "$sha" ]; then echo "No release commit for $VERSION"; exit 1; fi
-          gh api -X DELETE "repos/$REPO/git/refs/tags/v$VERSION" || true
           tag=$(gh api "repos/$REPO/git/tags" -f tag="v$VERSION" -f message="chore(release): $VERSION" \
             -f object="$sha" -f type=commit -f "tagger[name]=github-actions[bot]" \
             -f "tagger[email]=41898282+github-actions[bot]@users.noreply.github.com" --jq .sha)
-          gh api "repos/$REPO/git/refs" -f ref="refs/tags/v$VERSION" -f sha="$tag" --jq .ref
+          # Moved in place, never deleted first: deleting a tag turns its GitHub Release into a draft.
+          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
+            gh api -X PATCH "repos/$REPO/git/refs/tags/v$VERSION" -f sha="$tag" -F force=true --jq .ref
+          else
+            gh api "repos/$REPO/git/refs" -f ref="refs/tags/v$VERSION" -f sha="$tag" --jq .ref
+          fi
           echo "Moved v$VERSION to $sha"
       - name: Create missing tags
         if: ${{ !inputs.retag }}

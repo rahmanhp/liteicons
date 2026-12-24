@@ -5,15 +5,15 @@ import XCTest
 @testable import LiteDSIcons
 
 final class LiteIconImageTests: XCTestCase {
-  /// Alpha (0 to 255) of a pixel, with the icon drawn at 24 × 24 pixels.
-  private func alpha(_ icon: LiteIcon, _ style: LiteIcon.Style, x: Int, y: Int) throws -> UInt8 {
+  /// Alpha (0 to 255) at a point of the 24 × 24 grid, drawn 10 times larger so edges don't blur into it.
+  private func alpha(_ icon: LiteIcon, _ style: LiteIcon.Style, x: CGFloat, y: CGFloat) throws -> UInt8 {
     let space = CGColorSpaceCreateDeviceRGB()
-    let context = try XCTUnwrap(CGContext(data: nil, width: 24, height: 24, bitsPerComponent: 8, bytesPerRow: 96, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
-    context.translateBy(x: 0, y: 24)
-    context.scaleBy(x: 1, y: -1)
+    let context = try XCTUnwrap(CGContext(data: nil, width: 240, height: 240, bitsPerComponent: 8, bytesPerRow: 960, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+    context.translateBy(x: 0, y: 240)
+    context.scaleBy(x: 10, y: -10)
     icon.draw(style, in: context)
     let data = try XCTUnwrap(context.data).assumingMemoryBound(to: UInt8.self)
-    return data[y * 96 + x * 4 + 3]
+    return data[Int(y * 10) * 960 + Int(x * 10) * 4 + 3]
   }
 
   func testDrawing() throws {
@@ -25,8 +25,8 @@ final class LiteIconImageTests: XCTestCase {
 
   func testCutOut() throws {
     // The dot of the Solid printer is a hole.
-    XCTAssertEqual(try alpha(.print, .solid, x: 16, y: 9), 0)
-    XCTAssertEqual(try alpha(.print, .solid, x: 12, y: 9), 255)
+    XCTAssertEqual(try alpha(.print, .solid, x: 16, y: 9.5), 0)
+    XCTAssertEqual(try alpha(.print, .solid, x: 12, y: 9.5), 255)
   }
 
   func testTemplateImage() {

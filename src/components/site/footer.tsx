@@ -33,6 +33,7 @@ function columns(): { title: string; links: FooterLink[] }[] {
       links: [
         { label: t.lite, href: SITE.ecosystem.lite, external: true },
         { label: t.liteLogos, href: SITE.ecosystem.liteLogos, external: true },
+        { label: t.liteFonts, href: SITE.ecosystem.liteFonts, external: true },
       ],
     },
     {

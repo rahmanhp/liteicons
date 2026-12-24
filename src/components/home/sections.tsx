@@ -12,6 +12,7 @@ import {
   StarSolidIcon,
   CubeStrokeIcon,
   RocketStrokeIcon,
+  TextAaStrokeIcon,
 } from "@liteds/icons-react";
 import { Badge } from "@liteds/react/badge";
 import NextLink from "next/link";
@@ -122,12 +123,12 @@ export function Categories() {
   );
 }
 
-/** Figma `Section / Lite ecosystem`: Lite, Lite Icons ("You’re here") and Lite Logos. */
+/** Figma `Section / Lite ecosystem`: Lite, Lite Icons ("You’re here"), Lite Logos and Lite Fonts. */
 export function Ecosystem() {
   const e = t.ecosystem;
   return (
     <HomeSection id="ecosystem" eyebrow={e.eyebrow} title={e.title} lead={e.lead}>
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <div className={CARD}>
           <IconTile className="size-10 border-0 bg-primary text-primary-fg">
             <CubeStrokeIcon />
@@ -164,6 +165,16 @@ export function Ecosystem() {
           ) : (
             <p className="mt-auto pt-4 text-small font-medium text-fg-muted">{e.logos.soon}</p>
           )}
+        </div>
+        <div className={CARD}>
+          <IconTile className="size-10 border-0 bg-primary text-primary-fg">
+            <TextAaStrokeIcon />
+          </IconTile>
+          <h3 className="mt-3 text-h5 font-semibold text-fg">{e.fonts.title}</h3>
+          <p className="text-small text-fg-muted">{e.fonts.text}</p>
+          <ArrowLink href={SITE.ecosystem.liteFonts} external className="mt-auto pt-4 text-small">
+            {e.fonts.link}
+          </ArrowLink>
         </div>
       </div>
     </HomeSection>

@@ -6,4 +6,5 @@ import { SITE } from "@/lib/site";
 export const ECOSYSTEM: SidebarItem[] = [
   { label: copy.site.footer.lite, href: SITE.ecosystem.lite },
   { label: copy.site.footer.liteLogos, href: SITE.ecosystem.liteLogos },
+  { label: copy.site.footer.liteFonts, href: SITE.ecosystem.liteFonts },
 ];

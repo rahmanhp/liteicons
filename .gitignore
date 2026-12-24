@@ -74,4 +74,5 @@ AGENTS.md
 /native/windows/**/bin/
 /native/windows/**/obj/
 /native/windows/artifacts/
+.mono/
 /native/windows/LiteDS.Icons/Generated/

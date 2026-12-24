@@ -1,25 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
-
-  <!-- A small WinUI app that draws every icon, checks the pixels of a few and exits with 0 when all is well. -->
+  <!-- Installs LiteDS.Icons as an app would, from the packed .nupkg in native/windows/artifacts, and draws every icon. -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
-    <RootNamespace>LiteDS.Icons.Tests</RootNamespace>
     <Platforms>x64</Platforms>
-    <Platform>x64</Platform>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-    <SelfContained>true</SelfContained>
     <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
-    <Nullable>enable</Nullable>
+    <SelfContained>true</SelfContained>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
-
   <ItemGroup>
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001" />
-    <ProjectReference Include="../LiteDS.Icons/LiteDS.Icons.csproj" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="$(WindowsAppSdkVersion)" />
+    <PackageReference Include="LiteDS.Icons" Version="$(Version)" />
   </ItemGroup>
-
 </Project>

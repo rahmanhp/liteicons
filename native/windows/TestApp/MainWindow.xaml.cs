@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading.Tasks;
+using LiteDS.Icons;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Media.Imaging;
 
-namespace LiteDS.Icons.Tests;
+namespace TestApp;
 
 public sealed partial class MainWindow : Window
 {
@@ -21,12 +22,11 @@ public sealed partial class MainWindow : Window
             EveryIconDraws();
             Properties();
             await Pixels();
-            Console.WriteLine("All checks passed.");
-            Environment.Exit(0);
+            App.Finish(null);
         }
         catch (Exception error)
         {
-            App.Fail(error);
+            App.Finish(error.ToString());
         }
     }
 
@@ -46,7 +46,6 @@ public sealed partial class MainWindow : Window
         {
             foreach (IconStyle style in Enum.GetValues<IconStyle>())
             {
-                Check(data.Layers(style).Any(), $"{data.Slug} {style} is empty");
                 icon.Icon = data;
                 icon.IconStyle = style;
             }

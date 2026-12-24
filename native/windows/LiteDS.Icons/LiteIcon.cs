@@ -43,14 +43,12 @@ public sealed partial class LiteIcon : UserControl
         nameof(Title), typeof(string), typeof(LiteIcon), new PropertyMetadata(null, (d, _) => ((LiteIcon)d).Describe()));
 
     private readonly Canvas canvas = new() { Width = Grid, Height = Grid };
-    private readonly Viewbox viewbox;
 
     /// <summary>Creates an empty icon; set <see cref="Icon"/> to show one.</summary>
     public LiteIcon()
     {
         IsTabStop = false;
-        viewbox = new Viewbox { Child = canvas };
-        Content = viewbox;
+        Content = new Viewbox { Child = canvas };
         RegisterPropertyChangedCallback(ForegroundProperty, (d, _) => ((LiteIcon)d).Paint());
         Resize();
         Describe();
@@ -119,8 +117,9 @@ public sealed partial class LiteIcon : UserControl
 
     private void Resize()
     {
-        viewbox.Width = Size;
-        viewbox.Height = Size;
+        // On the control itself, so it doesn't stretch across its parent.
+        Width = Size;
+        Height = Size;
     }
 
     private void Describe()

@@ -75,9 +75,9 @@ describe("native packages", () => {
 
   it("reads the version from package.json only", () => {
     const gradle = fs.readFileSync(path.join(root, "native/android/icons/build.gradle.kts"), "utf8");
-    const csproj = fs.readFileSync(path.join(root, "native/windows/LiteDS.Icons/LiteDS.Icons.csproj"), "utf8");
+    const props = fs.readFileSync(path.join(root, "native/windows/Directory.Build.props"), "utf8");
     expect(gradle).toContain("../../package.json");
-    expect(csproj).toContain("../../../package.json");
-    expect(gradle + csproj).not.toContain(JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version);
+    expect(props).toContain("$(LiteRoot)package.json");
+    expect(gradle + props).not.toContain(JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version);
   });
 });

@@ -6,9 +6,7 @@
     <RootNamespace>LiteDS.Icons</RootNamespace>
     <AssemblyName>LiteDS.Icons</AssemblyName>
     <UseWinUI>true</UseWinUI>
-    <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <LangVersion>12</LangVersion>
     <IsTrimmable>true</IsTrimmable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -16,12 +14,6 @@
     <EnableCoreMrtTooling>false</EnableCoreMrtTooling>
     <!-- Lets it compile on Linux too. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-  </PropertyGroup>
-
-  <!-- One version for the site and every package: the one in the package.json at the root of the repository. -->
-  <PropertyGroup>
-    <PackageJson>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../../package.json'))</PackageJson>
-    <Version>$([System.Text.RegularExpressions.Regex]::Match($(PackageJson), '"version": "([^"]+)"').Groups[1].Value)</Version>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -43,11 +35,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <InternalsVisibleTo Include="LiteDS.Icons.Tests" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="$(WindowsAppSdkVersion)" />
   </ItemGroup>
 
   <ItemGroup>

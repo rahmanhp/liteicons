@@ -73,15 +73,16 @@ jobs:
       - run: npm run native:build
       - run: dotnet pack LiteDS.Icons -c Release -o artifacts
         working-directory: native/windows
-      - run: dotnet build LiteDS.Icons.Tests -c Release -o ${{ runner.temp }}/tests
+      - name: Build an app with the package
+        run: dotnet build TestApp -c Release -p:Platform=x64 -o TestApp/out
         working-directory: native/windows
-      # A windowed app: PowerShell only waits for it, and reads its exit code, through Start-Process.
-      - name: Draw every icon
+      - name: Draw every icon in the running app
+        working-directory: native/windows
         run: |
-          $app = Start-Process "$env:RUNNER_TEMP/tests/LiteDS.Icons.Tests.exe" -PassThru -NoNewWindow -RedirectStandardOutput out.txt -RedirectStandardError err.txt
-          if (-not $app.WaitForExit(180000)) { $app.Kill(); Get-Content out.txt, err.txt; throw "The test app did not finish" }
-          Get-Content out.txt, err.txt
-          if ($app.ExitCode -ne 0) { throw "The test app failed with $($app.ExitCode)" }
+          $app = Start-Process TestApp/out/TestApp.exe -PassThru
+          if (-not $app.WaitForExit(120000)) { $app.Kill(); throw "The app did not finish in 120 seconds" }
+          if (Test-Path TestApp/out/result.txt) { Get-Content TestApp/out/result.txt }
+          if ($app.ExitCode -ne 0) { throw "Exit code $($app.ExitCode)" }
       - uses: actions/upload-artifact@v7
         with:
           name: nuget

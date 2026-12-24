@@ -39,6 +39,10 @@ only the specs a change touches. When Actions can't run (billing or quota), run 
 - **`package.test.ts`**: builds both npm packages; `@liteds/icons-react` renders icons with React (same paths as the website, unique mask
   ids, props), loads it with `require()`, type-checks a TypeScript usage file, and checks tree-shaking; `@liteds/icons` checks `toSvg` output, escaping,
   unique mask ids, require(), types and tree-shaking.
+- **`native.test.ts`**: the data of the Swift, Android and Windows packages: every icon and style is drawn and compared
+  with its SVG pixel by pixel, names are unique, and the committed Swift files are up to date. Each package also has its
+  own tests in `native/` (XCTest, JUnit with Robolectric, and a small WinUI app that draws every icon), run by
+  `native.yml` on macOS, Ubuntu and Windows.
 - **`release.test.ts`**: the release date format ("1 Dec 2026").
 
 ### Component tests — `tests/unit/components`

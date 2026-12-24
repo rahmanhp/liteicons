@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>LiteDS.Icons</RootNamespace>
+    <AssemblyName>LiteDS.Icons</AssemblyName>
+    <UseWinUI>true</UseWinUI>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>12</LangVersion>
+    <IsTrimmable>true</IsTrimmable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- No XAML files or resources, so there is no resource index (.pri) to build. -->
+    <EnableCoreMrtTooling>false</EnableCoreMrtTooling>
+    <!-- Lets it compile on Linux too. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!-- One version for the site and every package: the one in the package.json at the root of the repository. -->
+  <PropertyGroup>
+    <PackageJson>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../../package.json'))</PackageJson>
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($(PackageJson), '"version": "([^"]+)"').Groups[1].Value)</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>LiteDS.Icons</PackageId>
+    <Title>Lite Icons for Windows</Title>
+    <Authors>Rahman HP</Authors>
+    <Copyright>Copyright (c) 2026 Rahman HP</Copyright>
+    <Description>1,253 free icons for WinUI 3 in Stroke, Solid and Twotone, drawn on a 24px grid. Free with credit.</Description>
+    <PackageTags>icons;winui;winui3;windows;xaml;svg;stroke;solid;twotone;liteds</PackageTags>
+    <PackageProjectUrl>https://liteicons.vercel.app</PackageProjectUrl>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <RepositoryUrl>https://github.com/rahmanhp/liteicons</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="LiteDS.Icons.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../LICENSE" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="../../../public/icon-192.png" Pack="true" PackagePath="/icon.png" Visible="false" />
+  </ItemGroup>
+
+</Project>

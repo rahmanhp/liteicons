@@ -36,6 +36,11 @@ export const SITE = {
     liteLogos: "https://litelogos.vercel.app",
   },
   npm: (name: string) => `https://www.npmjs.com/package/${name}`,
+  /** The native packages: Swift Package Manager reads the repo itself, Android is on Maven Central, Windows on NuGet. */
+  swiftPackageUrl: "https://github.com/rahmanhp/liteicons",
+  mavenUrl: "https://central.sonatype.com/artifact/io.github.rahmanhp/liteds-icons",
+  mavenId: "io.github.rahmanhp:liteds-icons",
+  nugetUrl: "https://www.nuget.org/packages/LiteDS.Icons",
   cdn: "https://cdn.jsdelivr.net/npm/@liteds/icons",
 } as const;
 

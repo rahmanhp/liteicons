@@ -1,0 +1,61 @@
+## Installation
+
+Needs WinUI 3 with Windows App SDK 1.8 or later, .NET 8 or later and Windows 10 1809 or later. Add the package from NuGet:
+
+```powershell
+dotnet add package LiteDS.Icons
+```
+
+## Basic usage
+
+Pick an icon from `LiteIcons` with `x:Bind` and show it with `LiteIcon`.
+
+```xaml
+<Button xmlns:icons="using:LiteDS.Icons">
+    <icons:LiteIcon Icon="{x:Bind icons:LiteIcons.Heart}" Size="20" Title="Like" />
+</Button>
+```
+
+The same in C#:
+
+```csharp
+using LiteDS.Icons;
+
+var icon = new LiteIcon { Icon = LiteIcons.Heart, Size = 20, Title = "Like" };
+```
+
+## Styles
+
+One icon has all three styles. Stroke is the default.
+
+```xaml
+<icons:LiteIcon Icon="{x:Bind icons:LiteIcons.Heart}" />
+<icons:LiteIcon Icon="{x:Bind icons:LiteIcons.Heart}" IconStyle="Solid" />
+<icons:LiteIcon Icon="{x:Bind icons:LiteIcons.Heart}" IconStyle="Twotone"
+                Foreground="Red" SecondaryForeground="Orange" />
+```
+
+## Properties
+
+Without a `Foreground` the icon takes the one of the control it is in, like text.
+
+| Property | Type | Default |
+| --- | --- | --- |
+| `Icon` | `LiteIconData` | required |
+| `IconStyle` | `IconStyle` | `Stroke` |
+| `Size` | `double` | `24` |
+| `Foreground` | `Brush` | the parent’s foreground |
+| `SecondaryForeground` | `Brush` | — (Twotone: the foreground at 20%) |
+| `Title` | `string` | — |
+
+## Every icon
+
+`LiteIcons.All` lists every icon with its name, slug, category and search tags, for a picker of your own. It keeps all icons in your app; without it, trimming drops the icons you don’t use.
+
+## Accessibility
+
+Icons follow the same rules in every package.
+
+<Callout title="Decorative by default">
+  Without a `Title` Narrator skips the icon. Give an icon that stands alone a `Title`, or set `AutomationProperties.Name` on the button around it.
+</Callout>

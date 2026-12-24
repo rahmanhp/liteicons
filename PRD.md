@@ -71,7 +71,12 @@ free for personal and commercial use with credit under the Lite Icons License; t
 - Same icon names and props everywhere (`HeartStrokeIcon`, `HeartSolidIcon`, `HeartTwotoneIcon`, as in Figma; per-style entries drop the style; `size`, `color`,
   `title`), per-style entries, tree-shakable, typed, with `icons.json` metadata.
 
-### 5.8 Figma
+### 5.8 Native packages
+- Swift (`LiteDSIcons`, Swift Package Manager), Android (`io.github.rahmanhp:liteds-icons`, Jetpack Compose) and Windows
+  (`LiteDS.Icons`, WinUI 3): the same names, options and defaults as npm (style, size, color, second color, title), an
+  `all` list with metadata, and unused icons dropped from release builds.
+
+### 5.9 Figma
 - Plugin: search, pick style, size and color, click or drag to insert editable vectors (Figma and FigJam).
 - Community file: every icon as a component with a Style variant, grouped by category, with a cover, a getting
   started page and a categories table.
@@ -87,9 +92,9 @@ free for personal and commercial use with credit under the Lite Icons License; t
 ## 7. Out of scope (for now)
 
 - Icon requests and user accounts.
-- Non-npm packages (Flutter, Jetpack Compose, VS Code / Open VSX extensions).
+- Other packages (Flutter, VS Code / Open VSX extensions).
 
 ## 8. Versioning
 
-- Website and npm packages share one version. 0.0.0 was the first full release (Dec 18, 2026); 0.0.1 added the
+- Website, npm and native packages share one version. 0.0.0 was the first full release (Dec 18, 2026); 0.0.1 added the
   Figma plugin and file and the framework packages (Dec 3, 2026). See [CHANGELOG.md](CHANGELOG.md).

@@ -84,6 +84,27 @@ export const DOCS: NavGroup[] = [
         description: "A standalone <lite-icon> component plus the icon data. Import only the icons you use.",
         ready: true,
       },
+      {
+        slug: "swift",
+        label: "Swift",
+        title: "Using Swift",
+        description: "A Swift package for iOS, iPadOS and macOS: a SwiftUI view for every icon, and template images for UIKit and AppKit.",
+        ready: true,
+      },
+      {
+        slug: "android",
+        label: "Android",
+        title: "Using Android",
+        description: "A Jetpack Compose library with every icon and style, from Maven Central. It works with or without Material.",
+        ready: true,
+      },
+      {
+        slug: "windows",
+        label: "Windows",
+        title: "Using Windows",
+        description: "A WinUI 3 control for every icon and style, from NuGet.",
+        ready: true,
+      },
     ],
   },
   {

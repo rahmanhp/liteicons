@@ -75,7 +75,7 @@ export const en = {
     code: {
       copy: "Copy code",
       copied: "Copied",
-      languages: { bash: "Terminal", tsx: "React", jsx: "React", ts: "TypeScript", js: "JavaScript", html: "HTML", vue: "Vue", svelte: "Svelte", astro: "Astro", "react-native": "React Native", angular: "Angular", text: "Text", css: "CSS" },
+      languages: { bash: "Terminal", tsx: "React", jsx: "React", ts: "TypeScript", js: "JavaScript", html: "HTML", vue: "Vue", svelte: "Svelte", astro: "Astro", "react-native": "React Native", angular: "Angular", swift: "Swift", kotlin: "Kotlin", gradle: "Gradle", xaml: "XAML", csharp: "C#", powershell: "Terminal", text: "Text", css: "CSS" },
       /** Tabs on an install command; the pick is remembered for every page. */
       packageManager: "Package manager",
       packageManagers: { npm: "npm", pnpm: "pnpm", yarn: "yarn", bun: "bun" },
@@ -249,9 +249,12 @@ export const en = {
   packages: {
     title: "Packages & tools",
     description:
-      "Use Lite Icons the way your project works: packages for JavaScript, React, Vue, React Native, Svelte, Astro and Angular, a CDN, a Figma plugin and library, or one ZIP with everything.",
+      "Use Lite Icons the way your project works: packages for JavaScript, React, Vue, React Native, Svelte, Astro, Angular, Swift, Android and Windows, a CDN, a Figma plugin and library, or one ZIP with everything.",
     soon: "Coming soon",
     viewNpm: "View on npm",
+    viewSwift: "View on GitHub",
+    viewMaven: "View on Maven Central",
+    viewNuget: "View on NuGet",
     readDocs: "Read the docs",
     copyUrl: "Copy URL",
     copied: "Copied",
@@ -265,6 +268,12 @@ export const en = {
       { name: "@liteds/icons-astro", eyebrow: "Astro", docs: "astro", text: "Astro components rendered to plain SVG, with no client JavaScript." },
       { name: "@liteds/icons-angular", eyebrow: "Angular", docs: "angular", text: "A standalone <lite-icon> component plus icon data for every style." },
     ],
+    /** One card per native package, after the npm ones. */
+    native: {
+      swift: { name: "LiteDSIcons", eyebrow: "Swift", docs: "swift", text: "SwiftUI views for iOS, iPadOS and macOS, plus template images for UIKit and AppKit." },
+      android: { name: "liteds-icons", eyebrow: "Android", docs: "android", text: "Jetpack Compose icons with size, color and title parameters. Works with or without Material." },
+      windows: { name: "LiteDS.Icons", eyebrow: "Windows", docs: "windows", text: "A WinUI 3 control that follows the foreground around it, with Size and Title properties." },
+    },
     cdn: { eyebrow: "CDN", title: "jsDelivr", text: "Link to any icon without installing anything. Good for prototypes and plain HTML.", label: "URL" },
     plugin: { eyebrow: "Figma plugin", title: "Lite Icons for Figma", text: "Search all 1,253 icons inside Figma and drop them on the canvas in the style and size you pick.", open: "Open in Figma", guide: "Plugin guide", review: "In review at Figma. It opens here once it’s published." },
     library: { eyebrow: "Figma library", title: "Lite Icons on Figma Community", text: "Every icon as a component with a Style variant, ready to publish as a team library.", duplicate: "Duplicate file", open: "Open in Figma" },
@@ -281,7 +290,7 @@ export const en = {
     pages: {
       icons: { title: "Browse icons", text: (count: number) => `All ${n(count)} icons in Solid, Stroke and Twotone.` },
       docs: { title: "Documentation", text: "Install, use and customize the icons in code." },
-      packages: { title: "Packages & tools", text: "Seven npm packages, the CDN and the Figma plugin." },
+      packages: { title: "Packages & tools", text: "Packages for the web, iOS, macOS, Android and Windows, the CDN and the Figma plugin." },
     },
   },
   changelog: { latest: "Latest" },

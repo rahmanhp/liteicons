@@ -1,0 +1,89 @@
+name: Native packages
+
+# Compiles and tests the Swift, Android and Windows packages, each on its own system, when their code or the icons
+# change, by hand, and before a publish (publish-native.yml). Publishes nothing.
+on:
+  push:
+    branches: [dev, staging]
+    paths:
+      - "native/**"
+      - "!native/**.md"
+      - "icons/**"
+      - "Package.swift"
+      - "scripts/build-native.ts"
+      - "scripts/native-icons.ts"
+      - ".github/workflows/native.yml"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  apple:
+    name: Swift (macOS, iOS)
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test
+      - name: Test on an iOS simulator
+        run: |
+          device=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          ios = [d["udid"] for runtime, list in sorted(devices.items()) if "SimRuntime.iOS" in runtime for d in list if d["name"].startswith("iPhone")]
+          print(ios[-1])')
+          xcodebuild test -quiet -scheme LiteDSIcons -destination "id=$device"
+
+  android:
+    name: Android (Compose)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run native:build
+      - run: ./gradlew testDebugUnitTest lintRelease publishToMavenLocal
+        working-directory: native/android
+
+  windows:
+    name: Windows (WinUI 3)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - run: npm ci
+      - run: npm run native:build
+      - run: dotnet pack LiteDS.Icons -c Release -o artifacts
+        working-directory: native/windows
+      - run: dotnet build LiteDS.Icons.Tests -c Release -o ${{ runner.temp }}/tests
+        working-directory: native/windows
+      # A windowed app: PowerShell only waits for it, and reads its exit code, through Start-Process.
+      - name: Draw every icon
+        run: |
+          $app = Start-Process "$env:RUNNER_TEMP/tests/LiteDS.Icons.Tests.exe" -PassThru -NoNewWindow -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          if (-not $app.WaitForExit(180000)) { $app.Kill(); Get-Content out.txt, err.txt; throw "The test app did not finish" }
+          Get-Content out.txt, err.txt
+          if ($app.ExitCode -ne 0) { throw "The test app failed with $($app.ExitCode)" }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nuget
+          path: native/windows/artifacts/*.nupkg
+          retention-days: 7

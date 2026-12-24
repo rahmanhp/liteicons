@@ -49,6 +49,7 @@ test.describe("packages", () => {
   test("lists the packages, the CDN, the plugin and the downloads", async ({ page }) => {
     await openPage(page, "/packages");
     const packages = ["icons", "icons-react", "icons-vue", "icons-react-native", "icons-svelte", "icons-astro", "icons-angular"].map((name) => `@liteds/${name}`);
+    packages.push("LiteDSIcons", "liteds-icons", "LiteDS.Icons");
     for (const name of [...packages, "jsDelivr", "Lite Icons for Figma", "Lite Icons on Figma Community", "ZIP · SVG and PNG"]) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }

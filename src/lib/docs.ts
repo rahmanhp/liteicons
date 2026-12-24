@@ -4,6 +4,10 @@ import { slug } from "github-slugger";
 import type { PageNavItem } from "@liteds/react/page-nav";
 import type { ReactNode } from "react";
 import { isValidElement } from "react";
+import { SITE } from "@/lib/site";
+
+/** Stands for the current version in the code of a docs page, so install snippets never go stale. */
+export const VERSION_MARK = "%VERSION%";
 
 /** Plain text of rendered MDX children, for heading ids. */
 export function textOf(node: ReactNode): string {
@@ -77,6 +81,7 @@ export function getMarkdown(file: string, title: string, description: string | u
   return (
     out
       .join("\n")
+      .replaceAll(VERSION_MARK, SITE.version)
       .replace(/\]\(\//g, `](${siteUrl}/`)
       .replace(/\n{3,}/g, "\n\n")
       .trim() + "\n"

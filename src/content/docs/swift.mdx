@@ -1,0 +1,83 @@
+## Installation
+
+Needs iOS 16, macOS 13, tvOS 16, watchOS 9 or visionOS 1 or later. In Xcode, choose **File → Add Package Dependencies** and paste the URL of the repository:
+
+```text
+https://github.com/rahmanhp/liteicons
+```
+
+Or add it to your `Package.swift`:
+
+```swift
+dependencies: [
+  .package(url: "https://github.com/rahmanhp/liteicons", from: "%VERSION%"),
+],
+targets: [
+  .target(name: "MyApp", dependencies: [
+    .product(name: "LiteDSIcons", package: "liteicons"),
+  ]),
+]
+```
+
+## Basic usage
+
+Pick an icon with `LiteIcon.` and show it with `LiteIconView`.
+
+```swift
+import LiteDSIcons
+import SwiftUI
+
+struct LikeButton: View {
+  var body: some View {
+    Button(action: {}) {
+      LiteIconView(.heart, size: 20, title: "Like")
+    }
+  }
+}
+```
+
+## Styles
+
+One icon has all three styles. Stroke is the default.
+
+```swift
+LiteIconView(.heart)
+LiteIconView(.heart, style: .solid)
+LiteIconView(.heart, style: .twotone, color: .red, secondaryColor: .orange)
+```
+
+## Parameters
+
+Without a `color` the icon follows the foreground style around it, like text.
+
+| Parameter | Type | Default |
+| --- | --- | --- |
+| `icon` | `LiteIcon` | required |
+| `style` | `LiteIcon.Style` | `.stroke` |
+| `size` | `CGFloat` | `24` |
+| `color` | `Color?` | the foreground style |
+| `secondaryColor` | `Color?` | — (Twotone: the color at 20%) |
+| `title` | `String?` | — |
+
+## Tab bars, UIKit and AppKit
+
+Tab bars, labels and menus only take an `Image`. Make one from the icon; it takes the tint color, like an SF Symbol. Not available on watchOS.
+
+```swift
+Label { Text("Favorites") } icon: { Image(LiteIcon.heart, style: .solid) }
+
+imageView.image = LiteIcon.heart.uiImage(style: .solid, size: 28) // UIKit
+button.image = LiteIcon.heart.nsImage() // AppKit
+```
+
+## Every icon
+
+`LiteIcon.all` lists every icon with its name, slug, category and search tags, for a picker of your own. It keeps all icons in your app; without it, a release build can drop the icons you don’t use.
+
+## Accessibility
+
+Icons follow the same rules in every package.
+
+<Callout title="Decorative by default">
+  Without a `title` VoiceOver skips the icon. Give an icon that stands alone a `title`, or put an `accessibilityLabel` on the button around it.
+</Callout>

@@ -5,6 +5,20 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 The current version is **0.0.2**. The date is the push to `main` (Asia/Jakarta).
 
+## [0.0.3] — Unreleased
+
+### Added
+
+- Lite Icons for Swift: a Swift package for iOS, iPadOS, macOS, tvOS, watchOS and visionOS, with `LiteIconView` for
+  SwiftUI and template images for UIKit and AppKit.
+- Lite Icons for Android: a Jetpack Compose library on Maven Central (`io.github.rahmanhp:liteds-icons`).
+- Lite Icons for Windows: a WinUI 3 control on NuGet (`LiteDS.Icons`).
+- Docs pages for Swift, Android and Windows, and a card for each on Packages.
+
+### Changed
+
+- The Lite Icons License covers the code of the Swift, Android and Windows packages, like the npm ones.
+
 ## [0.0.2] — 2026-12-24
 
 ### Added

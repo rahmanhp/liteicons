@@ -40,7 +40,7 @@ Icons are designed in Figma (Rahman HP › ⤷ Lite Icons) and exported into `ic
 1. Export the `All Categories` frame as SVG with layer names included.
 2. If icons were added or moved, update `scripts/figma-offsets.txt` (one line per component set).
 3. Run `npm run icons:extract -- <export.svg> scripts/figma-offsets.txt`.
-4. Run `npm test` and review the diff in `icons/`.
+4. Run `npm run native:build` (the Swift files are committed), then `npm test`, and review the diff in `icons/`.
 5. If names or search tags changed in the Figma *Icon List*, update `icons/tags.json` (class name → tags;
    the icon's own name is left out). `npm test` checks every icon has tags.
 
@@ -112,7 +112,8 @@ node deploy.js preview [target-version]
   since the newest tag as `vX.Y.Z`. It then gives every tag without one a GitHub Release, with that version's notes from the site's changelog (`scripts/release-notes.js`). If it fails or a tag is missing, the cloud session re-runs it
   (`gh api -X POST repos/rahmanhp/liteicons/actions/workflows/tag.yml/dispatches -f ref=main`); tags are never
   made by hand. To move a tag after a version reset, see [Reset version](#reset-version).
-- After the deploy, publish the npm packages (see [npm packages](#npm-packages-packages)).
+- After the deploy, publish the npm packages (see [npm packages](#npm-packages-packages)) and the native ones (see
+  [Native packages](#native-packages-native)).
 
 ### History
 
@@ -190,6 +191,28 @@ versions with the site again (`.versionrc.js`) and publishing goes back to `main
 - To publish an older release, dispatch from `dev` with that release as the source (`-f 'inputs[source]=<tag or commit>'`),
   always oldest first: each publish takes the `latest` dist-tag.
 - npm never accepts the same version twice: bump `version` in every `package.json` under `packages/` before publishing again.
+
+## Native packages (`native/`)
+
+| Package | Where | For |
+| ------- | ----- | --- |
+| `LiteDSIcons` | `Package.swift` (repo root), `native/apple` | SwiftUI, UIKit, AppKit |
+| `io.github.rahmanhp:liteds-icons` | `native/android/icons` | Jetpack Compose |
+| `LiteDS.Icons` | `native/windows/LiteDS.Icons` | WinUI 3 |
+
+- `npm run native:build` turns `icons/` into Swift, Kotlin and C# (`scripts/build-native.ts`). These platforms have no
+  SVG masks, so `scripts/native-icons.ts` cuts the masks out of the shapes with Paper.js; a unit test compares every
+  icon with its SVG. The Swift files are committed because Swift Package Manager reads the repository; the Kotlin and
+  C# files are built where they are needed.
+- The version is the one in `package.json`: Gradle and MSBuild read it, and Swift uses the release tag.
+- The Android library is built with older versions of Kotlin and Compose on purpose: apps need at least the versions a
+  library is built with. Raise them only for a reason.
+- `native.yml` compiles and tests all three when their code or the icons change. The cloud sandbox can run the Swift
+  data tests, the Android tests and the Windows compile on Linux; SwiftUI, UIKit, AppKit and WinUI drawing only run in
+  that workflow.
+- Publish after the deploy: Actions → **Publish native packages** on `main`, *Dry run* first. Maven Central needs the
+  four secrets of the `release` environment; NuGet uses Trusted Publishing. Swift has no publish step: it is out as soon
+  as the release tag exists.
 
 ## Figma plugin (`figma-plugin/`)
 

@@ -12,6 +12,7 @@ License.
 - Icons source: Figma (Rahman HP › ⤷ Lite Icons), extracted into `icons/`
 - Storage: LocalStorage only (`liteds:icons-bundle`, `liteds:theme`); no server store
 - Packages: `@liteds/icons`, `@liteds/icons-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular` (npm)
+- Native packages: `LiteDSIcons` (Swift), `io.github.rahmanhp:liteds-icons` (Android), `LiteDS.Icons` (Windows)
 - Testing: Vitest (unit), Playwright + axe-core (end-to-end, accessibility)
 - Hosting: Vercel (project `liteicons`, domain liteicons.vercel.app)
 - Design: Figma

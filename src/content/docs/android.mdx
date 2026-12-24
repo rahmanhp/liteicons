@@ -1,0 +1,70 @@
+## Installation
+
+Needs Jetpack Compose 1.9 or later and Android 6.0 (API 23) or later. Add the package from Maven Central to your module’s `build.gradle.kts`:
+
+```gradle
+dependencies {
+    implementation("io.github.rahmanhp:liteds-icons:%VERSION%")
+}
+```
+
+## Basic usage
+
+Pick an icon from `LiteIcons` and show it with `LiteIcon`.
+
+```kotlin
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import liteds.icons.LiteIcon
+import liteds.icons.LiteIcons
+
+@Composable
+fun Like() {
+    LiteIcon(LiteIcons.Heart, size = 20.dp, color = Color.Red, title = "Like")
+}
+```
+
+## Styles
+
+One icon has all three styles. Stroke is the default.
+
+```kotlin
+LiteIcon(LiteIcons.Heart)
+LiteIcon(LiteIcons.Heart, style = IconStyle.Solid)
+LiteIcon(LiteIcons.Heart, style = IconStyle.Twotone, color = Color.Red, secondaryColor = Color.Yellow)
+```
+
+## Parameters
+
+`LiteIcon` doesn’t depend on Material, so it has no text color to follow: set `color` yourself.
+
+| Parameter | Type | Default |
+| --- | --- | --- |
+| `icon` | `LiteIconData` | required |
+| `modifier` | `Modifier` | `Modifier` |
+| `style` | `IconStyle` | `IconStyle.Stroke` |
+| `size` | `Dp` | `24.dp` |
+| `color` | `Color` | `Color.Black` |
+| `secondaryColor` | `Color` | — (Twotone: the color at 20%) |
+| `title` | `String?` | — |
+
+## With Material
+
+`imageVector()` gives the icon to any component that takes an `ImageVector`. Material’s `Icon` colors it with `LocalContentColor`:
+
+```kotlin
+Icon(LiteIcons.Heart.imageVector(IconStyle.Solid), contentDescription = "Like")
+```
+
+## Every icon
+
+`LiteIcons.all` lists every icon with its name, slug, category and search tags, for a picker of your own. It keeps all icons in your app; without it, R8 drops the icons you don’t use.
+
+## Accessibility
+
+Icons follow the same rules in every package.
+
+<Callout title="Decorative by default">
+  Without a `title` TalkBack skips the icon. Give an icon that stands alone a `title`, or a `contentDescription` to the button around it.
+</Callout>

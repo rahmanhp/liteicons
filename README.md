@@ -17,6 +17,8 @@ Live at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
   [`@liteds/icons-svelte`](packages/icons-svelte/README.md), [`@liteds/icons-astro`](packages/icons-astro/README.md),
   [`@liteds/icons-react-native`](packages/icons-react-native/README.md) and
   [`@liteds/icons-angular`](packages/icons-angular/README.md)
+- **Native packages**: [Swift](native/apple/README.md) (SwiftUI, UIKit, AppKit), [Android](native/android/icons/README.md)
+  (Jetpack Compose) and [Windows](native/windows/LiteDS.Icons/README.md) (WinUI 3)
 - **Figma file** on [Figma Community](https://www.figma.com/community/file/1709892085085750842/lite-icons): every icon as
   a component with a Style variant
 - **Figma plugin** ([`figma-plugin/`](figma-plugin/README.md)), on [Figma Community](https://www.figma.com/community/plugin/1709631631139769940) from 0.0.1: search and insert icons in Figma

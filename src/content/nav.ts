@@ -42,6 +42,12 @@ export const DOCS: NavGroup[] = [
         ready: true,
       },
       { slug: "svg", label: "SVG", title: "Using SVG", description: "Every icon is also a plain SVG file. Copy it, download it, or link to it on the CDN.", ready: true },
+      {
+        slug: "figma-plugin",
+        label: "Figma plugin",
+        description: "Search every icon inside Figma and place it on the canvas as a clean vector, in the style and size you pick.",
+        ready: true,
+      },
     ],
   },
   {

@@ -9,6 +9,7 @@ export const CONTENT: Record<string, () => Promise<{ default: MDXContent }>> = {
   "docs/styles": () => import("./docs/styles.mdx"),
   "docs/size-and-color": () => import("./docs/size-and-color.mdx"),
   "docs/svg": () => import("./docs/svg.mdx"),
+  "docs/figma-plugin": () => import("./docs/figma-plugin.mdx"),
   "docs/javascript": () => import("./docs/javascript.mdx"),
   "docs/react": () => import("./docs/react.mdx"),
   "docs/vue": () => import("./docs/vue.mdx"),

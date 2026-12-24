@@ -14,6 +14,7 @@ The current version is **0.0.3**. The date is the push to `main` (Asia/Jakarta).
 - Lite Icons for Android: a Jetpack Compose library on Maven Central (`io.github.rahmanhp:liteds-icons`).
 - Lite Icons for Windows: a WinUI 3 control on NuGet (`LiteDS.Icons`).
 - Docs pages for Swift, Android and Windows, and a card for each on Packages.
+- A docs page for the Figma plugin, which is coming soon.
 - Links to Lite Fonts in the footer, the docs sidebar and the Lite ecosystem section on Home.
 
 ### Changed

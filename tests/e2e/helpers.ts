@@ -9,6 +9,7 @@ export const ROUTES = [
   "/docs/styles",
   "/docs/size-and-color",
   "/docs/svg",
+  "/docs/figma-plugin",
   "/docs/javascript",
   "/docs/react",
   "/docs/vue",

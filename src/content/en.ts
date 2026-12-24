@@ -277,7 +277,7 @@ export const en = {
       windows: { name: "LiteDS.Icons", eyebrow: "Windows", docs: "windows", text: "A WinUI 3 control that follows the foreground around it, with Size and Title properties." },
     },
     cdn: { eyebrow: "CDN", title: "jsDelivr", text: "Link to any icon without installing anything. Good for prototypes and plain HTML.", label: "URL" },
-    plugin: { eyebrow: "Figma plugin", title: "Lite Icons for Figma", text: "Search all 1,253 icons inside Figma and drop them on the canvas in the style and size you pick.", open: "Open in Figma", guide: "Plugin guide", review: "In review at Figma. It opens here once it’s published." },
+    plugin: { eyebrow: "Figma plugin", title: "Lite Icons for Figma", text: "Search all 1,253 icons inside Figma and drop them on the canvas in the style and size you pick.", open: "Open in Figma", guide: "Plugin guide", review: "Coming soon. It opens here once it’s published." },
     library: { eyebrow: "Figma library", title: "Lite Icons on Figma Community", text: "Every icon as a component with a Style variant, ready to publish as a team library.", duplicate: "Duplicate file", open: "Open in Figma" },
     zip: { eyebrow: "Download all", title: "ZIP · SVG and PNG", text: "All icons in one archive, in black or white, with SVG and 512px PNG.", black: "Download · Black", white: "Download · White" },
     versions: { title: "Versions", package: "Package", version: "Version", changed: "What changed", first: "First release", plugin: "Lite Icons for Figma" },

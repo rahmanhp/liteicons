@@ -1,6 +1,6 @@
 # Lite Icons for Android
 
-1,253 icons in three styles — **Stroke**, **Solid** and **Twotone** — for Jetpack Compose.
+1,293 icons in three styles — **Stroke**, **Solid** and **Twotone** — for Jetpack Compose.
 Browse, search and preview them at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 
 ```kotlin

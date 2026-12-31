@@ -1,6 +1,6 @@
 # Lite Icons
 
-1,253 icons in three styles — **Stroke**, **Solid** and **Twotone** — drawn on a 24px grid, for plain JavaScript
+1,293 icons in three styles — **Stroke**, **Solid** and **Twotone** — drawn on a 24px grid, for plain JavaScript
 and any framework. Browse them at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 
 Using React? Install [`@liteds/icons-react`](https://www.npmjs.com/package/@liteds/icons-react) for ready-made components.

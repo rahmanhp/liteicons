@@ -61,7 +61,7 @@ mavenPublishing {
 
     pom {
         name = "Lite Icons for Android"
-        description = "1,253 free icons for Jetpack Compose in Stroke, Solid and Twotone, drawn on a 24px grid. Free with credit."
+        description = "1,293 free icons for Jetpack Compose in Stroke, Solid and Twotone, drawn on a 24px grid. Free with credit."
         url = "https://liteicons.vercel.app"
         inceptionYear = "2026"
         licenses {

@@ -16,7 +16,7 @@ class LiteIconsTest {
     @Test
     fun everyIconHasThreeStyles() {
         val icons = LiteIcons.all
-        assertEquals(1253, icons.size)
+        assertEquals(1293, icons.size)
         assertEquals(icons.size, icons.map { it.slug }.toSet().size)
         for (icon in icons) for (style in IconStyle.entries) {
             val paths = icon.paths(style)

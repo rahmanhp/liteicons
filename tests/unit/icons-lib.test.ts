@@ -7,6 +7,9 @@ describe("icon helpers", () => {
   it("indexes icons and categories", () => {
     expect(ICONS.length).toBe(1293);
     expect(CATEGORIES.reduce((n, c) => n + c.count, 0)).toBe(ICONS.length);
+    const names = CATEGORIES.map((c) => c.name);
+    expect(names.slice(0, 4)).toEqual(["Accessibility", "AI", "Animal", "Arrow"]);
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));
     expect(heart.category).toBe("Health");
   });
 

@@ -988,7 +988,7 @@
           const total = fmt(state.icons.length);
           $("total").textContent = total;
           $("q").placeholder = `Search ${total} icons`;
-          categories = [ALL, ...[...new Set(state.icons.map((i) => i.category))].sort()];
+          categories = [ALL, ...[...new Set(state.icons.map((i) => i.category))].sort((a, b) => a.localeCompare(b, "en"))];
           categoryMenu.set(categories);
           render();
         } catch {

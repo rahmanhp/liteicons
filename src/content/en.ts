@@ -125,7 +125,7 @@ export const en = {
     },
     categories: {
       eyebrow: "Categories",
-      title: (count: number) => `${count} categories, from arrows to weather.`,
+      title: (count: number) => `${count} categories, from accessibility to weather.`,
       lead: "Icons are grouped by what they mean, so you find the right one faster. Every icon also has tags for search.",
       browse: "Browse icons",
     },

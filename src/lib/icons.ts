@@ -20,6 +20,7 @@ const TAGS = tags as Record<string, string[]>;
 /** Every icon with its search tags (from the Figma Icon List, see icons/tags.json). */
 export const ICONS: IconMeta[] = manifest.map((icon) => ({ ...icon, tags: TAGS[icon.slug] ?? [] }));
 
+/** A to Z, the order everywhere categories are listed. */
 export const CATEGORIES: { name: string; count: number }[] = Object.entries(
   ICONS.reduce<Record<string, number>>((acc, icon) => {
     acc[icon.category] = (acc[icon.category] ?? 0) + 1;
@@ -27,7 +28,7 @@ export const CATEGORIES: { name: string; count: number }[] = Object.entries(
   }, {}),
 )
   .map(([name, count]) => ({ name, count }))
-  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  .sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 export const ICON_BY_SLUG = new Map(ICONS.map((icon) => [icon.slug, icon]));
 

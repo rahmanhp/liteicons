@@ -131,7 +131,7 @@ test("all icons come in sections by category, a category or a search does not", 
   await openPage(page, "/icons");
   const results = page.getByRole("region", { name: "Icons", exact: true });
   await expect(results.getByRole("heading", { level: 2 })).toHaveCount(34);
-  await expect(results.getByRole("heading", { level: 2 }).first()).toHaveText(/^Arrow\s*\d+$/);
+  await expect(results.getByRole("heading", { level: 2 }).first()).toHaveText(/^Accessibility\s*\d+$/);
   if (!isMobile) {
     const filters = page.getByRole("complementary", { name: "Filters" });
     await results.getByRole("heading", { name: /^Money/ }).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));

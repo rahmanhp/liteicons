@@ -30,6 +30,7 @@ The current version is **0.0.3**. The date is the push to `main` (Asia/Jakarta).
 - The Lite Icons logo is drawn in Lite Sans.
 - Icons on `/icons` are larger and come in sections by category, and
   the category you are looking at is marked in the list.
+- Categories are listed from A to Z, on the site and in the Figma plugin.
 - Home shows moving rows of icons in all three styles, with other icons on every visit. Pick one
   to open its page.
 - The menu shows Icons, Get Started, Tools and Resources on every page.

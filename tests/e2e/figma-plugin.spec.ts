@@ -27,7 +27,35 @@ test.describe("Figma plugin panel", () => {
     const insert = page.locator("#insert");
     await expect(insert).toBeDisabled();
 
+    // Like the site: every category from A to Z, under its name, and more of them while you scroll.
+    const grid = page.locator("#grid");
+    const sections = () => grid.getByRole("group").evaluateAll((all) => all.map((group) => [group.getAttribute("aria-label"), [...group.querySelectorAll<HTMLElement>(".cell")].map((c) => c.dataset.slug)]));
+    const az = new Intl.Collator("en").compare;
+    const icons: { slug: string; name: string; category: string }[] = JSON.parse(fs.readFileSync(path.join(root, "out/data/icons.json"), "utf8"));
+    const slugs = (category: string) => icons.filter((i) => i.category === category).sort((a, b) => az(a.name, b.name)).map((i) => i.slug);
+    const wanted = [...new Set(icons.map((i) => i.category))].sort(az).map((name) => [name, slugs(name)]);
+    await expect(async () => {
+      await grid.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+      expect(await page.locator(".cell").count()).toBe(icons.length);
+    }).toPass({ intervals: [50] });
+    expect(await sections()).toEqual(wanted);
+
+    // Arrow down goes to the next category, also from a row that is not full.
+    await grid.getByRole("group", { name: "Accessibility" }).locator(".cell").last().focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.locator(".cell:focus")).toHaveAttribute("data-slug", slugs("AI")[0]);
+    await page.keyboard.press("ArrowUp");
+    await expect(page.locator(".cell:focus")).toHaveAttribute("data-slug", slugs("Accessibility").at(-1)!);
+
+    // Another style shows the same place.
+    const place = await grid.evaluate((el) => (el.scrollTop = 900));
+    await page.getByRole("button", { name: "Twotone" }).click();
+    await expect(page.locator(".cell").first().locator("svg [opacity]").first()).toBeAttached();
+    expect(await grid.evaluate((el) => el.scrollTop)).toBe(place);
+
     await page.getByRole("searchbox", { name: "Search icons" }).fill("heart");
+    // A search is one list, best matches first.
+    await expect(grid.getByRole("group")).toHaveCount(0);
     await expect(page.locator(".cell").first()).toHaveAttribute("data-slug", "heart");
     await page.getByRole("button", { name: "Solid" }).click();
     const size = page.getByRole("combobox", { name: "Size" });
@@ -60,8 +88,7 @@ test.describe("Figma plugin panel", () => {
 
     // The category menu narrows the set; search with no match says so.
     await page.getByRole("searchbox", { name: "Search icons" }).fill("");
-    const icons: { slug: string; category: string }[] = JSON.parse(fs.readFileSync(path.join(root, "out/data/icons.json"), "utf8"));
-    const weather = icons.filter((i) => i.category === "Weather").map((i) => i.slug);
+    const weather = slugs("Weather");
     await page.getByRole("combobox", { name: "Category" }).click();
     // It is as wide as its button, and typing finds a category.
     const [button, list] = [await page.locator("#category").boundingBox(), await page.getByRole("listbox", { name: "Category" }).boundingBox()];

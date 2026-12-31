@@ -6,6 +6,9 @@ then press **Insert**, double-click it or drag it onto the canvas. The size and 
 **Auto** inserts the Lite text color. Inserting places the icon in the selected frame, next to the selection, or in
 the middle of the view, as editable vectors named like `Heart / Solid`.
 
+As on the site, all icons come in sections by category, everything from A to Z. A category or a search is one list, and a
+search puts the best matches first.
+
 The window (360 × 640) follows the design in the Lite Icons Figma file (page Plugin, `Plugin / Design`): Lite tokens,
 Lite Sans, floating scroll bars, Light and Dark with the Figma theme.
 

@@ -9,6 +9,9 @@
       * {
         box-sizing: border-box;
       }
+      [hidden] {
+        display: none !important;
+      }
       html,
       body {
         margin: 0;
@@ -23,8 +26,7 @@
         overflow: hidden;
       }
       button,
-      input,
-      select {
+      input {
         font: inherit;
         color: inherit;
       }
@@ -92,8 +94,7 @@
         gap: 8px;
         padding: 16px 16px 12px;
       }
-      .search,
-      .select {
+      .search {
         display: flex;
         align-items: center;
         gap: 8px;
@@ -103,8 +104,7 @@
         background: var(--color-bg);
         color: var(--color-fg-muted);
       }
-      .search:focus-within,
-      .select:focus-within {
+      .search:focus-within {
         border-color: var(--color-ring);
       }
       .search svg {
@@ -112,8 +112,7 @@
         width: 16px;
         height: 16px;
       }
-      .search input,
-      .select select {
+      .search input {
         flex: 1;
         min-width: 0;
         height: 36px;
@@ -132,15 +131,85 @@
       .search input::-webkit-search-cancel-button {
         display: none;
       }
-      .select select {
-        cursor: pointer;
+
+      /* Select and its list (the same as every Lite plugin) */
+      .select {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        height: 38px;
+        padding: 0 12px;
+        border: 1px solid var(--color-line);
+        border-radius: 8px;
+        background: var(--color-bg);
+        font-size: 14px;
+        line-height: 20px;
+        text-align: left;
+      }
+      .select:hover {
+        border-color: var(--color-line-strong);
+      }
+      .select:focus-visible,
+      .select[aria-expanded="true"] {
+        border-color: var(--color-link);
+      }
+      .select span {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
       .select svg {
         flex: none;
-        width: 12px;
-        height: 12px;
-        pointer-events: none;
+        width: 16px;
+        height: 16px;
+        color: var(--color-fg-muted);
       }
+      .menu {
+        position: fixed;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 4px;
+        overflow-y: auto;
+        border: 1px solid var(--color-line);
+        border-radius: 8px;
+        background: var(--color-bg);
+        box-shadow: var(--shadow-md);
+      }
+      .menu [role="option"] {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 8px;
+        min-height: 32px;
+        padding: 6px 8px;
+        border-radius: 4px;
+        font-size: 14px;
+        line-height: 20px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .menu [data-active] {
+        background: var(--color-muted);
+      }
+      .menu span {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .menu svg {
+        flex: none;
+        width: 16px;
+        height: 16px;
+      }
+      .menu [aria-selected="false"] svg {
+        visibility: hidden;
+      }
+
       .seg {
         display: flex;
         gap: 2px;
@@ -291,10 +360,20 @@
       footer {
         padding: 12px 16px;
       }
-      footer .select select {
+      footer .select {
         flex: none;
-        width: auto;
-        padding-right: 4px;
+        width: 76px;
+      }
+      /* A long icon name ends in "…" instead of pushing the button out of the window. */
+      #insert {
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      footer .color {
+        flex: none;
       }
       .color {
         position: relative;
@@ -316,6 +395,49 @@
         height: 100%;
         opacity: 0;
         cursor: pointer;
+      }
+
+      /* Scroll bars float over the content, as on the Lite site (src/lib/scroll-bars.ts; same rules as src/app/globals.css). */
+      [data-scroll-bar] {
+        display: none;
+      }
+      @media (scripting: enabled) and (pointer: fine) and (forced-colors: none) {
+        *,
+        *::before,
+        *::after {
+          scrollbar-width: none;
+        }
+        *::-webkit-scrollbar {
+          display: none;
+        }
+        [data-scroll-bar] {
+          position: fixed;
+          top: 0;
+          left: 0;
+          z-index: 9999;
+          display: block;
+          padding: 2px;
+          background-color: currentColor;
+          background-clip: content-box;
+          border-radius: var(--radius-full);
+          opacity: 0;
+          pointer-events: none;
+          touch-action: none;
+          transition: opacity var(--duration-slow) var(--ease-out);
+        }
+        [data-scroll-bar="x"] {
+          height: 10px;
+        }
+        [data-scroll-bar="y"] {
+          width: 10px;
+        }
+        [data-scroll-bar][data-on] {
+          opacity: 0.35;
+          pointer-events: auto;
+        }
+        [data-scroll-bar][data-on]:is(:hover, :active) {
+          opacity: 0.6;
+        }
       }
     </style>
   </head>
@@ -342,12 +464,8 @@
         <button type="button" data-style="solid" aria-pressed="false">Solid</button>
         <button type="button" data-style="twotone" aria-pressed="false">Twotone</button>
       </div>
-      <div class="select">
-        <select id="category" aria-label="Category">
-          <option value="">All categories</option>
-        </select>
-        <!-- @icon-chevron -->
-      </div>
+      <span class="sr-only" id="category-label">Category</span>
+      <button type="button" class="select" id="category" aria-labelledby="category-label category-value"><span id="category-value"></span><!-- @icon-chevron --></button>
     </div>
 
     <div id="grid" role="listbox" aria-label="Icons"></div>
@@ -358,16 +476,8 @@
     </div>
 
     <footer>
-      <div class="select">
-        <select id="size" aria-label="Size">
-          <option value="16">16</option>
-          <option value="20">20</option>
-          <option value="24" selected>24</option>
-          <option value="32">32</option>
-          <option value="48">48</option>
-        </select>
-        <!-- @icon-chevron -->
-      </div>
+      <span class="sr-only" id="size-label">Size</span>
+      <button type="button" class="select" id="size" aria-labelledby="size-label size-value"><span id="size-value"></span><!-- @icon-chevron --></button>
       <label class="btn color" title="Icon color">
         <span class="swatch" id="chip"></span><span id="colorLabel">Auto</span>
         <input id="color" type="color" value="#0a0a0a" aria-label="Icon color" />
@@ -377,11 +487,16 @@
     </footer>
 
     <script>
+      /* @parts */
+    </script>
+    <script>
       const BASE = "https://liteicons.vercel.app";
       const LABEL = { stroke: "Stroke", solid: "Solid", twotone: "Twotone" };
       // "Auto" inserts the Lite text color (neutral-950); picking a color replaces it.
       const AUTO = "#0a0a0a";
       const PAGE = 120;
+      const SIZES = [16, 20, 24, 32, 48];
+      const ALL = "All categories";
       const state = { icons: [], data: {}, style: "stroke", size: 24, color: null, category: "", query: "", shown: PAGE, selected: null };
       const $ = (id) => document.getElementById(id);
       const grid = $("grid");
@@ -563,8 +678,9 @@
         render();
         grid.scrollTop = 0;
       });
-      $("category").addEventListener("change", (e) => {
-        state.category = e.target.value;
+      let categories = [];
+      const categoryMenu = Lite.selectMenu($("category"), (index) => {
+        state.category = index ? categories[index] : "";
         state.shown = PAGE;
         render();
         grid.scrollTop = 0;
@@ -583,12 +699,15 @@
           render();
         }),
       );
-      $("size").addEventListener("change", (e) => (state.size = Number(e.target.value)));
+      const sizeMenu = Lite.selectMenu($("size"), (index) => (state.size = SIZES[index]));
+      sizeMenu.set(SIZES.map(String), SIZES.indexOf(state.size));
       $("color").addEventListener("input", (e) => {
         state.color = e.target.value;
         $("chip").style.background = state.color;
         $("colorLabel").textContent = state.color.toUpperCase();
       });
+
+      categoryMenu.set([ALL]);
 
       function showError() {
         grid.innerHTML = '<div class="state">Couldn’t load the icons. Check your connection.<br /><br /><button type="button" class="btn" id="retry">Try again</button></div>';
@@ -602,8 +721,8 @@
           const total = fmt(state.icons.length);
           $("total").textContent = total;
           $("q").placeholder = `Search ${total} icons`;
-          const menu = $("category");
-          for (const c of [...new Set(state.icons.map((i) => i.category))].sort()) menu.add(new Option(c, c));
+          categories = [ALL, ...[...new Set(state.icons.map((i) => i.category))].sort()];
+          categoryMenu.set(categories);
           render();
         } catch {
           showError();

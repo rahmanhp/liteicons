@@ -15,7 +15,7 @@ const layersOf = (data: string) =>
 
 describe("native packages", () => {
   it("has every icon in three styles", () => {
-    expect(icons).toHaveLength(1253);
+    expect(icons).toHaveLength(1293);
     for (const icon of icons) for (const style of STYLES) expect(icon.data[style], `${icon.slug} ${style}`).not.toBe("");
   });
 

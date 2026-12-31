@@ -11,7 +11,7 @@ import { buildAngular, buildAstro, buildReactNative, buildSvelte, buildVue } fro
 // Each package is built inside node_modules so the generated files resolve their framework like a real install.
 const root = path.resolve(__dirname, "../..");
 const cache = path.join(root, "node_modules/.cache");
-const N = 1253 * 3;
+const N = 1293 * 3;
 const ids = (html: string) => [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
 
 function typecheck(file: string, source: string, extra: ts.CompilerOptions = {}) {

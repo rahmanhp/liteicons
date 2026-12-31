@@ -35,7 +35,7 @@ describe("npm package @liteds/icons-react", () => {
 
   it("exports three components per icon plus createIcon, with unique names", () => {
     const names = Object.keys(esm).filter((k) => k !== "createIcon" && k.endsWith("Icon"));
-    expect(names).toHaveLength(1253 * 3);
+    expect(names).toHaveLength(1293 * 3);
     expect(new Set(names).size).toBe(names.length);
     expect(typeof esm.createIcon).toBe("function");
     for (const n of ["HeartStrokeIcon", "HeartSolidIcon", "HeartTwotoneIcon", "ArrowRightStrokeIcon"]) expect(esm[n]).toBeDefined();
@@ -148,7 +148,7 @@ describe("npm package @liteds/icons (core)", () => {
     expect(coreName("3d-box")).toBe("icon3dBox");
     expect(core.newStrokeIcon).toBeDefined(); // "new" is a reserved word; the suffix keeps it usable
     const names = Object.keys(core).filter((k) => k.endsWith("Icon"));
-    expect(names).toHaveLength(1253 * 3);
+    expect(names).toHaveLength(1293 * 3);
   });
 
   it("turns icon data into the website's SVG", () => {

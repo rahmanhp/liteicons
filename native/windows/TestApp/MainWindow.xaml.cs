@@ -39,7 +39,7 @@ public sealed partial class MainWindow : Window
     private static void EveryIconDraws()
     {
         IReadOnlyList<LiteIconData> all = LiteIcons.All;
-        Check(all.Count == 1253, $"{all.Count} icons");
+        Check(all.Count == 1293, $"{all.Count} icons");
         Check(all.Select(i => i.Slug).Distinct().Count() == all.Count, "Slugs are not unique");
         var icon = new LiteIcon();
         foreach (LiteIconData data in all)

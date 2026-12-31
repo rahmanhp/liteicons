@@ -44,6 +44,9 @@ Icons are designed in Figma (Rahman HP › ⤷ Lite Icons) and exported into `ic
 5. If names or search tags changed in the Figma *Icon List*, update `icons/tags.json` (class name → tags;
    the icon's own name is left out). `npm test` checks every icon has tags.
 
+The 40 icons added in 0.0.3 (Agent to Wind Turbine, see `CHANGELOG.md`) were drawn in code and are not in the Figma file yet.
+`icons:extract` replaces the whole `icons/` folder, so add them to Figma before you run it, or they are lost.
+
 Rules for icon artwork: 24×24 frame, outlined shapes, primary color `#0E0E0E`, Twotone secondary
 `#D1D1D1`, and white only for cut-outs.
 

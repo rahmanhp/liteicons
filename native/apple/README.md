@@ -1,6 +1,6 @@
 # Lite Icons for Swift
 
-1,253 icons in three styles — **Stroke**, **Solid** and **Twotone** — for SwiftUI, UIKit and AppKit.
+1,293 icons in three styles — **Stroke**, **Solid** and **Twotone** — for SwiftUI, UIKit and AppKit.
 Browse, search and preview them at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 
 Swift Package Manager reads this repository, so `Package.swift` is at its root. In Xcode: File → Add Package

@@ -9,6 +9,8 @@ The current version is **0.0.3**. The date is the push to `main` (Asia/Jakarta).
 
 ### Added
 
+- 40 new icons, 1,293 in total, each in Stroke, Solid and Twotone: AI (Agent, Brain Circuit and six with a sparkle),
+  developers (Webhook, Container, Kanban, Regex), layouts, shopping, security, devices and the environment.
 - Lite Icons for Swift: a Swift package for iOS, iPadOS, macOS, tvOS, watchOS and visionOS, with `LiteIconView` for
   SwiftUI and template images for UIKit and AppKit.
 - Lite Icons for Android: a Jetpack Compose library on Maven Central (`io.github.rahmanhp:liteds-icons`).

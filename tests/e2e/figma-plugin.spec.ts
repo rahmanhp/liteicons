@@ -22,8 +22,8 @@ test.describe("Figma plugin panel", () => {
     await page.setViewportSize({ width: 360, height: 640 });
     await page.goto(`file://${path.join(root, "figma-plugin/ui.html")}`);
 
-    await expect(page.locator("#total")).toHaveText("1,253");
-    await expect(page.getByRole("searchbox", { name: "Search icons" })).toHaveAttribute("placeholder", "Search 1,253 icons");
+    await expect(page.locator("#total")).toHaveText("1,293");
+    await expect(page.getByRole("searchbox", { name: "Search icons" })).toHaveAttribute("placeholder", "Search 1,293 icons");
     const insert = page.locator("#insert");
     await expect(insert).toBeDisabled();
 

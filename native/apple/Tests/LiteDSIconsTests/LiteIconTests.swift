@@ -4,7 +4,7 @@ import XCTest
 final class LiteIconTests: XCTestCase {
   func testEveryIconHasThreeStyles() {
     let icons = LiteIcon.all
-    XCTAssertEqual(icons.count, 1253)
+    XCTAssertEqual(icons.count, 1293)
     XCTAssertEqual(Set(icons.map(\.slug)).count, icons.count)
     for icon in icons {
       XCTAssertFalse(icon.category.isEmpty, icon.slug)

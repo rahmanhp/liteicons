@@ -36,7 +36,7 @@ export const DOCS: NavGroup[] = [
         slug: "get-started",
         label: "Get Started",
         title: "Get started with Lite Icons",
-        description: "Lite Icons are 1,253 free icons in three styles, drawn on a 24px grid. Use them as components, as plain SVG files, in an app or straight from Figma.",
+        description: "Lite Icons are 1,293 free icons in three styles, drawn on a 24px grid. Use them as components, as plain SVG files, in an app or straight from Figma.",
         ready: true,
         lead: true,
       },
@@ -100,7 +100,7 @@ export const WEB_SETUP: NavPage[] = [
   { slug: "astro", label: "Astro", title: "Using Astro", description: "Astro components that render plain SVG on the server, with no client JavaScript.", ready: true },
   { slug: "angular", label: "Angular", title: "Using Angular", description: "A standalone <lite-icon> component plus the icon data. Import only the icons you use.", ready: true },
   { slug: "javascript", label: "JavaScript", title: "Using JavaScript", description: "Plain JavaScript for any framework: icon data with helpers that turn it into markup or a DOM element.", ready: true },
-  { slug: "svg", label: "SVG", title: "Using SVG", description: "Every icon is also a plain SVG file. Copy it, download it, or link to it on the CDN.", ready: true },
+  { slug: "svg", label: "SVG", title: "Using SVG", description: "Every icon is also a plain SVG file, 3,879 in all. Copy it, download it, or link to it on the CDN.", ready: true },
 ];
 
 /** Site pages. Their address and section are in DOCS, where they are listed by `slug`. */

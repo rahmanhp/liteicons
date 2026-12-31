@@ -1,6 +1,6 @@
 # Lite Icons
 
-Free lightweight icons for everyone: 1,253 icons in three styles — Solid, Stroke and Twotone — drawn
+Free lightweight icons for everyone: 1,293 icons in three styles — Solid, Stroke and Twotone — drawn
 on a 24px grid. By Rahman HP; the icons are free to use, with credit, under the Lite Icons License.
 Live at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 

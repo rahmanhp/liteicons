@@ -8,11 +8,11 @@ export const en = {
   logo: "Lite Icons",
   newTab: "(opens in a new tab)",
   meta: {
-    title: "Lite Icons — 1,253 free SVG icons in three styles",
+    title: "Lite Icons — 1,293 free SVG icons in three styles",
     description:
-      "1,253 free SVG icons in Solid, Stroke and Twotone, drawn on a 24px grid. Copy them as SVG or React, drop them into Figma, or download PNG. Part of the Lite Design System.",
+      "1,293 free SVG icons in Solid, Stroke and Twotone, drawn on a 24px grid. Copy them as SVG or React, drop them into Figma, or download PNG. Part of the Lite Design System.",
     ogTitle: "Lite Icons",
-    ogDescription: "1,253 icons in three styles, drawn on a 24px grid.",
+    ogDescription: "1,293 icons in three styles, drawn on a 24px grid.",
     keywords: ["icons", "svg icons", "free icons", "react icons", "icon library", "stroke icons", "solid icons", "twotone icons", "figma icons"],
   },
   site: {
@@ -41,7 +41,7 @@ export const en = {
     keys: { mac: "⌘", ctrl: "Ctrl" },
     footer: {
       tagline:
-        "1,253 icons in Solid, Stroke and Twotone, drawn on a 24px grid. Part of the Lite Design System. Free for personal and commercial use, with credit.",
+        "1,293 icons in Solid, Stroke and Twotone, drawn on a 24px grid. Part of the Lite Design System. Free for personal and commercial use, with credit.",
       columns: { explore: "Explore", resources: "Resources", ecosystem: "Lite ecosystem", legal: "Legal" },
       lite: "Lite Design System",
       liteFonts: "Lite Fonts",
@@ -100,7 +100,7 @@ export const en = {
   },
   home: {
     badge: { label: "Lite ecosystem", text: "Part of the Lite Design System" },
-    title: ["1,253 icons.", "Three styles.", "One 24px grid."],
+    title: ["1,293 icons.", "Three styles.", "One 24px grid."],
     lead: "Free icons in Stroke, Solid and Twotone, drawn on the same keylines. Copy them as SVG or React, drop them into Figma, or download PNG. Lite Icons is the icon set of the Lite Design System.",
     browse: "Browse icons",
     start: "Get Started",
@@ -118,7 +118,7 @@ export const en = {
       eyebrow: "Use",
       title: "From Figma to production, the same icon.",
       lead: "Pick an icon once and use it everywhere: in your Figma file, in React, or as a plain SVG or PNG.",
-      figma: { title: "Figma plugin", text: "Search all 1,253 icons inside Figma and drop them onto the canvas as clean vectors in any style.", link: "See the Figma plugin" },
+      figma: { title: "Figma plugin", text: "Search all 1,293 icons inside Figma and drop them onto the canvas as clean vectors in any style.", link: "See the Figma plugin" },
       react: { title: "React", text: "One component per icon, so your bundle only gets the icons you use.", link: "Read the React guide" },
       svg: { title: "SVG and PNG", text: "Copy the SVG from any icon page, link it from the CDN, or download one ZIP with every icon.", link: "Download the icons" },
     },
@@ -134,7 +134,7 @@ export const en = {
       lead: "The four Lite sites share one set of tokens, the same tooling and the same author. Use them together and everything lines up.",
       here: "You’re here",
       lite: { title: "Lite Design System", text: "Tokens, accessible React components, blocks and Figma kits for Web, iOS, macOS, Android and Windows. Its components use Lite Icons.", link: "Visit Lite Design System" },
-      icons: { title: "Lite Icons", text: "1,253 icons in Stroke, Solid and Twotone, on the same 24px grid as Lite.", host: "liteicons.vercel.app" },
+      icons: { title: "Lite Icons", text: "1,293 icons in Stroke, Solid and Twotone, on the same 24px grid as Lite.", host: "liteicons.vercel.app" },
       logos: { title: "Lite Logos", text: "Brand logos in SVG for the tools and companies you build with, ready for Figma and React.", link: "Visit Lite Logos" },
       fonts: { title: "Lite Fonts", text: "Lite Sans, Lite Mono and Lite Serif: three open-source font families as variable fonts, for the web and for desktop.", link: "Visit Lite Fonts" },
     },

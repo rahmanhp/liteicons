@@ -45,8 +45,38 @@
   "category": "Accessibility"
  },
  {
+  "name": "Agent",
+  "slug": "agent",
+  "category": "AI"
+ },
+ {
+  "name": "Brain Circuit",
+  "slug": "brain-circuit",
+  "category": "AI"
+ },
+ {
   "name": "Chat Bot",
   "slug": "chat-bot",
+  "category": "AI"
+ },
+ {
+  "name": "Chat Sparkle",
+  "slug": "chat-sparkle",
+  "category": "AI"
+ },
+ {
+  "name": "Code Sparkle",
+  "slug": "code-sparkle",
+  "category": "AI"
+ },
+ {
+  "name": "File Sparkle",
+  "slug": "file-sparkle",
+  "category": "AI"
+ },
+ {
+  "name": "Image Sparkle",
+  "slug": "image-sparkle",
   "category": "AI"
  },
  {
@@ -60,6 +90,11 @@
   "category": "AI"
  },
  {
+  "name": "Pencil Sparkle",
+  "slug": "pencil-sparkle",
+  "category": "AI"
+ },
+ {
   "name": "Prompt",
   "slug": "prompt",
   "category": "AI"
@@ -67,6 +102,11 @@
  {
   "name": "Robot",
   "slug": "robot",
+  "category": "AI"
+ },
+ {
+  "name": "Search Sparkle",
+  "slug": "search-sparkle",
   "category": "AI"
  },
  {
@@ -1030,6 +1070,16 @@
   "category": "Commerce"
  },
  {
+  "name": "Package Check",
+  "slug": "package-check",
+  "category": "Commerce"
+ },
+ {
+  "name": "Package Open",
+  "slug": "package-open",
+  "category": "Commerce"
+ },
+ {
   "name": "QR Code",
   "slug": "qr-code",
   "category": "Commerce"
@@ -1037,6 +1087,11 @@
  {
   "name": "Receipt",
   "slug": "receipt",
+  "category": "Commerce"
+ },
+ {
+  "name": "Refund",
+  "slug": "refund",
   "category": "Commerce"
  },
  {
@@ -1077,6 +1132,16 @@
  {
   "name": "Shopping Cart Simple",
   "slug": "shopping-cart-simple",
+  "category": "Commerce"
+ },
+ {
+  "name": "Shopping List",
+  "slug": "shopping-list",
+  "category": "Commerce"
+ },
+ {
+  "name": "Subscription",
+  "slug": "subscription",
   "category": "Commerce"
  },
  {
@@ -1165,6 +1230,11 @@
   "category": "Communication"
  },
  {
+  "name": "Inbox",
+  "slug": "inbox",
+  "category": "Communication"
+ },
+ {
   "name": "Mailbox",
   "slug": "mailbox",
   "category": "Communication"
@@ -1232,6 +1302,11 @@
  {
   "name": "Phone Slash",
   "slug": "phone-slash",
+  "category": "Communication"
+ },
+ {
+  "name": "Poll",
+  "slug": "poll",
   "category": "Communication"
  },
  {
@@ -1395,6 +1470,11 @@
   "category": "Design"
  },
  {
+  "name": "Drag Handle",
+  "slug": "drag-handle",
+  "category": "Design"
+ },
+ {
   "name": "Drop",
   "slug": "drop",
   "category": "Design"
@@ -1505,6 +1585,11 @@
   "category": "Design"
  },
  {
+  "name": "Panel Bottom",
+  "slug": "panel-bottom",
+  "category": "Design"
+ },
+ {
   "name": "Pen",
   "slug": "pen",
   "category": "Design"
@@ -1542,6 +1627,11 @@
  {
   "name": "Pentagon",
   "slug": "pentagon",
+  "category": "Design"
+ },
+ {
+  "name": "Picture in Picture",
+  "slug": "picture-in-picture",
   "category": "Design"
  },
  {
@@ -1595,8 +1685,23 @@
   "category": "Design"
  },
  {
+  "name": "Sidebar Left",
+  "slug": "sidebar-left",
+  "category": "Design"
+ },
+ {
+  "name": "Sidebar Right",
+  "slug": "sidebar-right",
+  "category": "Design"
+ },
+ {
   "name": "Slice",
   "slug": "slice",
+  "category": "Design"
+ },
+ {
+  "name": "Split View",
+  "slug": "split-view",
   "category": "Design"
  },
  {
@@ -1705,8 +1810,23 @@
   "category": "Development"
  },
  {
+  "name": "Container",
+  "slug": "container",
+  "category": "Development"
+ },
+ {
   "name": "Database",
   "slug": "database",
+  "category": "Development"
+ },
+ {
+  "name": "File JSON",
+  "slug": "file-json",
+  "category": "Development"
+ },
+ {
+  "name": "File Markdown",
+  "slug": "file-markdown",
   "category": "Development"
  },
  {
@@ -1750,6 +1870,11 @@
   "category": "Development"
  },
  {
+  "name": "Kanban",
+  "slug": "kanban",
+  "category": "Development"
+ },
+ {
   "name": "Magnet",
   "slug": "magnet",
   "category": "Development"
@@ -1780,6 +1905,21 @@
   "category": "Development"
  },
  {
+  "name": "Puzzle Piece",
+  "slug": "puzzle-piece",
+  "category": "Development"
+ },
+ {
+  "name": "Regex",
+  "slug": "regex",
+  "category": "Development"
+ },
+ {
+  "name": "Router",
+  "slug": "router",
+  "category": "Development"
+ },
+ {
   "name": "Terminal",
   "slug": "terminal",
   "category": "Development"
@@ -1797,6 +1937,11 @@
  {
   "name": "Variable",
   "slug": "variable",
+  "category": "Development"
+ },
+ {
+  "name": "Webhook",
+  "slug": "webhook",
   "category": "Development"
  },
  {
@@ -2362,6 +2507,11 @@
  {
   "name": "Smiley",
   "slug": "smiley",
+  "category": "Emoticon"
+ },
+ {
+  "name": "Smiley Add",
+  "slug": "smiley-add",
   "category": "Emoticon"
  },
  {
@@ -3270,6 +3420,11 @@
   "category": "Math"
  },
  {
+  "name": "Chart Area",
+  "slug": "chart-area",
+  "category": "Math"
+ },
+ {
   "name": "Chart Bar Horizontal",
   "slug": "chart-bar-horizontal",
   "category": "Math"
@@ -3282,6 +3437,11 @@
  {
   "name": "Chart Donut",
   "slug": "chart-donut",
+  "category": "Math"
+ },
+ {
+  "name": "Chart Funnel",
+  "slug": "chart-funnel",
   "category": "Math"
  },
  {
@@ -3617,6 +3777,11 @@
  {
   "name": "Disc",
   "slug": "disc",
+  "category": "Media"
+ },
+ {
+  "name": "Earbuds",
+  "slug": "earbuds",
   "category": "Media"
  },
  {
@@ -4185,8 +4350,18 @@
   "category": "Nature"
  },
  {
+  "name": "Recycle",
+  "slug": "recycle",
+  "category": "Nature"
+ },
+ {
   "name": "Seedling",
   "slug": "seedling",
+  "category": "Nature"
+ },
+ {
+  "name": "Solar Panel",
+  "slug": "solar-panel",
   "category": "Nature"
  },
  {
@@ -4197,6 +4372,11 @@
  {
   "name": "Tree Evergreen",
   "slug": "tree-evergreen",
+  "category": "Nature"
+ },
+ {
+  "name": "Wind Turbine",
+  "slug": "wind-turbine",
   "category": "Nature"
  },
  {
@@ -4385,6 +4565,11 @@
   "category": "Security"
  },
  {
+  "name": "Incognito",
+  "slug": "incognito",
+  "category": "Security"
+ },
+ {
   "name": "Info",
   "slug": "info",
   "category": "Security"
@@ -4442,6 +4627,11 @@
  {
   "name": "Lock Simple",
   "slug": "lock-simple",
+  "category": "Security"
+ },
+ {
+  "name": "Passkey",
+  "slug": "passkey",
   "category": "Security"
  },
  {
@@ -4527,6 +4717,11 @@
  {
   "name": "Siren",
   "slug": "siren",
+  "category": "Security"
+ },
+ {
+  "name": "Smart Lock",
+  "slug": "smart-lock",
   "category": "Security"
  },
  {
@@ -5552,6 +5747,11 @@
  {
   "name": "Vibrate",
   "slug": "vibrate",
+  "category": "System"
+ },
+ {
+  "name": "VR Headset",
+  "slug": "vr-headset",
   "category": "System"
  },
  {

@@ -4,7 +4,7 @@ import { openPage } from "./helpers";
 test.describe("icon browser", () => {
   test("searches by name and tag, and keeps the view in the URL", { tag: "@smoke" }, async ({ page }) => {
     await openPage(page, "/icons");
-    await expect(page.getByRole("heading", { level: 1, name: "1,253 free icons" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "1,293 free icons" })).toBeVisible();
     await expect(page.locator('[data-slug="heart"] svg')).toBeAttached();
     const search = page.getByRole("searchbox", { name: "Search icons" });
     await search.fill("voucher");
@@ -98,6 +98,6 @@ test.describe("icon browser", () => {
     await page.mouse.wheel(0, 2000);
     await expect(page.locator("[data-slug]").first()).not.toBeInViewport();
     await expect(page.getByRole("searchbox", { name: "Search icons" })).toBeInViewport();
-    await expect(page.getByText("Showing all 1,253 icons")).toBeInViewport();
+    await expect(page.getByText("Showing all 1,293 icons")).toBeInViewport();
   });
 });

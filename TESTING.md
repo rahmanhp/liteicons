@@ -22,7 +22,7 @@ only the specs a change touches. When Actions can't run (billing or quota), run 
 
 ## Unit tests — `tests/unit`
 
-- **`icons-data.test.ts`** checks the files in `icons/`: 1,253 icons in 34 categories, unique URL-safe
+- **`icons-data.test.ts`** checks the files in `icons/`: 1,293 icons in 34 categories, unique URL-safe
   slugs, no leftover HTML entities, one valid 24×24 `currentColor` SVG per icon and style, and that every
   mask id is unique and referenced. Run it after re-extracting icons from Figma.
 - **`icons-lib.test.ts`** covers `src/lib/icons.ts`: category counts, component names, SVG and JSX output.

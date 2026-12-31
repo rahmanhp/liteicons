@@ -12,7 +12,8 @@ site of the ecosystem looks and behaves. This file notes only what is Lite Icons
 - **`/icons` keeps its own sidebar.** It filters (style and category); it is not the docs sidebar.
 - **Addresses:** short, never `/docs/...`. `/packages` is gone: how to install is `/setup/<platform>`, with a page per framework
   at `/setup/web/<framework>`; the ZIP files and the CDN are on `/download`.
-- **Icon drawings** come from Figma and change only with Rahman's approval of the drawing.
+- **Icon drawings** come from Figma and change only with Rahman's approval of the drawing. The 40 icons of
+  0.0.3 were drawn in code and approved by him (31 Dec 2026); they still have to be added to the Figma files.
 - **Versions:** the site and all packages share one number. 0.0.3 = this site, the native packages and 40 new icons; animated
   icons come in 0.0.4.
 

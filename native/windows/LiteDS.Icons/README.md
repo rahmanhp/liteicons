@@ -1,6 +1,6 @@
 # Lite Icons for Windows
 
-1,253 icons in three styles — **Stroke**, **Solid** and **Twotone** — for WinUI 3.
+1,293 icons in three styles — **Stroke**, **Solid** and **Twotone** — for WinUI 3.
 Browse, search and preview them at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
 
 ```powershell

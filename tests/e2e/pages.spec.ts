@@ -73,7 +73,7 @@ test.describe("SEO files", () => {
     expect(xml).toContain("<loc>https://liteicons.vercel.app/icons</loc>");
     expect(xml).toContain("<loc>https://liteicons.vercel.app/setup/web/react</loc>");
     expect(xml).toContain("<loc>https://liteicons.vercel.app/icons/heart</loc>");
-    expect(xml.match(/<url>/g)!.length).toBeGreaterThan(1253 + 15);
+    expect(xml.match(/<url>/g)!.length).toBeGreaterThan(1293 + 15);
   });
 
   test("robots points to the sitemap", async ({ request }) => {

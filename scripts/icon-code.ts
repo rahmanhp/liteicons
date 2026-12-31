@@ -4,7 +4,7 @@ import { PACKAGE_MANAGERS, isInstallCommand, toPackageManager } from "../src/lib
 import { PLATFORMS } from "../src/lib/platforms";
 
 /**
- * The code on the icon pages, colored once for a stand-in icon. The page puts the names of its own icon in, so 1,253 pages
+ * The code on the icon pages, colored once for a stand-in icon. The page puts the names of its own icon in, so 1,293 pages
  * share one file instead of carrying their own copy of the same colors.
  */
 export async function buildIconCode() {

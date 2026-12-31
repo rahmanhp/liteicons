@@ -1,6 +1,6 @@
 # Lite Icons — Figma plugin
 
-Search the 1,253 Lite Icons and insert them into Figma or FigJam: pick a style (Stroke, Solid, Twotone) and a
+Search the 1,293 Lite Icons and insert them into Figma or FigJam: pick a style (Stroke, Solid, Twotone) and a
 category, click an icon to select it (the detail bar shows its code name, such as `HeartStrokeIcon`, with Copy name),
 then press **Insert**, double-click it or drag it onto the canvas. The size and color are in the footer; color
 **Auto** inserts the Lite text color. Inserting places the icon in the selected frame, next to the selection, or in
@@ -39,9 +39,9 @@ site and stays small. It works once the site with `/data/icons.json` is live on 
    remembers where the imported manifest lives.
 2. Fill in the listing:
    - **Name:** Lite Icons
-   - **Tagline:** 1,253 free icons in Stroke, Solid and Twotone. Search and insert in one click.
+   - **Tagline:** 1,293 free icons in Stroke, Solid and Twotone. Search and insert in one click.
    - **Description:**
-     > Lite Icons is a free icon set drawn on a 24px grid: 1,253 icons in three styles (Stroke, Solid and Twotone)
+     > Lite Icons is a free icon set drawn on a 24px grid: 1,293 icons in three styles (Stroke, Solid and Twotone)
      > across 34 categories. Search by name or keyword, pick a style, size and color, then click or drag an icon onto
      > your canvas. Icons arrive as clean, editable vectors.
      >

@@ -7,8 +7,8 @@ const root = path.resolve(__dirname, "../../icons");
 const STYLES = ["solid", "stroke", "twotone"] as const;
 
 describe("icon source files", () => {
-  it("has 1,253 icons in 34 categories", () => {
-    expect(manifest).toHaveLength(1253);
+  it("has 1,293 icons in 34 categories", () => {
+    expect(manifest).toHaveLength(1293);
     expect(new Set(manifest.map((i) => i.category)).size).toBe(34);
   });
 

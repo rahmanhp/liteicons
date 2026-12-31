@@ -104,7 +104,7 @@ export const en = {
     lead: "Free icons in Stroke, Solid and Twotone, drawn on the same keylines. Copy them as SVG or React, drop them into Figma, or download PNG. Lite Icons is the icon set of the Lite Design System.",
     browse: "Browse icons",
     start: "Get Started",
-    stats: { icons: "Icons", styles: "Styles", categories: "Categories", grid: "Grid" },
+    stats: { icons: "Icons", styles: "Styles", categories: "Categories", grid: "Base grid" },
     rows: { label: "Icons from the library in Stroke, Solid and Twotone. Pick one to open its page.", pause: "Pause the icons", play: "Play the icons" },
     styles: {
       eyebrow: "Styles",

@@ -79,3 +79,9 @@ test.describe("moving rows of icons on Home", () => {
     await expect(tooltip(page)).toHaveText((await tile.getAttribute("aria-label"))!);
   });
 });
+
+test("Home shows the numbers of the library", async ({ page }) => {
+  await openPage(page, "/");
+  const stats = page.locator("dl").first().locator("> div");
+  expect(await stats.evaluateAll((all) => all.map((stat) => `${stat.querySelector("dd")!.textContent} ${stat.querySelector("dt")!.textContent}`))).toEqual(["1,293 Icons", "3 Styles", "34 Categories", "24px Base grid"]);
+});

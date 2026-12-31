@@ -1,8 +1,10 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { openPage } from "./helpers";
 
 test.describe("moving rows of icons on Home", () => {
   const names = "[data-icon-rows] .icon-row";
+  // One that fades out stays in the page for a moment.
+  const tooltip = (page: Page) => page.locator('[data-slot="tooltip-content"]:not([data-state="closed"])');
   const left = (el: Element) => el.getBoundingClientRect().left;
 
   test("move in turns without an end, and rest under the pointer", async ({ page, isMobile }) => {
@@ -44,5 +46,36 @@ test.describe("moving rows of icons on Home", () => {
     await page.keyboard.press("Enter");
     await expect(page.locator(names).first()).toHaveCSS("animation-play-state", "paused");
     await expect(page.getByRole("button", { name: "Play the icons" })).toBeFocused();
+  });
+
+  test("show the name on hover, and lead to the icon", async ({ page, isMobile }) => {
+    // Standing still, so the tile is where the test looks for it.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await openPage(page, "/");
+    const tile = page.locator(names).last().locator("a").nth(1);
+    const name = (await tile.getAttribute("aria-label"))!;
+    if (!isMobile) {
+      await tile.hover();
+      await expect(tooltip(page)).toHaveText(name);
+    }
+    await tile.click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+    await expect(page).toHaveURL(/\/icons\/[a-z-]+$/);
+  });
+
+  test("are read once, and a tile out of sight comes in with Tab", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await openPage(page, "/");
+    const links = page.locator("[data-icon-rows]").getByRole("link");
+    await expect(links).toHaveCount(22);
+    await page.locator("[data-icon-rows]").evaluate((el) => {
+      const before = [...document.querySelectorAll<HTMLElement>("a, button")].filter((x) => x.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+      before.at(-1)!.focus();
+    });
+    for (let i = 0; i < 21; i++) await page.keyboard.press("Tab");
+    const tile = links.nth(20);
+    await expect(tile).toBeFocused();
+    await expect(tile).toBeInViewport({ ratio: 1 });
+    await expect(tooltip(page)).toHaveText((await tile.getAttribute("aria-label"))!);
   });
 });

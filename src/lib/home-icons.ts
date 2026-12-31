@@ -23,5 +23,9 @@ export const HOME_ICONS =
 /** One file: icon → its drawing in Stroke, Solid and Twotone. */
 export type HomeSet = Record<string, [stroke: string, solid: string, twotone: string]>;
 
+/** "paper-plane" → "Paper Plane", as the library names it, without its list of all icons in the page. */
+export const homeName = (slug: string) =>
+  slug === "dna" ? "DNA" : slug.replace(/(^|-)([a-z])/g, (_, dash: string, letter: string) => (dash && " ") + letter.toUpperCase());
+
 /** Deals the icons out one by one, so every file has a mix of subjects. */
 export const homeSet = (index: number) => HOME_ICONS.filter((_, i) => i % HOME_SETS === index);

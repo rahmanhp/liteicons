@@ -178,7 +178,8 @@ button[aria-label="Copied"] svg {
   [data-icon-rows] .icon-row[data-back] {
     animation-direction: reverse;
   }
-  [data-icon-rows]:hover .icon-row {
+  [data-icon-rows]:hover .icon-row,
+  [data-icon-rows]:has(.icon-row :focus-visible) .icon-row {
     animation-play-state: paused;
   }
   [data-icon-rows] svg {

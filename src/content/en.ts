@@ -105,7 +105,7 @@ export const en = {
     browse: "Browse icons",
     start: "Get Started",
     stats: { icons: "Icons", styles: "Styles", categories: "Categories", grid: "Grid" },
-    rows: { label: "Icons from the library in Stroke, Solid and Twotone.", pause: "Pause the icons", play: "Play the icons" },
+    rows: { label: "Icons from the library in Stroke, Solid and Twotone. Pick one to open its page.", pause: "Pause the icons", play: "Play the icons" },
     styles: {
       eyebrow: "Styles",
       title: "Three styles, one set of keylines.",

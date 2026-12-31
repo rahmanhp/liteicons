@@ -2,6 +2,7 @@
  * Generates the static data the site loads at runtime from icons/:
  *   public/data/<style>.json   { [slug]: "<path …/>…" }  (one fetch per style)
  *   public/data/icons.json     [{ slug, name, category, tags }]  (Figma plugin)
+ *   public/data/home-<n>.json { [slug]: [stroke, solid, twotone] }  (the moving rows on Home)
  *   public/svg/<style>/<slug>.svg                         (direct download links)
  *   src/generated/license.ts                              (LICENSE text for bundle ZIPs built in the browser)
  *   src/generated/icon-code.ts                            (the code on icon pages, colored, once for all icons)
@@ -9,6 +10,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { HOME_SETS, homeSet } from "../src/lib/home-icons";
 import { buildIconCode } from "./icon-code";
 
 const root = path.resolve(__dirname, "..");
@@ -34,6 +36,7 @@ fs.writeFileSync(
   ),
 );
 
+const drawings: Record<string, Record<string, string>> = {};
 for (const style of STYLES) {
   const srcDir = path.join(root, "icons", style);
   const outDir = path.join(root, "public/svg", style);
@@ -49,7 +52,14 @@ for (const style of STYLES) {
     bodies[slug] = svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
   }
   fs.writeFileSync(path.join(dataDir, `${style}.json`), JSON.stringify(bodies));
+  drawings[style] = bodies;
   console.log(`${style}: ${Object.keys(bodies).length} icons`);
+}
+
+// The moving rows on Home take a few icons at random, so they are dealt into small files.
+for (let n = 0; n < HOME_SETS; n++) {
+  const set = homeSet(n).map((slug) => [slug, [drawings.stroke[slug], drawings.solid[slug], drawings.twotone[slug]]]);
+  fs.writeFileSync(path.join(dataDir, `home-${n}.json`), JSON.stringify(Object.fromEntries(set)));
 }
 
 // UI glyphs used by the site itself, taken from the library (Stroke style).

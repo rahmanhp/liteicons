@@ -42,6 +42,15 @@ test.describe("icon page", () => {
     await expect(install).toContainText("toSvg(heartStrokeIcon");
     await expect(install.getByRole("link", { name: "Read the full setup guide" })).toHaveAttribute("href", "/setup/web/javascript");
     await expect(page.getByRole("link", { name: /^See all/ })).toHaveAttribute("href", /\/icons\?category=/);
+    const tiles = page.getByRole("region", { name: /^More in/ }).getByRole("listitem");
+    await expect(tiles).toHaveCount(8);
+    // Full rows of square tiles at every width.
+    for (const [width, columns] of [[375, 2], [768, 4], [1024, 8], [1440, 8]]) {
+      await page.setViewportSize({ width, height: 900 });
+      const boxes = await tiles.evaluateAll((all) => all.map((tile) => tile.getBoundingClientRect().toJSON() as DOMRect));
+      expect(boxes.filter((box) => box.top === boxes[0].top), `${width}px`).toHaveLength(columns);
+      expect(Math.abs(boxes[0].width - boxes[0].height), `${width}px`).toBeLessThan(2);
+    }
     const ld = await page.locator('script[type="application/ld+json"]').textContent();
     expect(ld).toContain('"ImageObject"');
   });

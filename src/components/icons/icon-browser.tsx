@@ -19,13 +19,18 @@ import { BundleDialog } from "./bundle-dialog";
 import { ColorField } from "./color-field";
 import { DownloadAll } from "./download-all";
 import { IconPanel } from "./icon-panel";
+import { TILE, TILE_NAME } from "./tile";
 
 const t = copy.browser;
 const SIZES = [16, 20, 24, 32, 40, 48];
 const DEFAULT = { style: "stroke" as IconStyle, size: 24, view: "grid" as View };
+/** The grid draws icons larger than the picked size, so they are easy to tell apart; copies and downloads keep the size. */
+const GRID_EXTRA = 24;
 type View = "grid" | "list";
 
 const searchIcons = createIconSearch(ICONS);
+/** A first guess of how tall a category is, so the page keeps its length while it scrolls (the browser remembers the real one). */
+const guess = (count: number, view: View) => `auto ${view === "grid" ? Math.ceil(count / 7) * 158 + 48 : count * 56 + 48}px`;
 const CATEGORY_ORDER = new Map(CATEGORIES.map((c, i) => [c.name, i]));
 
 function readUrl() {
@@ -64,6 +69,8 @@ export function IconBrowser() {
   const [ready, setReady] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const filtersRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const deferredQuery = useDeferredValue(query);
   const q = deferredQuery.trim();
 
@@ -109,6 +116,28 @@ export function IconBrowser() {
     if (ready) fetchStyle(style);
   }, [ready, style, fetchStyle]);
 
+  // At the end of the page the footer covers the bottom of the filters. The category list gives up that room, so Style
+  // stays in place and every category can still be reached.
+  useEffect(() => {
+    const filters = filtersRef.current;
+    const footer = document.querySelector("[data-site-footer]");
+    if (!filters || !footer) return;
+    const fit = () => {
+      const covered = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
+      filters.style.setProperty("--covered", `${covered}px`);
+    };
+    fit();
+    window.addEventListener("scroll", fit, { passive: true });
+    window.addEventListener("resize", fit);
+    const size = new ResizeObserver(fit);
+    size.observe(document.body);
+    return () => {
+      window.removeEventListener("scroll", fit);
+      window.removeEventListener("resize", fit);
+      size.disconnect();
+    };
+  }, []);
+
   const bodies = data[style];
 
   const results: IconMeta[] = useMemo(() => {
@@ -117,6 +146,7 @@ export function IconBrowser() {
   }, [q, category]);
 
   // Rendered in chunks (one per category when browsing everything) so off-screen chunks skip layout and paint.
+  const browsing = !q && !category;
   const chunks = useMemo(() => {
     if (q || category) return [{ key: "results", icons: results }];
     return CATEGORIES.map((c) => ({ key: c.name, icons: results.filter((icon) => icon.category === c.name) }));
@@ -160,6 +190,16 @@ export function IconBrowser() {
     if (selected) setSelected(target.dataset.slug!);
   };
 
+  // Another category starts at its first icon, right under the bar that stays.
+  const pickCategory = (name: string | null) => {
+    setCategory(name);
+    const grid = gridRef.current;
+    const bar = barRef.current;
+    if (!grid || !bar) return;
+    const above = grid.getBoundingClientRect().top - bar.getBoundingClientRect().bottom - 32;
+    if (above < 0) window.scrollBy({ top: above, behavior: "instant" });
+  };
+
   const clearSearch = () => {
     setQuery("");
     setCategory(null);
@@ -185,11 +225,12 @@ export function IconBrowser() {
   );
 
   return (
-    <div className="flex flex-1">
+    <div className="flex flex-1 wide:min-h-[calc(100dvh-4rem)]">
       {/* Figma `Filters`: Style stays put; only the category list scrolls. */}
       <aside
+        ref={filtersRef}
         aria-label={t.filters}
-        className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-68 shrink-0 flex-col gap-6 border-r border-line px-5 pt-6 pb-8 wide:flex"
+        className="sticky top-16 hidden -mb-[calc(100dvh-4rem)] h-[calc(100dvh-4rem)] w-68 shrink-0 flex-col gap-6 px-5 pt-6 pb-[calc(2rem+var(--covered,0px))] wide:flex"
       >
         <div className="flex flex-col gap-2.5">
           <p className="text-caption font-medium text-fg-muted">{t.style}</p>
@@ -197,25 +238,11 @@ export function IconBrowser() {
         </div>
         <div className="flex min-h-0 flex-1 flex-col">
           <p className="pb-2 text-caption font-medium text-fg-muted">{t.categories}</p>
-          <ul className="-mx-1 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-1 py-0.5">
-            {[{ name: null as string | null, count: ICONS.length }, ...CATEGORIES].map((c) => (
-              <li key={c.name ?? "all"}>
-                <button
-                  type="button"
-                  onClick={() => setCategory(c.name)}
-                  aria-current={category === c.name ? "true" : undefined}
-                  className="flex h-9 w-full items-center justify-between gap-2 rounded-md px-3 text-left text-small text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-[current]:bg-primary-subtle aria-[current]:text-link"
-                >
-                  <span className="truncate">{c.name ?? t.allIcons}</span>
-                  <span className="text-caption tabular-nums">{c.count.toLocaleString("en-US")}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <CategoryList category={category} onPick={pickCategory} spy={browsing} gridRef={gridRef} barRef={barRef} />
         </div>
       </aside>
 
-      <main id="content" className="min-w-0 flex-1 pb-16">
+      <main id="content" className="min-w-0 flex-1 border-line pb-16 wide:border-l">
         {/*
           Figma `Sticky (stays on scroll)`: above 1024px the heading, toolbar and meta row stay under the header while the
           grid scrolls. Below that the heading scrolls away (`contents` lets the inner block stick to <main>) and only the
@@ -228,7 +255,7 @@ export function IconBrowser() {
             <div className="mt-6 max-w-sm wide:hidden">{styleToggle}</div>
           </div>
 
-          <div className="sticky top-16 z-10 mt-6 border-b border-line bg-bg px-5 py-4 md:px-8 wide:static wide:mt-0 wide:border-0 wide:p-0 wide:pt-6">
+          <div ref={barRef} className="sticky top-16 z-10 mt-6 border-b border-line bg-bg px-5 py-4 md:px-8 wide:static wide:mt-0 wide:border-0 wide:p-0 wide:pt-6">
             <div className="flex flex-wrap gap-3">
               <div className="relative min-w-60 flex-1">
                 <Input
@@ -276,7 +303,7 @@ export function IconBrowser() {
                   <button
                     key={c.name ?? "all"}
                     type="button"
-                    onClick={() => setCategory(c.name)}
+                    onClick={() => pickCategory(c.name)}
                     aria-pressed={category === c.name}
                     className="h-8 shrink-0 rounded-full border border-line px-3 text-small text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-pressed:border-link aria-pressed:bg-primary-subtle aria-pressed:text-link"
                   >
@@ -345,29 +372,40 @@ export function IconBrowser() {
               {chunks.map(
                 (chunk) =>
                   chunk.icons.length > 0 && (
-                    <ul
+                    <section
                       key={chunk.key}
-                      className={cn(
-                        "[content-visibility:auto]",
-                        view === "grid"
-                          ? "grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1 [contain-intrinsic-size:auto_480px]"
-                          : "flex flex-col [contain-intrinsic-size:auto_960px]",
-                      )}
+                      data-category={browsing ? chunk.key : undefined}
+                      className={cn("[content-visibility:auto]", browsing && "pt-6 pb-4")}
+                      style={{ containIntrinsicSize: guess(chunk.icons.length, view) }}
                     >
-                      {chunk.icons.map((icon) => (
-                        <li key={icon.slug}>
-                          <IconTile
-                            icon={icon}
-                            view={view}
-                            body={bodies?.[icon.slug]}
-                            size={size}
-                            color={color}
-                            selected={selected === icon.slug}
-                            onSelect={() => setSelected(selected === icon.slug ? null : icon.slug)}
-                          />
-                        </li>
-                      ))}
-                    </ul>
+                      {browsing && (
+                        <h2 className="flex items-baseline gap-2 pb-4 text-h5 text-fg">
+                          {chunk.key}
+                          <span className="text-small font-normal text-fg-muted tabular-nums">{chunk.icons.length}</span>
+                        </h2>
+                      )}
+                      <ul
+                        className={
+                          view === "grid"
+                            ? "grid grid-cols-[repeat(auto-fill,minmax(6.25rem,1fr))] gap-2 md:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]"
+                            : "flex flex-col"
+                        }
+                      >
+                        {chunk.icons.map((icon) => (
+                          <li key={icon.slug}>
+                            <IconTile
+                              icon={icon}
+                              view={view}
+                              body={bodies?.[icon.slug]}
+                              size={size}
+                              color={color}
+                              selected={selected === icon.slug}
+                              onSelect={() => setSelected(selected === icon.slug ? null : icon.slug)}
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
                   ),
               )}
             </div>
@@ -387,6 +425,80 @@ export function IconBrowser() {
         />
       )}
     </div>
+  );
+}
+
+/**
+ * The categories in the filters. While all icons show, it marks the category that is on the screen. That mark lives here,
+ * so scrolling never renders the icons again.
+ */
+function CategoryList({
+  category,
+  onPick,
+  spy,
+  gridRef,
+  barRef,
+}: {
+  category: string | null;
+  onPick: (name: string | null) => void;
+  spy: boolean;
+  gridRef: React.RefObject<HTMLDivElement | null>;
+  barRef: React.RefObject<HTMLDivElement | null>;
+}) {
+  const listRef = useRef<HTMLUListElement>(null);
+  const [seen, setSeen] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!spy) return;
+    let frame = 0;
+    const look = () => {
+      frame = 0;
+      const line = (barRef.current?.getBoundingClientRect().bottom ?? 0) + 80;
+      let current: string | null = null;
+      for (const section of gridRef.current?.querySelectorAll<HTMLElement>("[data-category]") ?? []) {
+        if (section.getBoundingClientRect().top > line) break;
+        current = section.dataset.category!;
+      }
+      setSeen(window.scrollY > 0 ? current : null);
+    };
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(look);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [spy, gridRef, barRef]);
+
+  // Keeps the marked category in sight by moving the list only, never the page.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || !spy) return;
+    const box = list.getBoundingClientRect();
+    const mark = (seen ? list.querySelector("[data-seen]") : list.firstElementChild)?.getBoundingClientRect();
+    if (!mark) return;
+    if (mark.top < box.top) list.scrollTop -= box.top - mark.top + 8;
+    else if (mark.bottom > box.bottom) list.scrollTop += mark.bottom - box.bottom + 8;
+  }, [seen, spy]);
+
+  return (
+    <ul ref={listRef} className="-mx-1 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain px-1 py-0.5">
+      {[{ name: null as string | null, count: ICONS.length }, ...CATEGORIES].map((c) => (
+        <li key={c.name ?? "all"}>
+          <button
+            type="button"
+            onClick={() => onPick(c.name)}
+            aria-current={category === c.name ? "true" : undefined}
+            data-seen={(spy && c.name !== null && c.name === seen) || undefined}
+            className="flex h-9 w-full items-center justify-between gap-2 rounded-md px-3 text-left text-small text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-[current]:bg-primary-subtle aria-[current]:text-link data-seen:bg-muted data-seen:text-fg"
+          >
+            <span className="truncate">{c.name ?? t.allIcons}</span>
+            <span className="text-caption tabular-nums">{c.count.toLocaleString("en-US")}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -427,7 +539,7 @@ function IconTile({
   onSelect: () => void;
 }) {
   const drawing = body ? (
-    <IconSvg body={body} size={size} color={selected ? undefined : color} />
+    <IconSvg body={body} size={view === "grid" ? size + GRID_EXTRA : size} color={selected ? undefined : color} />
   ) : (
     <span className="size-6 animate-pulse rounded-sm bg-muted" />
   );
@@ -454,10 +566,10 @@ function IconTile({
       onClick={onSelect}
       aria-pressed={selected}
       title={icon.name}
-      className="group flex aspect-square w-full scroll-mt-96 flex-col items-center justify-center gap-2.5 rounded-lg border border-transparent px-1.5 text-fg transition-colors hover:bg-muted aria-pressed:border-link aria-pressed:bg-primary-subtle aria-pressed:text-link"
+      className={cn(TILE, "group scroll-mt-96 aria-pressed:border-link aria-pressed:bg-primary-subtle aria-pressed:text-link")}
     >
-      <span className="grid size-12 place-items-center">{drawing}</span>
-      <span className="w-full truncate text-center text-caption text-fg-muted group-aria-pressed:text-link">{icon.slug}</span>
+      <span className="grid size-18 place-items-center">{drawing}</span>
+      <span className={cn(TILE_NAME, "group-aria-pressed:text-link")}>{icon.slug}</span>
     </button>
   );
 }

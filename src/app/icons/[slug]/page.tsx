@@ -64,7 +64,7 @@ export default async function IconPage({ params }: { params: Promise<Params> }) 
   const siblings = ICONS.filter((i) => i.category === icon.category);
   const at = siblings.indexOf(icon);
   const neighbour = (other: IconMeta | undefined) => (other ? { label: other.name, href: `/icons/${other.slug}` } : null);
-  const related = siblings.filter((i) => i !== icon).slice(0, 14);
+  const related = siblings.filter((i) => i !== icon).slice(0, 8);
   const total = CATEGORIES.find((c) => c.name === icon.category)?.count ?? 0;
   const crumbs = [
     { label: ICONS_ENTRY.label, href: "/icons" },

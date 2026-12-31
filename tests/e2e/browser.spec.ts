@@ -101,3 +101,49 @@ test.describe("icon browser", () => {
     await expect(page.getByText("Showing all 1,293 icons")).toBeInViewport();
   });
 });
+
+test("only the categories scroll in the filters, Style stays in place", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Phones have the categories as chips above the icons.");
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await openPage(page, "/icons");
+  const filters = page.getByRole("complementary", { name: "Filters" });
+  const style = filters.getByText("Style", { exact: true });
+  const top = (await style.boundingBox())!.y;
+  await filters.getByRole("button", { name: /^All icons/ }).hover();
+  // Past the end of the list the page stays where it is.
+  for (let i = 0; i < 4; i++) await page.mouse.wheel(0, 800);
+  await expect(filters.getByRole("listitem").last()).toBeInViewport();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  expect((await style.boundingBox())!.y).toBe(top);
+  // At the end of the page the footer does not push Style away, and the last category is still in reach.
+  await expect(async () => {
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(page.locator("[data-site-footer]")).toBeInViewport({ ratio: 0.9, timeout: 500 });
+  }).toPass();
+  await filters.getByRole("listitem").last().scrollIntoViewIfNeeded();
+  expect((await style.boundingBox())!.y).toBe(top);
+  const last = (await filters.getByRole("listitem").last().boundingBox())!;
+  const footer = (await page.locator("[data-site-footer]").boundingBox())!;
+  expect(last.y + last.height).toBeLessThanOrEqual(footer.y);
+});
+
+test("all icons come in sections by category, a category or a search does not", async ({ page, isMobile }) => {
+  await openPage(page, "/icons");
+  const results = page.getByRole("region", { name: "Icons", exact: true });
+  await expect(results.getByRole("heading", { level: 2 })).toHaveCount(34);
+  await expect(results.getByRole("heading", { level: 2 }).first()).toHaveText(/^Arrow\s*\d+$/);
+  if (!isMobile) {
+    const filters = page.getByRole("complementary", { name: "Filters" });
+    await results.getByRole("heading", { name: /^Money/ }).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(filters.locator("[data-seen]")).toHaveCount(1);
+    await expect(filters.locator("[data-seen]")).toBeInViewport();
+    await filters.getByRole("button", { name: /^Weather/ }).click();
+    // It starts at the first icon.
+    await expect(results.locator("[data-slug]").first()).toBeInViewport();
+  } else {
+    await page.getByRole("button", { name: "Arrow", exact: true }).click();
+  }
+  await expect(results.getByRole("heading", { level: 2 })).toHaveCount(0);
+  await page.getByRole("searchbox", { name: "Search icons" }).fill("heart");
+  await expect(results.getByRole("heading", { level: 2 })).toHaveCount(0);
+});

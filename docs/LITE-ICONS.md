@@ -41,6 +41,9 @@ places, code), Install, Prompt, more icons of the category, Previous and Next wi
 ## Where things live
 
 - Navigation: `src/content/nav.ts` (sidebar, search, pager, footer, sitemap). Texts: `src/content/`.
+- The moving rows on Home (`src/components/home/icon-rows.tsx`) are the one exception to "no motion on Home". Each visit takes 22
+  icons at random from the list in `src/lib/home-icons.ts`; the middle row goes the other way.
+- `/icons` draws icons 24px larger than the picked size, so they are easy to tell apart. Copies and downloads keep the size.
 - Home's What's new: versions and dates from `CHANGELOG.md`, words from `src/content/whats-new.ts`.
 - Scroll bars: `src/lib/scroll-bars.ts`, the same file as in `lite`; the Figma plugin uses it too.
 - Figma plugin: `figma-plugin/src/` → `npm run plugin:build` (see its README).

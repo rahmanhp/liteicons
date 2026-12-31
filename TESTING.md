@@ -84,6 +84,7 @@ Shared setup lives in `helpers.ts`: `ROUTES` (every static route; a new route ge
   key to `liteds:icons-bundle`, the ZIP contents, remove and clear.
 - **`site.spec.ts`**: the search dialog, header and menu navigation, the favicon following the site theme, "Find a
   page", the sections that start open and the Lite ecosystem links in the sidebar and drawer, and the theme toggle surviving a reload.
+- **`home.spec.ts`**: the moving rows of icons on Home, also with Reduce Motion and the keyboard.
 - **`icon-page.spec.ts`**: the preview, code per platform, Copy prompt, Copy page, Previous and Next.
 - **`platform.spec.ts`**: the platform picker, and `/setup` opening the platform picked last.
 - **`install-command.spec.ts`**: the npm, pnpm, yarn and bun tabs.

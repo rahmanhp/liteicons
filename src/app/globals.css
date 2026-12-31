@@ -159,3 +159,29 @@ body [data-theme="light"] {
 button[aria-label="Copied"] svg {
   animation: var(--animate-spring-in);
 }
+
+/* The moving rows of icons on Home (`src/components/home/icon-rows.tsx`). Half of a row is one round. */
+@keyframes icon-row {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes icon-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-icon-rows] .icon-row {
+    animation: icon-row 90s linear infinite;
+  }
+  [data-icon-rows] .icon-row[data-back] {
+    animation-direction: reverse;
+  }
+  [data-icon-rows]:hover .icon-row {
+    animation-play-state: paused;
+  }
+  [data-icon-rows] svg {
+    animation: icon-in 600ms var(--ease-out);
+  }
+}

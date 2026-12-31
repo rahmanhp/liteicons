@@ -37,29 +37,33 @@ test.describe("icon page", () => {
     await expect(styles.getByRole("radio")).toHaveCount(3);
     await styles.getByRole("radio", { name: "Heart, Solid" }).click();
     await expect(styles.getByRole("radio", { name: "Heart, Solid" })).toHaveAttribute("aria-checked", "true");
-    await page.getByRole("tab", { name: "JavaScript" }).click();
-    await expect(page.getByText("toSvg(heartStrokeIcon", { exact: false })).toBeVisible();
+    const install = page.getByRole("region", { name: "Install" });
+    await install.getByRole("tab", { name: "JavaScript" }).click();
+    await expect(install).toContainText("toSvg(heartStrokeIcon");
+    await expect(install.getByRole("link", { name: "Read the full setup guide" })).toHaveAttribute("href", "/setup/web/javascript");
     await expect(page.getByRole("link", { name: /^See all/ })).toHaveAttribute("href", /\/icons\?category=/);
     const ld = await page.locator('script[type="application/ld+json"]').textContent();
     expect(ld).toContain('"ImageObject"');
   });
 });
 
-test.describe("packages", () => {
-  test("lists the packages, the CDN, the plugin and the downloads", async ({ page }) => {
-    await openPage(page, "/packages");
-    const packages = ["icons", "icons-react", "icons-vue", "icons-react-native", "icons-svelte", "icons-astro", "icons-angular"].map((name) => `@liteds/${name}`);
-    packages.push("LiteDSIcons", "liteds-icons", "LiteDS.Icons");
-    for (const name of [...packages, "jsDelivr", "Lite Icons for Figma", "Lite Icons on Figma Community", "ZIP · SVG and PNG"]) {
-      await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+test.describe("downloads", () => {
+  test("has the ZIPs, the CDN, Figma and every package with its guide", { tag: "@smoke" }, async ({ page, request }) => {
+    await openPage(page, "/download");
+    const main = page.getByRole("main");
+    const links = main.locator("a[download]");
+    await expect(links).toHaveText(["Download black icons", "Download white icons"]);
+    for (const href of await links.evaluateAll((all) => all.map((link) => link.getAttribute("href")!))) {
+      expect(href).toMatch(/^\/downloads\/lite-icons-v.+-(black|white)\.zip$/);
+      const response = await request.head(href);
+      expect(response.status(), href).toBe(200);
+      expect(response.headers()["content-type"]).toContain("zip");
     }
-    // The cards keep the npm order, and every package has a row in Versions.
-    const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
-    expect(headings.slice(0, packages.length)).toEqual(packages);
-    for (const name of packages) await expect(page.getByRole("cell", { name, exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Read the docs" }).nth(3)).toHaveAttribute("href", "/docs/react-native");
-    await expect(page.locator("#figma-plugin")).toBeVisible();
-    await expect(page.getByRole("link", { name: /Download · Black/ })).toHaveAttribute("href", /\/downloads\/lite-icons-v.+-black\.zip$/);
+    const names = ["react", "vue", "svelte", "astro", "angular"].map((name) => `@liteds/icons-${name}`);
+    await expect(main.getByRole("term")).toHaveText([...names, "@liteds/icons", "LiteDSIcons", "io.github.rahmanhp:liteds-icons", "LiteDS.Icons", "@liteds/icons-react-native"]);
+    await expect(main.getByRole("link", { name: "Svelte guide" })).toHaveAttribute("href", "/setup/web/svelte");
+    await expect(main.getByRole("link", { name: "Windows guide" })).toHaveAttribute("href", "/setup/windows");
+    await expect(main.getByText("Coming soon")).toBeVisible();
   });
 });
 
@@ -67,7 +71,7 @@ test.describe("SEO files", () => {
   test("the sitemap lists the pages and every icon page", { tag: "@smoke" }, async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     expect(xml).toContain("<loc>https://liteicons.vercel.app/icons</loc>");
-    expect(xml).toContain("<loc>https://liteicons.vercel.app/docs/react</loc>");
+    expect(xml).toContain("<loc>https://liteicons.vercel.app/setup/web/react</loc>");
     expect(xml).toContain("<loc>https://liteicons.vercel.app/icons/heart</loc>");
     expect(xml.match(/<url>/g)!.length).toBeGreaterThan(1253 + 15);
   });
@@ -86,6 +90,23 @@ test.describe("SEO files", () => {
   });
 });
 
+test.describe("static files", () => {
+  test("every page shares one image, and it exists", async ({ page, request }) => {
+    for (const path of ["/", "/icons/heart", "/setup/web"]) {
+      await page.goto(path);
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://liteicons.vercel.app/og.png");
+    }
+    const image = await request.get("/og.png");
+    expect(image.headers()["content-type"]).toBe("image/png");
+  });
+
+  test("the file that verifies the site for Google answers", async ({ request }) => {
+    const response = await request.get("/google15f00b94d0e2a82c.html", { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain("google-site-verification");
+  });
+});
+
 test.describe("header", () => {
   test("shows the version, and the release date on tap or hover", async ({ page }) => {
     await openPage(page, "/");
@@ -96,3 +117,25 @@ test.describe("header", () => {
   });
 });
 
+test("addresses of earlier versions lead to their new page", async ({ page }) => {
+  for (const [from, to] of [
+    ["/docs", "/get-started"],
+    ["/docs/styles", "/styles"],
+    ["/docs/size-and-color", "/size-and-color"],
+    ["/docs/figma-plugin", "/figma-plugin"],
+    ["/docs/shortcuts", "/shortcuts"],
+    ["/docs/faq", "/faq"],
+    ["/docs/react", "/setup/web/react"],
+    ["/docs/svg", "/setup/web/svg"],
+    ["/docs/swift", "/setup/apple"],
+    ["/docs/android", "/setup/android"],
+    ["/docs/react-native", "/setup/react-native"],
+    ["/packages", "/download"],
+    ["/license", "/legal/license"],
+    ["/terms", "/legal/terms"],
+    ["/privacy", "/legal/privacy"],
+  ] as const) {
+    await openPage(page, from);
+    await expect(page).toHaveURL(to);
+  }
+});

@@ -15,10 +15,12 @@ import {
   TextAaStrokeIcon,
 } from "@liteds/icons-react";
 import { Badge } from "@liteds/react/badge";
-import NextLink from "next/link";
+import NextLink from "@/components/site/link";
 import type { ReactNode } from "react";
 import { Code } from "@/components/docs/code";
 import { en as copy } from "@/content/en";
+import { HIGHLIGHTS } from "@/content/whats-new";
+import { getReleases } from "@/lib/changelog";
 import { cn } from "@/lib/cn";
 import { CATEGORIES } from "@/lib/icons";
 import { hrefOf } from "@/lib/nav";
@@ -85,7 +87,7 @@ export function Use() {
         <UseCard icon={<CodeStrokeIcon />} title={t.use.react.title} text={t.use.react.text} link={t.use.react.link} href={hrefOf("react")}>
           <Code code="npm install @liteds/icons-react" language="bash" className="mt-2" />
         </UseCard>
-        <UseCard icon={<DownloadStrokeIcon />} title={t.use.svg.title} text={t.use.svg.text} link={t.use.svg.link} href={hrefOf("packages", "page")}>
+        <UseCard icon={<DownloadStrokeIcon />} title={t.use.svg.title} text={t.use.svg.text} link={t.use.svg.link} href={hrefOf("download")}>
           <Code code={`<img src="…/icons/stroke/heart.svg" />`} language="html" className="mt-2" />
         </UseCard>
       </div>
@@ -123,85 +125,67 @@ export function Categories() {
   );
 }
 
-/** Figma `Section / Lite ecosystem`: Lite, Lite Icons ("You’re here"), Lite Logos and Lite Fonts. */
+/** Figma `Section / Lite ecosystem`: the four sites in their order, with Lite Icons marked "You’re here". */
 export function Ecosystem() {
   const e = t.ecosystem;
+  const sites = [
+    { ...e.lite, icon: CubeStrokeIcon, href: SITE.ecosystem.lite },
+    { ...e.fonts, icon: TextAaStrokeIcon, href: SITE.ecosystem.liteFonts },
+    { ...e.icons, icon: StarStrokeIcon },
+    { ...e.logos, icon: GridFourStrokeIcon, href: SITE.ecosystem.liteLogos },
+  ];
   return (
     <HomeSection id="ecosystem" eyebrow={e.eyebrow} title={e.title} lead={e.lead}>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <div className={CARD}>
-          <IconTile className="size-10 border-0 bg-primary text-primary-fg">
-            <CubeStrokeIcon />
-          </IconTile>
-          <h3 className="mt-3 text-h5 font-semibold text-fg">{e.lite.title}</h3>
-          <p className="text-small text-fg-muted">{e.lite.text}</p>
-          <ArrowLink href={SITE.ecosystem.lite} external className="mt-auto pt-4 text-small">
-            {e.lite.link}
-          </ArrowLink>
-        </div>
-        <div className="flex flex-col gap-3 rounded-xl border border-link bg-primary-subtle p-6">
-          <div className="flex items-start justify-between">
-            <IconTile className="size-10 border-0 bg-primary text-primary-fg">
-              <StarStrokeIcon />
-            </IconTile>
-            <Badge size="sm" className="bg-primary text-primary-fg">
-              {e.here}
-            </Badge>
+        {sites.map((site) => (
+          <div key={site.title} className={cn(CARD, !("href" in site) && "border-link bg-primary-subtle")}>
+            <div className="flex items-start justify-between">
+              <IconTile className="size-10 border-0 bg-primary text-primary-fg">
+                <site.icon />
+              </IconTile>
+              {!("href" in site) && (
+                <Badge size="sm" className="bg-primary text-primary-fg">
+                  {e.here}
+                </Badge>
+              )}
+            </div>
+            <h3 className="mt-3 text-h5 font-semibold text-fg">{site.title}</h3>
+            <p className="text-small text-fg-muted">{site.text}</p>
+            {"href" in site ? (
+              <ArrowLink href={site.href} external className="mt-auto pt-4 text-small">
+                {site.link}
+              </ArrowLink>
+            ) : (
+              <p className="mt-auto pt-4 text-small text-fg-muted">{site.host}</p>
+            )}
           </div>
-          <h3 className="mt-3 text-h5 font-semibold text-fg">{e.icons.title}</h3>
-          <p className="text-small text-fg-muted">{e.icons.text}</p>
-          <p className="mt-auto pt-4 text-small text-fg-muted">{e.icons.host}</p>
-        </div>
-        <div className={CARD}>
-          <IconTile className="size-10 border-0 bg-primary text-primary-fg">
-            <GridFourStrokeIcon />
-          </IconTile>
-          <h3 className="mt-3 text-h5 font-semibold text-fg">{e.logos.title}</h3>
-          <p className="text-small text-fg-muted">{e.logos.text}</p>
-          {SITE.ecosystem.liteLogos ? (
-            <ArrowLink href={SITE.ecosystem.liteLogos} external className="mt-auto pt-4 text-small">
-              {e.logos.link}
-            </ArrowLink>
-          ) : (
-            <p className="mt-auto pt-4 text-small font-medium text-fg-muted">{e.logos.soon}</p>
-          )}
-        </div>
-        <div className={CARD}>
-          <IconTile className="size-10 border-0 bg-primary text-primary-fg">
-            <TextAaStrokeIcon />
-          </IconTile>
-          <h3 className="mt-3 text-h5 font-semibold text-fg">{e.fonts.title}</h3>
-          <p className="text-small text-fg-muted">{e.fonts.text}</p>
-          <ArrowLink href={SITE.ecosystem.liteFonts} external className="mt-auto pt-4 text-small">
-            {e.fonts.link}
-          </ArrowLink>
-        </div>
+        ))}
       </div>
     </HomeSection>
   );
 }
 
-/** Figma `Section / What's new`: the latest three changelog items. */
+/** Figma `Section / What's new`: the newest three versions, from `CHANGELOG.md` and `src/content/whats-new.ts`. */
 export function News() {
   const n = t.news;
   return (
     <HomeSection id="news" eyebrow={n.eyebrow} title={n.title}>
       <div className="flex flex-col gap-10">
         <ul className="grid gap-4 lg:grid-cols-3">
-          {n.items.map((item) => (
-            <li key={item.title} className={CARD}>
+          {getReleases().slice(0, 3).map(({ version, date }) => (
+            <li key={version} className={CARD}>
               <p className="flex items-center gap-2 text-caption text-fg-muted">
                 <Badge variant="secondary" size="sm">
-                  {item.tag}
+                  {version}
                 </Badge>
-                <time dateTime={item.date}>{formatReleaseDate(item.date)}</time>
+                <time dateTime={date}>{formatReleaseDate(date)}</time>
               </p>
-              <h3 className="mt-2 text-h5 font-semibold text-fg">{item.title}</h3>
-              <p className="text-small text-fg-muted">{item.text}</p>
+              <h3 className="mt-2 text-h5 font-semibold text-fg">{HIGHLIGHTS[version].title}</h3>
+              <p className="text-small text-fg-muted">{HIGHLIGHTS[version].text}</p>
             </li>
           ))}
         </ul>
-        <ArrowLink href={hrefOf("changelog", "page")} className="text-small">
+        <ArrowLink href={hrefOf("changelog")} className="text-small">
           {n.link}
         </ArrowLink>
       </div>

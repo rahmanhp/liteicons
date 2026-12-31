@@ -1,10 +1,9 @@
 "use client";
 
 import { CodeStrokeIcon, CopyStrokeIcon, DownloadSimpleStrokeIcon } from "@liteds/icons-react";
-import { Badge } from "@liteds/react/badge";
 import { Button } from "@liteds/react/button";
 import { ToggleGroup, ToggleGroupItem } from "@liteds/react/toggle-group";
-import NextLink from "next/link";
+import NextLink from "@/components/site/link";
 import { useState } from "react";
 import { IconSvg } from "@/components/icon-svg";
 import { en as copy } from "@/content/en";
@@ -18,7 +17,7 @@ const t = copy.detail;
 const SIZES = [16, 20, 24, 32, 48];
 
 /**
- * Figma `Icon detail`, top: the large preview with the three styles under it, and beside it the name, size, color,
+ * Figma `Icon detail`, top: the large preview with the three styles under it, and beside it the size, color,
  * copy, bundle and download actions and the tags. The drawings come with the page (read at build time).
  */
 export function IconPageTool({ icon, bodies }: { icon: IconMeta; bodies: Record<IconStyle, string> }) {
@@ -52,15 +51,6 @@ export function IconPageTool({ icon, bodies }: { icon: IconMeta; bodies: Record<
       </div>
 
       <div className="flex min-w-0 flex-col gap-6">
-        <div className="flex flex-col gap-3">
-          <h1 className="text-display-mobile text-fg md:text-h1 lg:text-display">{icon.name}</h1>
-          <div className="flex flex-wrap gap-1.5">
-            <Badge variant="secondary" size="sm">{icon.category}</Badge>
-            <Badge variant="secondary" size="sm">{t.styleList}</Badge>
-          </div>
-          <p className="text-body-lg text-fg-muted">{t.description(icon.name, icon.category)}</p>
-        </div>
-
         <div className="flex flex-wrap gap-x-4 gap-y-6">
           <Field label={t.size}>
             <ToggleGroup type="single" value={String(size)} onValueChange={(value) => value && setSize(Number(value))} aria-label={t.size}>

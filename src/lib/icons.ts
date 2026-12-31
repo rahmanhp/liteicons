@@ -79,29 +79,6 @@ export function dataName(icon: IconMeta, style: IconStyle) {
   return `${/^\d/.test(camel) ? "icon" : ""}${camel}${STYLE_SUFFIX[style]}Icon`;
 }
 
-/** "How to use" on the icon page: install and use the icon from React, as an SVG file, or from plain JavaScript. */
-export function usageSnippets(icon: IconMeta, style: IconStyle, cdn: string) {
-  const name = reactName(icon, style);
-  const data = dataName(icon, style);
-  return {
-    react: {
-      install: "npm install @liteds/icons-react",
-      code: `import { ${name} } from "@liteds/icons-react";\n\nexport function Example() {\n  return (\n    <button type="button">\n      <${name} size={20} aria-hidden="true" />\n      ${icon.name}\n    </button>\n  );\n}`,
-      language: "tsx",
-    },
-    svg: {
-      install: "npm install @liteds/icons",
-      code: `<img\n  src="${cdn}/${style}/${icon.slug}.svg"\n  alt="${icon.name}"\n  width="24"\n  height="24"\n/>`,
-      language: "html",
-    },
-    javascript: {
-      install: "npm install @liteds/icons",
-      code: `import { ${data}, toSvg } from "@liteds/icons";\n\nbutton.innerHTML = toSvg(${data}, { size: 20, title: "${icon.name}" });`,
-      language: "js",
-    },
-  } as const;
-}
-
 /** The SVG as a CSS-ready data URI (url("data:image/svg+xml,…")). */
 export function toDataUri(svg: string) {
   return `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, "%27").replace(/"/g, "%22")}")`;

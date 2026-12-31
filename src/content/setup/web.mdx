@@ -1,0 +1,47 @@
+## Pick your framework
+
+Every package has the same icon names and the same props. Import only the icons you use; the rest never reaches your visitors.
+
+<CardGrid>
+  <DocCard icon="code" title="React" to="react" link="React">Components for React and Next.js, on the server and in the browser.</DocCard>
+  <DocCard icon="code" title="Vue" to="vue" link="Vue">Components for Vue 3 and Nuxt.</DocCard>
+  <DocCard icon="code" title="Svelte" to="svelte" link="Svelte">Components for Svelte 4 and 5.</DocCard>
+  <DocCard icon="code" title="Astro" to="astro" link="Astro">Plain SVG from the server, with no client JavaScript.</DocCard>
+  <DocCard icon="code" title="Angular" to="angular" link="Angular">A standalone component and the icon data.</DocCard>
+  <DocCard icon="code" title="JavaScript" to="javascript" link="JavaScript">Icon data for any other framework, or none.</DocCard>
+</CardGrid>
+
+## Without a framework
+
+<CardGrid cols={2}>
+  <DocCard icon="file" title="SVG" to="svg" link="SVG">Copy, download or link to a plain SVG file. Nothing to install.</DocCard>
+  <DocCard icon="download" title="Download" to="download" link="Download">Every icon in one ZIP, as SVG and PNG.</DocCard>
+</CardGrid>
+
+## Quick start
+
+With React or Next.js, install the package:
+
+```bash
+npm install @liteds/icons-react
+```
+
+Then import an icon by name:
+
+```tsx
+import { HeartStrokeIcon } from "@liteds/icons-react";
+
+export function LikeButton() {
+  return (
+    <button type="button">
+      <HeartStrokeIcon size={20} aria-hidden="true" /> Like
+    </button>
+  );
+}
+```
+
+For a quick test without a package, link to the file on the CDN:
+
+```html
+<img src="https://cdn.jsdelivr.net/npm/@liteds/icons/stroke/heart.svg" width="24" height="24" alt="Like" />
+```

@@ -14,7 +14,7 @@ import {
   StarStrokeIcon, StarSolidIcon, StarTwotoneIcon,
 } from "@liteds/icons-react";
 import { Button } from "@liteds/react/button";
-import NextLink from "next/link";
+import NextLink from "@/components/site/link";
 import type { ComponentType, SVGProps } from "react";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
@@ -85,9 +85,9 @@ export function Hero() {
                   <ArrowRightStrokeIcon aria-hidden="true" />
                 </NextLink>
               </Button>
-              {hrefOf("") && (
+              {hrefOf("get-started") && (
                 <Button asChild size="lg" variant="secondary">
-                  <NextLink href={hrefOf("")!}>{t.start}</NextLink>
+                  <NextLink href={hrefOf("get-started")!}>{t.start}</NextLink>
                 </Button>
               )}
             </div>

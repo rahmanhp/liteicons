@@ -19,22 +19,26 @@ export const SITE = {
   feedback: {
     issues: "https://github.com/rahmanhp/liteicons/issues/new/choose",
     discussions: "https://github.com/rahmanhp/liteicons/discussions",
+    bug: "https://github.com/rahmanhp/liteicons/issues/new?template=bug.yml",
+    questions: "https://github.com/rahmanhp/liteicons/discussions/categories/q-a",
+    ideas: "https://github.com/rahmanhp/liteicons/discussions/categories/ideas",
     iconRequest: "https://github.com/rahmanhp/liteicons/issues/new?template=icon-request.yml",
   },
   /** The Lite Icons plugin on Figma Community. */
   figmaPluginUrl: "https://www.figma.com/community/plugin/1709631631139769940",
   /**
-   * Whether the plugin has passed Figma's review. Until then its page is private, so the site links to the plugin card
-   * on /packages (marked "Coming soon") instead. Switched on with the 0.0.0 release.
+   * Whether the plugin has passed Figma's review. Until then its page is private, so the site links to its docs page
+   * and marks it "Coming soon" instead.
    */
   figmaPluginLive: false,
+  repo: "https://github.com/rahmanhp/liteicons",
   /** Every icon as Figma components (Style variant), on Figma Community. */
   figmaFileUrl: "https://www.figma.com/community/file/1709892085085750842/lite-icons",
   /** The other members of the Lite ecosystem. `null` until that site is live. */
   ecosystem: {
     lite: "https://litedesignsystem.vercel.app",
-    liteLogos: "https://litelogos.vercel.app",
     liteFonts: "https://litefonts.vercel.app",
+    liteLogos: "https://litelogos.vercel.app",
   },
   npm: (name: string) => `https://www.npmjs.com/package/${name}`,
   /** The native packages: Swift Package Manager reads the repo itself, Android is on Maven Central, Windows on NuGet. */
@@ -57,5 +61,5 @@ export function absoluteUrl(path = "/") {
   return path === "/" ? SITE.url : `${SITE.url}${path}`;
 }
 
-/** Where "Figma plugin" links go: the plugin once it is live, otherwise its card on the Packages page. */
-export const FIGMA_PLUGIN_HREF = SITE.figmaPluginLive ? SITE.figmaPluginUrl : "/packages#figma-plugin";
+/** Where "Figma plugin" links go: the plugin once it is live, otherwise its docs page. */
+export const FIGMA_PLUGIN_HREF = SITE.figmaPluginLive ? SITE.figmaPluginUrl : "/figma-plugin";

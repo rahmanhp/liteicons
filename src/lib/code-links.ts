@@ -14,7 +14,7 @@ const CODE_LINKS: Record<string, string> = {
   "@liteds/icons-svelte": "svelte",
   "@liteds/icons-astro": "astro",
   "@liteds/icons-angular": "angular",
-  LiteDSIcons: "swift",
+  LiteDSIcons: "apple",
   "io.github.rahmanhp:liteds-icons": "android",
   "LiteDS.Icons": "windows",
   heartStrokeIcon: "javascript",

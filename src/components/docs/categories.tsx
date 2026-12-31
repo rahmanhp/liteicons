@@ -1,4 +1,4 @@
-import NextLink from "next/link";
+import NextLink from "@/components/site/link";
 import { CATEGORIES } from "@/lib/icons";
 
 /** Every category with its icon count, each linking to the icon browser filtered to it. */

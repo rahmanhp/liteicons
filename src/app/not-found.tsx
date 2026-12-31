@@ -1,7 +1,7 @@
-import { CubeStrokeIcon, FileTextStrokeIcon, GridFourStrokeIcon } from "@liteds/icons-react";
+import { DownloadSimpleStrokeIcon, GridFourStrokeIcon, RocketStrokeIcon } from "@liteds/icons-react";
 import { Badge } from "@liteds/react/badge";
 import { Button } from "@liteds/react/button";
-import NextLink from "next/link";
+import NextLink from "@/components/site/link";
 import { OpenSearchButton } from "@/components/site/open-search-button";
 import { en as copy } from "@/content/en";
 import { ICONS } from "@/lib/icons";
@@ -10,8 +10,8 @@ const t = copy.notFound;
 
 const PAGES = [
   { href: "/icons", icon: GridFourStrokeIcon, title: t.pages.icons.title, text: t.pages.icons.text(ICONS.length) },
-  { href: "/docs", icon: FileTextStrokeIcon, title: t.pages.docs.title, text: t.pages.docs.text },
-  { href: "/packages", icon: CubeStrokeIcon, title: t.pages.packages.title, text: t.pages.packages.text },
+  { href: "/get-started", icon: RocketStrokeIcon, title: t.pages.start.title, text: t.pages.start.text },
+  { href: "/download", icon: DownloadSimpleStrokeIcon, title: t.pages.download.title, text: t.pages.download.text },
 ];
 
 /** Figma `404`: what happened, two ways on (browse or search) and the popular pages. */

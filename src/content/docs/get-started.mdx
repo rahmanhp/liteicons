@@ -1,0 +1,58 @@
+## Pick your way in
+
+- **For a website:** install the package of your framework. See [Web](/setup/web) for React, Vue, Svelte, Astro, Angular, JavaScript and SVG.
+- **For an app:** there is a package for [iOS, iPadOS, and macOS](/setup/apple), [Android](/setup/android), [Windows](/setup/windows) and [React Native and Expo](/setup/react-native).
+- **For Figma and other design apps:** use the [Figma file](https://www.figma.com/community/file/1709892085085750842/lite-icons), or [download](/download) every icon as SVG and PNG.
+
+## All packages
+
+Every package holds every icon in all three styles.
+
+| Platform | Package | Published on |
+| --- | --- | --- |
+| [React and Next.js](/setup/web/react) | @liteds/icons-react | npm |
+| [Vue](/setup/web/vue) | @liteds/icons-vue | npm |
+| [Svelte](/setup/web/svelte) | @liteds/icons-svelte | npm |
+| [Astro](/setup/web/astro) | @liteds/icons-astro | npm |
+| [Angular](/setup/web/angular) | @liteds/icons-angular | npm |
+| [JavaScript](/setup/web/javascript) and [SVG](/setup/web/svg) | @liteds/icons | npm |
+| [iOS, iPadOS, and macOS](/setup/apple) | LiteDSIcons | GitHub, through Swift Package Manager |
+| [Android](/setup/android) | io.github.rahmanhp:liteds-icons | Maven Central |
+| [Windows](/setup/windows) | LiteDS.Icons | NuGet |
+| [React Native and Expo](/setup/react-native) | @liteds/icons-react-native | npm |
+
+## Styles
+
+<CardGrid>
+  <DocCard icon="star-solid" title="Solid">Filled shapes for strong emphasis and small sizes.</DocCard>
+  <DocCard icon="star-stroke" title="Stroke">Outlined shapes for most interface work. The default.</DocCard>
+  <DocCard icon="star-twotone" title="Twotone">A filled layer under the outline for friendly accents.</DocCard>
+</CardGrid>
+
+## Install on a website
+
+With React or Next.js, install the package, then import each icon by name. Every icon is its own component, so your bundle only gets the icons you use.
+
+```bash
+npm install @liteds/icons-react
+```
+
+```tsx
+import { HeartStrokeIcon, StarSolidIcon } from "@liteds/icons-react";
+
+<HeartStrokeIcon size={20} />
+<StarSolidIcon size={20} />
+```
+
+## Size & color
+
+Icons follow the text color around them (`currentColor`) and take any size. Keep them on the 4px grid: 16, 20, 24 or 32.
+See [Size & color](/size-and-color) for every prop.
+
+<Callout title="Icons that carry meaning need a label">
+  Add `aria-label` to an icon that stands alone, like an icon-only button. Decorative icons get `aria-hidden`.
+</Callout>
+
+<Callout title="Free, with credit">
+  Use the icons in personal and commercial work and credit Lite Icons once. The [License](/legal/license) page has the details.
+</Callout>

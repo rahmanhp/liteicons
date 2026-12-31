@@ -8,6 +8,7 @@ import { Kbd } from "@liteds/react/kbd";
 import { useRouter } from "next/navigation";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { useEffect, useMemo, useState } from "react";
+import type { SearchPage } from "@/app/search.json/route";
 import { IconSvg } from "@/components/icon-svg";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
@@ -30,18 +31,30 @@ export function openSearch() {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }
 
-export type SearchPage = { label: string; trail: string; href: string; sections: { id: string; label: string }[] };
-
 /**
  * Figma `Search`: the header field (256px above 1024px, an icon button below) opens a dialog over icons and pages, also
  * with ⌘K or Ctrl+K. Icons show as a row of tiles with the match count; pages and their sections (`## ` headings)
- * below. Everything ships with the header, so searching needs no request; only the icon drawings load on first open.
+ * below. The list of pages and the icon drawings load when it first opens.
  */
-export function SiteSearch({ pages }: { pages: SearchPage[] }) {
+export function SiteSearch() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [bodies, setBodies] = useState<StyleData | null>(null);
+  const [pages, setPages] = useState<SearchPage[] | null>(null);
+
+  useEffect(() => {
+    if (!open || pages) return;
+    let current = true;
+    fetch("/search.json")
+      .then((response) => response.json())
+      .then((list: SearchPage[]) => current && setPages(list))
+      // Offline: the next time it opens tries again.
+      .catch(() => {});
+    return () => {
+      current = false;
+    };
+  }, [open, pages]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -66,11 +79,12 @@ export function SiteSearch({ pages }: { pages: SearchPage[] }) {
   const q = query.trim().toLowerCase();
   const icons = useMemo(() => (q ? searchIcons(q) : []), [q]);
   const results = useMemo(() => {
+    if (!pages) return [];
     if (!q) return pages.map((page) => ({ ...page, hits: [] as SearchPage["sections"] }));
     return pages.flatMap((page) => {
       const own = `${page.label} ${page.trail}`.toLowerCase().includes(q);
       const hits = page.sections.filter((section) => section.label.toLowerCase().includes(q));
-      return own || hits.length ? [{ ...page, hits: own ? hits : hits }] : [];
+      return own || hits.length ? [{ ...page, hits }] : [];
     });
   }, [q, pages]);
   const total = icons.length + results.reduce((sum, page) => sum + 1 + page.hits.length, 0);
@@ -107,7 +121,7 @@ export function SiteSearch({ pages }: { pages: SearchPage[] }) {
           <Command className="shadow-lg" shouldFilter={false} loop>
             <CommandInput placeholder={t.placeholder} aria-label={t.label} value={query} onValueChange={setQuery} />
             <CommandList className="max-h-[min(28rem,60vh)] overscroll-contain">
-              <CommandEmpty>{t.empty}</CommandEmpty>
+              {pages && <CommandEmpty>{t.empty}</CommandEmpty>}
               {icons.length > 0 && (
                 <CommandGroup heading={`${t.icons} · ${t.matches(icons.length)}`}>
                   <div className="flex flex-wrap gap-1 px-1 pb-1">
@@ -139,7 +153,7 @@ export function SiteSearch({ pages }: { pages: SearchPage[] }) {
                         <FileStrokeIcon aria-hidden="true" className="size-4 text-fg-muted" />
                         <span className="flex flex-1 flex-col">
                           <span>{page.label}</span>
-                          <span className="text-caption text-fg-muted">{page.trail}</span>
+                          {page.trail && <span className="text-caption text-fg-muted">{page.trail}</span>}
                         </span>
                       </CommandItem>
                       {page.hits.map((section) => (
@@ -148,7 +162,7 @@ export function SiteSearch({ pages }: { pages: SearchPage[] }) {
                           <span className="flex flex-1 flex-col">
                             <span>{section.label}</span>
                             <span className="text-caption text-fg-muted">
-                              {page.trail} › {page.label}
+                              {[page.trail, page.label].filter(Boolean).join(" › ")}
                             </span>
                           </span>
                         </CommandItem>

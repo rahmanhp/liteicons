@@ -13,7 +13,12 @@ The current version is **0.0.3**. The date is the push to `main` (Asia/Jakarta).
   SwiftUI and template images for UIKit and AppKit.
 - Lite Icons for Android: a Jetpack Compose library on Maven Central (`io.github.rahmanhp:liteds-icons`).
 - Lite Icons for Windows: a WinUI 3 control on NuGet (`LiteDS.Icons`).
-- Docs pages for Swift, Android and Windows, and a card for each on Packages.
+- One setup page per platform (Web, Apple, Android, Windows, React Native) and per web framework. The site remembers
+  the platform you pick.
+- Every icon page shows the icon in real use, with code for each platform, a prompt for AI agents, Copy page and
+  Open in Claude, ChatGPT, Cursor or v0.
+- A Download page with the ZIP files, all packages and the CDN.
+- A page for every section: Get Started, Tools, Resources, Support and Legal.
 - A docs page for the Figma plugin, which is coming soon.
 - Links to Lite Fonts in the footer, the docs sidebar and the Lite ecosystem section on Home.
 
@@ -21,6 +26,14 @@ The current version is **0.0.3**. The date is the push to `main` (Asia/Jakarta).
 
 - The Lite Icons License covers the code of the Swift, Android and Windows packages, like the npm ones.
 - The Lite Icons logo is drawn in Lite Sans.
+- The menu shows Icons, Get Started, Tools and Resources on every page.
+- Addresses are shorter: `/docs/styles` is now `/styles`, the framework guides are under `/setup`, and Packages
+  became Setup and Download. Old links lead to the new pages.
+- The site is set in Lite Sans and Lite Mono, with thin scroll bars that show only while you scroll.
+
+### Fixed
+
+- Some phones and tablets still opened the keyboard together with search or the menu.
 
 ## [0.0.2] — 2026-12-24
 

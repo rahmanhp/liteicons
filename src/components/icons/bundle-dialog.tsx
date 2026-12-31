@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@liteds/react/empty-state";
 import { IconButton } from "@liteds/react/icon-button";
 import { ToggleGroup, ToggleGroupItem } from "@liteds/react/toggle-group";
-import NextLink from "next/link";
+import NextLink from "@/components/site/link";
 import { useEffect, useState } from "react";
 import { IconSvg } from "@/components/icon-svg";
 import { en as copy } from "@/content/en";

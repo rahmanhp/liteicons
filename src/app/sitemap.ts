@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { ICONS } from "@/lib/icons";
-import { OWN_DOCS, PAGE_ENTRIES } from "@/lib/nav";
+import { OWN_DOCS, PAGE_ENTRIES, SETUP_ENTRIES, WEB_ENTRIES } from "@/lib/nav";
 import { SITE, absoluteUrl } from "@/lib/site";
+
+export const dynamic = "force-static";
 
 /**
  * Home, the browser, every ready page of the nav tree and every icon page. `lastModified` is the live release's date
@@ -13,8 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry("/", 1),
     entry("/icons", 0.9),
-    ...OWN_DOCS.map((doc) => entry(doc.href, 0.7)),
-    ...PAGE_ENTRIES.map((page) => entry(page.href, page.page.slug === "packages" ? 0.7 : 0.3)),
+    ...[...SETUP_ENTRIES, ...WEB_ENTRIES, ...OWN_DOCS].map((doc) => entry(doc.href, doc.group?.slug === "legal" ? 0.3 : 0.7)),
+    ...PAGE_ENTRIES.map((page) => entry(page.href, page.page.slug === "download" ? 0.7 : 0.3)),
     ...ICONS.map((icon) => entry(`/icons/${icon.slug}`, 0.6)),
   ];
 }

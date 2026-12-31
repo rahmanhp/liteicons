@@ -1,11 +1,10 @@
-# Release checklist — 0.0.0 (re-release)
+# Release checklist — 0.0.3
 
-The site is revamped on Lite and the version is reset to **0.0.0** (see "Reset version" in
-[DEVELOPMENT.md](../DEVELOPMENT.md#reset-version)). Earlier notes: [history/RELEASE-0.0.2.md](history/RELEASE-0.0.2.md).
-
-Tick `[x]` when an item is done; write a note under an item when something needs changing. After the release,
-copy its part of this file to `docs/history/RELEASE-0.0.0.md` and remove it here. Tags come from the "Tag
-releases" workflow after `deploy`, never by hand.
+Version: **0.0.3**, released together with Lite 0.0.3, Lite Fonts 0.0.2 and Lite Logos 0.0.3 (`node deploy.js preview 0.0.3`
+shows what `release` will produce).
+Tick `[x]` when an item is done; write a note under an item when something needs changing.
+After the release, move this file to `docs/history/RELEASE-<version>.md` and start a fresh copy for the next one.
+Earlier releases: [`docs/history/`](history).
 
 **Links**
 
@@ -16,51 +15,57 @@ releases" workflow after `deploy`, never by hand.
 
 ---
 
-## Status
+## 1. Scope
 
-On Dec 16, 2026: the revamp (R1–R6) is on `dev` for Rahman's review at https://liteicons-dev.vercel.app. The
-`@liteds/icons*` packages are on npm as prereleases (`0.0.0-next.N`, dist-tag `next`), with Trusted Publishing and
-"disallow tokens that bypass 2FA" on all seven.
+- [ ] Every change for this version is on `dev` and listed below
+  - Packages for Swift, Android and Windows
+  - The site is a static export; redirects moved to `vercel.json`; previews of `dev` only with `[preview]`
+  - The header shows Icons, Get Started, Tools and Resources on every page; `/icons` keeps its filter sidebar
+  - No address starts with `/docs` any more, and `/packages` became `/setup/<platform>` and `/download`; old links redirect
+  - Every section has a page: `/get-started`, `/tools`, `/resources`, `/support` and `/legal`
+  - Icon pages: the icon in real use, code per platform, Copy prompt, Copy page, Open in, share, Previous and Next
+  - Lite Fonts, floating scroll bars, soft motion in the docs, no keyboard by itself on touch screens
+  - Figma plugin: Lite Sans, floating scroll bars and Lite dropdowns
+  - `SECURITY.md`, `CONTRIBUTING.md`, the pull request template, `docs/LITE-ICONS.md`
+  - 40 new icons, once Rahman has approved the drawings
+- [ ] `KNOWN_ISSUES` in `tests/e2e/a11y.spec.ts` is empty, or each entry is agreed with Rahman
+
+## 2. Checks on `dev`
+
+- [ ] CI run of the last push to `dev` is green (lint, typecheck, unit tests, build, smoke e2e)
+- [ ] Vercel preview of `dev` at 1440, 1024, 768 and 375px (see `TESTING.md` → Manual)
+- [ ] Rahman confirms `dev` is bug-free and says to release
+
+## 3. Release
+
+- [ ] `CHANGELOG.md` entry written by hand, user-facing language, dated the release day
+- [ ] `node deploy.js preview` shows the intended version (pass a target if not)
+- [ ] `node deploy.js release "chore: release X.X.X" [X.X.X]` — run it once; if the push fails, push the
+      branch yourself instead of running `release` again (a second run bumps the version again)
+
+## 4. Staging
+
+- [ ] `npm run checkpoint` (`dev` → `staging`)
+- [ ] CI on `staging` is green, full e2e suite included; if not, fix on `dev` and run `checkpoint` again
+- [ ] Rahman reviewed https://liteicons-staging.vercel.app and says to go to `main`
+
+## 5. Deploy
+
+- [ ] `node deploy.js deploy` (or `npm run deploy`)
+- [ ] `dev`, `staging` and `main` have the same content
+- [ ] Vercel production deployment is READY
+- [ ] "Tag releases" workflow is green and tag `vX.X.X` is on GitHub (`git ls-remote --tags origin`); if not,
+      re-run the workflow from the cloud session (never ask Rahman to tag)
+- [ ] Production: every route loads, sitemap shows the release date (`SITE.releaseDate`)
+- [ ] "Publish npm packages" and "Publish native packages" on `main`, dry run first
+- [ ] "IndexNow" workflow run is green (HTTP 200/202); if it did not run, dispatch it from the cloud session
+      (`gh api -X POST repos/rahmanhp/liteicons/actions/workflows/indexnow.yml/dispatches -f ref=main`)
+
+---
 
 ## Not tied to a version
 
-- [ ] Figma plugin approved (then set `figmaPluginLive` and switch the "Coming soon" card on Packages)
-- [x] SEO: indexing in Google Search Console (see [SEO.md](SEO.md)), done Dec 1
-- [ ] To decide: a "Copy page" button (the page as Markdown) and `secondaryColor` for Twotone (all seven packages)
-
----
-
-## 0.0.0 — revamp on Lite
-
-### Before
-
-- [ ] Rahman reviewed `dev` (1440, 1024, 768, 375; Light and Dark) and said to release
-- [ ] `CHANGELOG.md` and `src/content/pages/changelog.mdx` agree on the 0.0.0 entry
-- [ ] Home hero glow: final fix just before the release, as the design may change (Rahman, Dec 17). Today it fades
-  out above the stats so their labels keep 4.5:1 contrast (axe); Figma `Hero glow` frames match.
-- [ ] `SITE.releaseDate` in `src/lib/site.ts` is the release day
-
-### Release
-
-- [ ] Empty `chore(release): 0.0.0` commit on `dev`, pushed after the last change to `.github/workflows/`
-- [ ] `npm run checkpoint`; CI on `staging` green (full e2e suite; fix errors on `dev`), then Rahman reviews `staging`
-- [ ] After his OK: `npm run deploy` (`staging` → `main`); Vercel production READY
-- [ ] "Tag releases" run with `retag` 0.0.0 (`gh api -X POST repos/rahmanhp/liteicons/actions/workflows/tag.yml/dispatches -f ref=main -f "inputs[retag]=0.0.0"`);
-      `v0.0.0` points at the new release commit (`git ls-remote --tags origin`)
-- [ ] The IndexNow run started by the production deployment is green
-- [ ] "Publish npm packages": the seven packages at `0.0.0` on the `latest` dist-tag; `_npmUser` shows the
-      Trusted Publishing (GitHub Actions) publisher
-- [ ] The CDN SVGs answer at `https://cdn.jsdelivr.net/npm/@liteds/icons@0.0.0/stroke/heart.svg`
-- [ ] This part copied to `docs/history/RELEASE-0.0.0.md`
-
----
-
-## Later (not planned for a version)
-
+- [ ] Figma plugin approved (then set `figmaPluginLive`)
+- [ ] To decide: `secondaryColor` for Twotone in all seven npm packages
 - [ ] Before releasing **1.0.0**: snapshot production (the last 0.x) in the Figma "Lite Icons" file
-      (`I4Uv7aIETn39AecpwywG3p`, page Application: Desktop and Mobile sections, Light/Dark). Same before each
-      next major (the last 1.x before 2.0.0, and so on)
-
-- [ ] TypeScript `^5` → 7 — **blocked for now**: TypeScript 7 (7.0.2) ships no classic JS API (only `unstable/*`),
-      `typescript-eslint` 8.74 supports `typescript <6.1.0`, and Next's build type check needs the same API. Wait
-      for `typescript-eslint` and Next to support 7; TypeScript 6.0.3 is possible in between
+      (`I4Uv7aIETn39AecpwywG3p`, page Application). Same before each next major

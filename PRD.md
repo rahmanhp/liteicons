@@ -12,13 +12,13 @@ free for personal and commercial use with credit under the Lite Icons License; t
 | Aspect | Choice |
 |---|---|
 | Framework | Next.js (App Router) + TypeScript |
-| Styling | Lite: `@liteds/css` (tokens, Tailwind CSS v4 utilities) and `@liteds/react` components, Manrope |
+| Styling | Lite: `@liteds/css` (tokens, Tailwind CSS v4 utilities) and `@liteds/react` components, Lite Fonts (`@liteds/fonts`) |
 | Theming | Lite Light and Dark, following the device until the visitor picks one (`liteds:theme`) |
 | Icon source | Figma (Rahman HP › ⤷ Lite Icons) → `icons/` (SVG, manifest, tags) |
 | Data | Static JSON in `public/data/` (built from `icons/`); bundle and theme in LocalStorage; docs and legal pages in MDX at build time |
 | Packages | npm: `@liteds/icons`, `@liteds/icons-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular` |
 | Testing | Vitest (unit), Playwright + axe-core (end-to-end, accessibility) |
-| Hosting | Vercel (project `liteicons`; liteicons.vercel.app) |
+| Hosting | Vercel (project `liteicons`; liteicons.vercel.app), static export |
 | Analytics | Vercel Web Analytics and Speed Insights |
 | Design | Figma |
 
@@ -45,27 +45,30 @@ free for personal and commercial use with credit under the Lite Icons License; t
 
 ### 5.2 Icon pages
 - A static page for every icon (`/icons/<slug>`) with all three styles, size and color, copy and download,
-  tags, How to use (React / SVG / JavaScript) and more icons from its category.
+  tags and more icons from its category.
+- In use: the icon in a small screen, in four places, with code for Web, iOS, iPadOS and macOS, Android, Windows and React
+  Native; Copy prompt, Copy code, Copy page, Open in an AI tool, copy link; install steps; Previous and Next.
 
 ### 5.3 Downloads
 - **Download all:** every icon in every style as SVG and 512px PNG, in a black and a white ZIP.
 - **Bundle:** pick icons one by one, each in its own style and color, then download one ZIP (up to 300 icons,
   kept in the browser).
 
-### 5.4 Packages & tools (`/packages`)
-- Cards for React, SVG, CDN (jsDelivr), Figma plugin, Figma library and ZIP, plus a versions table.
-- The Figma plugin card shows "Coming soon" until Figma has approved it.
+### 5.4 Setup and Download (`/setup/<platform>`, `/download`)
+- Setup: one page per platform (Web, Apple, Android, Windows, React Native), and one per framework at `/setup/web/<framework>`.
+  The platform picked last is remembered.
+- Download: the ZIP files, every package, and SVGs from the CDN (jsDelivr).
+- The Figma plugin shows "Coming soon" until Figma has approved it.
 
 ### 5.5 Documentation and legal
-- Docs (`/docs/…`, MDX with a sidebar, pager and search): Getting started (overview, styles, size and color, SVG),
-  Packages (one page each for JavaScript, React, Vue, React Native, Svelte, Astro and Angular), then shortcuts,
-  bundle, categories, accessibility and FAQ; Changelog at `/changelog`.
-- License (Lite Icons License), Terms of use, Privacy & cookies.
+- Content pages in MDX with a sidebar, pager and search, at short addresses: Get Started (styles, size and color, accessibility,
+  Figma plugin, download), Tools (bundle, shortcuts, categories), Resources (FAQ, changelog), Support, and Legal (Lite Icons
+  License, terms, privacy and cookies). Every section has its own page. The map is in [docs/LITE-ICONS.md](docs/LITE-ICONS.md).
 
 ### 5.6 Site chrome
-- Header (Lite logo, Icons, Docs, Packages, search with `⌘K` / `Ctrl K`, theme toggle) on Lite tokens and
-  components; a menu below 1024px. Bundle and Download all live on `/icons`.
-- Footer with product and legal links and "© <year> Lite Icons · Created by Rahman Haryanto".
+- Header on every page: Lite Icons logo, Icons, Get Started, Tools, Resources, search with `⌘K` / `Ctrl K`, theme toggle, Download;
+  a menu on small screens. Bundle and Download all live on `/icons`.
+- Footer with Explore, Resources, Lite ecosystem and Legal, and "© <year> Lite Icons · Created by Rahman Haryanto".
 
 ### 5.7 npm packages
 - Same icon names and props everywhere (`HeartStrokeIcon`, `HeartSolidIcon`, `HeartTwotoneIcon`, as in Figma; per-style entries drop the style; `size`, `color`,

@@ -33,6 +33,11 @@ only the specs a change touches. When Actions can't run (billing or quota), run 
   build; every page is listed once and Home has priority 1.
 - **`content.test.ts`**: every MDX page has its entry in the content map and the nav tree (and back), hrefs are
   unique, the sidebar and pager link only `ready` pages, and no copy still names the old bundle key.
+- **`vercel.test.ts`**: the redirects of `vercel.json` lead to pages that exist, and which pushes Vercel builds.
+- **`icon-code.test.ts`**: the code and the prompt of an icon page, per platform.
+- **`whats-new.test.ts`**: every version in `CHANGELOG.md` has its highlight on Home.
+- **`seo.test.ts`**, **`keyboard.test.ts`**, **`figma-plugin.test.ts`**: metadata, no keyboard by itself on touch, and a plugin
+  panel that is up to date with its source.
 - **`search.test.ts`**: every icon has tags, name matches come first, tags match by prefix.
 - **`bundle.test.ts`**: the bundle keeps only valid icons, styles and colors, one entry per icon and style, a
   size cap, file names with the custom color, and the README credit line.
@@ -59,7 +64,7 @@ after each test). `helpers.tsx` renders inside the Toaster and reads an icon's S
 
 ## End-to-end tests — `tests/e2e`
 
-Playwright starts the production server (`npm run start`), so build first:
+Playwright serves the static export (`npm run start`, which follows `vercel.json` too), so build first:
 
 ```bash
 npm run build
@@ -70,7 +75,7 @@ Shared setup lives in `helpers.ts`: `ROUTES` (every static route; a new route ge
 (stubs Vercel's `/_vercel/*` scripts) and `useTheme` (sets `liteds:theme`).
 
 - **`pages.spec.ts`**: every route in `ROUTES` loads with one H1, 404 for unknown pages and icons, the old `/?q=`
-  links redirect to `/icons`, icon pages (title, canonical URL, JSON-LD), Packages, sitemap, robots.txt and the
+  links redirect to `/icons`, old addresses redirect, icon pages (title, canonical URL, JSON-LD), Download, sitemap, robots.txt and the
   IndexNow key file.
 - **`browser.spec.ts`**: `/icons` search (name and tag), state restored from the URL, no results, categories,
   the details panel (arrow keys, Escape), the bottom sheet on small screens, copying SVG, the `/` shortcut and
@@ -78,8 +83,11 @@ Shared setup lives in `helpers.ts`: `ROUTES` (every static route; a new route ge
 - **`bundle.spec.ts`**: adding icons with their own style and color, migration from the old `lite-icons-bundle`
   key to `liteds:icons-bundle`, the ZIP contents, remove and clear.
 - **`site.spec.ts`**: the search dialog, header and menu navigation, the favicon following the site theme, "Find a
-  page", the sections that start open and the Lite ecosystem links in the sidebar and drawer, Copy page, and the theme
-  toggle surviving a reload.
+  page", the sections that start open and the Lite ecosystem links in the sidebar and drawer, and the theme toggle surviving a reload.
+- **`icon-page.spec.ts`**: the preview, code per platform, Copy prompt, Copy page, Previous and Next.
+- **`platform.spec.ts`**: the platform picker, and `/setup` opening the platform picked last.
+- **`install-command.spec.ts`**: the npm, pnpm, yarn and bun tabs.
+- **`scroll-bars.spec.ts`**: the floating scroll bars.
 - **`layout.spec.ts`**: no route scrolls sideways at 1440, 1024, 768 or 375px (desktop project).
 - **`a11y.spec.ts`**: axe-core (WCAG 2.1 A/AA) on every route in `ROUTES`, the details panel, the no-results
   state and the 404 page, plus the bundle, Download all and search dialogs, in Light and Dark.

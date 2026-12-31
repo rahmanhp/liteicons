@@ -7,9 +7,10 @@
 | Title template `%s · Lite Icons`, description, keywords, canonical URLs | `src/app/layout.tsx`, each page's `metadata` |
 | One indexable page per icon with unique title, description, H1, breadcrumbs | `src/app/icons/[slug]/page.tsx` |
 | Structured data: `WebSite` + `SearchAction` (home), `ImageObject` + `BreadcrumbList` (icon pages) | JSON-LD in the pages |
-| `sitemap.xml` with all 1,258 URLs, `lastModified` = the live release's date (`SITE.releaseDate`) | `src/app/sitemap.ts` |
+| `sitemap.xml` with all 1,285 URLs, `lastModified` = the live release's date (`SITE.releaseDate`) | `src/app/sitemap.ts` |
 | `robots.txt` — production allows crawling; Vercel previews return `Disallow: /` | `src/app/robots.ts` |
-| Open Graph / Twitter image | `src/app/opengraph-image.tsx` |
+| Open Graph / Twitter image, one for all pages: `/og.png` | `src/app/og.png/route.tsx` |
+| Redirects of moved pages (`/docs/…`, `/packages`, `/license`…) | `vercel.json` |
 | Favicon and web manifest | `public/favicon-light.svg` / `-dark.svg` (follow the theme), `public/apple-touch-icon.png`, `public/icon-*.png`, `public/favicon.ico` (fallback), `src/app/manifest.ts` |
 | Fast static pages, no client-side-only content for icon pages | SSG at build time |
 | IndexNow key / submission | `public/d5fa2f979737962a90a22cc049fa1f9c.txt`, `.github/workflows/indexnow.yml` |
@@ -33,7 +34,7 @@ Console and the sitemap.
   cloud session: `gh api -X POST repos/rahmanhp/liteicons/actions/workflows/indexnow.yml/dispatches -f ref=main`.
   GitHub runs both only from the workflow on `main`, so it starts working once it has been deployed.
 - **What it does**: checks the key file is live and matches, reads every `<loc>` from the production
-  `/sitemap.xml` (1,258 URLs, well under IndexNow's 10,000 per request), and POSTs `host`, `key`, `keyLocation` and
+  `/sitemap.xml` (1,285 URLs, well under IndexNow's 10,000 per request), and POSTs `host`, `key`, `keyLocation` and
   `urlList` to `https://api.indexnow.org/indexnow`. HTTP 200 or 202 passes; anything else fails the run so it
   shows in Actions.
 - **Changing the key**: replace the file and the workflow value together (and the key in

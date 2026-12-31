@@ -23,12 +23,13 @@ Live at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
   a component with a Style variant
 - **Figma plugin** ([`figma-plugin/`](figma-plugin/README.md)), on [Figma Community](https://www.figma.com/community/plugin/1709631631139769940) from 0.0.1: search and insert icons in Figma
 - **Bundle**: add icons one by one (own style and color each) and download them as one ZIP
-- Built on Lite (`@liteds/css`, `@liteds/react`): Lite tokens, Manrope, Light and Dark, search with `⌘K`
+- A page per icon with the icon in real use, code for every platform and a prompt for AI agents
+- Built on Lite (`@liteds/css`, `@liteds/react`, `@liteds/fonts`): Lite tokens and fonts, Light and Dark, search with `⌘K`
 
 ## Pages
 
-`/` home · `/icons` icon browser · `/icons/<slug>` one page per icon · `/packages` · `/docs/…` · `/changelog` ·
-`/license` · `/terms` · `/privacy`
+`/` home · `/icons` icon browser · `/icons/<slug>` one page per icon · `/get-started` · `/setup/<platform>` · `/download` ·
+`/tools` · `/resources` · `/support` · `/legal`. The full map is in [docs/LITE-ICONS.md](docs/LITE-ICONS.md).
 
 ## Development
 
@@ -62,7 +63,7 @@ source are cut-outs; the extractor converts them to SVG masks so icons work in a
 
 | Branch    | Purpose                   | Deploys to                         |
 | --------- | ------------------------- | ---------------------------------- |
-| `dev`     | Day-to-day integration    | Vercel preview                     |
+| `dev`     | Day-to-day integration    | Vercel preview, only with `[preview]` in the commit message |
 | `staging` | Release candidate         | https://liteicons-staging.vercel.app (preview) |
 | `main`    | Production                | https://liteicons.vercel.app       |
 
@@ -74,13 +75,16 @@ Flow: `dev` → `staging` → `main`. Work happens on `dev`; at release `npm run
 - [TESTING.md](TESTING.md) — test layers and commands
 - [DEVELOPMENT.md](DEVELOPMENT.md) — branches, icon workflow, checks, commits, release and deploy
 - [PRD.md](PRD.md) — product requirements · [NOTES.md](NOTES.md) / [CLAUDE.md](CLAUDE.md) — working notes
-- [CHANGELOG.md](CHANGELOG.md)
+- [CHANGELOG.md](CHANGELOG.md) · [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
+- [docs/LITE-ICONS.md](docs/LITE-ICONS.md) — decisions and site map · [docs/VERCEL-LIMITS.md](docs/VERCEL-LIMITS.md)
 - [docs/SEO.md](docs/SEO.md) — SEO setup and Google Search Console steps
 - [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md) — release checklist for the next version (past ones in `docs/history/`)
+
 ## Feedback
 
 [Request an icon](https://github.com/rahmanhp/liteicons/issues/new?template=icon-request.yml), or [open an issue](https://github.com/rahmanhp/liteicons/issues/new/choose)
 to report a bug or make a suggestion. Questions and ideas go to [Discussions](https://github.com/rahmanhp/liteicons/discussions).
+Security problems go to a [private report](SECURITY.md). Before you send code, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

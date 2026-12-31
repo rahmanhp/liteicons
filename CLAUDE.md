@@ -23,14 +23,19 @@ archived notes: [docs/](docs).
   Calcsss) tags each release after `deploy`; if it fails or a tag is missing, re-run it from the session
   (`gh api -X POST repos/rahmanhp/liteicons/actions/workflows/tag.yml/dispatches -f ref=main`). Never ask Rahman
   to create, move or delete a tag.
-- Develop, fix and test only on `dev`. A push to `dev` only creates a Vercel preview
-  (https://liteicons-dev.vercel.app) — that preview is where changes get checked.
+- Develop, fix and test only on `dev`. Vercel previews `dev` (https://liteicons-dev.vercel.app) only when the last commit message
+  of the push contains `[preview]` ([docs/VERCEL-LIMITS.md](docs/VERCEL-LIMITS.md)); use it when changes need a check there.
+- The site follows Lite (`rahmanhp/lite`) and its
+  [WEBSITE-STANDARD.md](https://github.com/rahmanhp/lite/blob/dev/docs/WEBSITE-STANDARD.md); what is Lite Icons' own is in
+  [docs/LITE-ICONS.md](docs/LITE-ICONS.md): read that first. It is a static export: redirects go in `vercel.json`, never in
+  `next.config.ts`. Pages have short addresses, never `/docs/...`; a new one needs an entry in `src/content/nav.ts` and a folder
+  in `src/app/(docs)/`. Every visible string lives in `src/content/`.
 - Release only after Rahman confirms `dev` is bug-free and explicitly says to release; then `release` once and
   `npm run checkpoint` (`dev` → `staging`, runs the full e2e suite). Fix errors on `dev` and run `checkpoint` again
   until `staging` is green, then Rahman reviews `staging`; run `npm run deploy` (`staging` → `main`) only after his OK.
   Never push to `staging` or `main` before those go-aheads.
 - Fixes to a feature that has not reached production go into the pending release, not a separate patch version.
-- `CHANGELOG.md` and the Docs changelog (`src/app/docs/page.tsx`) are written by hand (user-facing language, same
+- `CHANGELOG.md` (plus its highlight in `src/content/whats-new.ts`) and the Changelog page (`src/content/pages/changelog.mdx`) are written by hand (user-facing language, same
   style as earlier entries) before running `release`; `.versionrc.js` skips the generated changelog.
 - Before calling work done: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and the e2e specs
   the change touches, then check the change in the browser at desktop (1440), the header breakpoint (1080 and 1079), tablet (768) and
@@ -38,7 +43,7 @@ archived notes: [docs/](docs).
   `PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium`.
 - A new flow or route gets an e2e test in `tests/e2e/`. Accessibility issues found by axe are fixed, not
   silenced, unless Rahman says otherwise.
-- After a push, wait for the Vercel preview to be Ready and check the change there before reporting the work as done.
+- After a push with `[preview]`, wait for the Vercel preview to be Ready and check the change there before reporting the work as done.
 - E2e runs in GitHub Actions (`ci.yml`): the smoke set (`@smoke`) on a push to `dev`, the full suite on a push to
   `staging`. In the sandbox run only the specs a change touches; wait for the CI run to be green after a push. When
   Actions can't run, see RULES.md. Bundle commits into one push when no preview is needed right away.

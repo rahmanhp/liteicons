@@ -7,10 +7,10 @@ License.
 
 ## Tech Stack:
 - Framework: Next.js (App Router) + TypeScript
-- Styling: Tailwind CSS v4 with design tokens in `globals.css`
+- Styling: Lite (`@liteds/css` tokens through Tailwind CSS v4, `@liteds/react`), set in Lite Fonts (`@liteds/fonts`)
 - Theming: light and dark, following the device until the visitor picks one
 - Icons source: Figma (Rahman HP › ⤷ Lite Icons), extracted into `icons/`
-- Storage: LocalStorage only (`liteds:icons-bundle`, `liteds:theme`); no server store
+- Storage: LocalStorage only (`liteds:icons-bundle`, `liteds:theme`) and the cookie `liteds-platform` (the platform picked last); no server store
 - Packages: `@liteds/icons`, `@liteds/icons-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular` (npm)
 - Native packages: `LiteDSIcons` (Swift), `io.github.rahmanhp:liteds-icons` (Android), `LiteDS.Icons` (Windows)
 - Testing: Vitest (unit), Playwright + axe-core (end-to-end, accessibility)

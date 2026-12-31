@@ -17,11 +17,11 @@ dev ──▶ staging ──▶ main
 | `staging` | Release candidate      | https://liteicons-staging.vercel.app (preview) |
 | `main`    | Production             | https://liteicons.vercel.app |
 
-Vercel skips a preview build when the commits since the branch's last deployment change only `*.md` files or
-`docs/` (`ignoreCommand` in `vercel.json`); production always builds. This keeps Deployment Storage (a Hobby limit) low.
+Vercel builds a preview of `dev` only when the message of the last commit of a push contains `[preview]` (`ignoreCommand` in
+`vercel.json`); `staging` and `main` always build. The site is a static export (`out/`), so redirects live in `vercel.json` and
+`npm start` serves `out/`. Why: [docs/VERCEL-LIMITS.md](docs/VERCEL-LIMITS.md).
 
-Develop, fix and test only on `dev`; a push to `dev` only creates a Vercel preview, which is where changes get
-checked. `staging` is
+Develop, fix and test only on `dev`; a `[preview]` push is where changes get checked. `staging` is
 updated only by `checkpoint` and `main` only by `deploy`, each after Rahman's go-ahead. Fixes to
 a feature that has not reached production go into the pending release, not a separate patch version.
 
@@ -217,7 +217,7 @@ versions with the site again (`.versionrc.js`) and publishing goes back to `main
 ## Figma plugin (`figma-plugin/`)
 
 - `manifest.json`, `code.js` and the panel, `ui.html`, built from `src/ui.html` by `npm run plugin:build`
-  (`scripts/build-plugin-ui.tsx` inlines the Lite tokens, Manrope, the logo and the UI icons; a unit test fails when
+  (`scripts/build-plugin-ui.tsx` inlines the Lite tokens, Lite Sans, the Lite select and scroll bars, the logo and the UI icons; a unit test fails when
   `ui.html` is stale). It fetches `/data/icons.json` and `/data/<style>.json` from https://liteicons.vercel.app, so
   publish it only after those are live on `main`.
 - Test and publish steps are in `figma-plugin/README.md`.

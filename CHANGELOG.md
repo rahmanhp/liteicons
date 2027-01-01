@@ -94,7 +94,7 @@ The first release of Lite Icons as part of the Lite Design System.
   `HeartSolidIcon`, `HeartTwotoneIcon` (and `heartStrokeIcon` … in `@liteds/icons`). Twotone icons take
   `secondaryColor` for their second tone. `@liteds/icons` also ships every icon as an SVG file, so the CDN
   link `cdn.jsdelivr.net/npm/@liteds/icons/stroke/heart.svg` works.
-- The Lite Icons plugin for Figma and the Figma Community file with every icon as a component.
+- The Figma Community file with every icon as a component, and the Lite Icons plugin for Figma, which is coming soon.
 
 ### Changed
 

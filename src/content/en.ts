@@ -119,7 +119,7 @@ export const en = {
       eyebrow: "Use",
       title: "From Figma to production, the same icon.",
       lead: "Pick an icon once and use it everywhere: in your Figma file, in React, or as a plain SVG or PNG.",
-      figma: { title: "Figma plugin", text: "Search all 1,293 icons inside Figma and drop them onto the canvas as clean vectors in any style.", link: "See the Figma plugin" },
+      figma: { title: "Figma plugin", text: "Search all 1,293 icons inside Figma and drop them onto the canvas as clean vectors in any style. Coming soon.", link: "See the Figma plugin" },
       react: { title: "React", text: "One component per icon, so your bundle only gets the icons you use.", link: "Read the React guide" },
       svg: { title: "SVG and PNG", text: "Copy the SVG from any icon page, link it from the CDN, or download one ZIP with every icon.", link: "Download the icons" },
     },

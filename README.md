@@ -21,7 +21,7 @@ Live at **[liteicons.vercel.app](https://liteicons.vercel.app)**.
   (Jetpack Compose) and [Windows](native/windows/LiteDS.Icons/README.md) (WinUI 3)
 - **Figma file** on [Figma Community](https://www.figma.com/community/file/1709892085085750842/lite-icons): every icon as
   a component with a Style variant
-- **Figma plugin** ([`figma-plugin/`](figma-plugin/README.md)), on [Figma Community](https://www.figma.com/community/plugin/1709631631139769940) from 0.0.1: search and insert icons in Figma
+- **Figma plugin** ([`figma-plugin/`](figma-plugin/README.md)), coming soon to Figma Community: search and insert icons in Figma
 - **Bundle**: add icons one by one (own style and color each) and download them as one ZIP
 - A page per icon with the icon in real use, code for every platform and a prompt for AI agents
 - Built on Lite (`@liteds/css`, `@liteds/react`, `@liteds/fonts`): Lite tokens and fonts, Light and Dark, search with `⌘K`

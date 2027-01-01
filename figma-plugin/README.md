@@ -24,8 +24,8 @@ site and stays small. It works once the site with `/data/icons.json` is live on 
 | `src/ui.html` | The panel's source: search, style, category, grid, detail bar, size, color, Insert. Edit this one. |
 | `src/parts.ts`, `src/select.ts` | The Lite dropdown (same as in the Lite plugins) and the floating scroll bars for the panel. |
 | `ui.html` | The panel Figma loads, built from `src/ui.html` by `npm run plugin:build` (Lite tokens, Lite Sans, `src/select.ts`, `src/lib/scroll-bars.ts`, the logo and UI icons inlined, since the panel can't load them). Never edit it by hand; a unit test fails when it is out of date. |
-| `assets/icon.png`, `assets/cover.png` | Community listing images (128 × 128 and 1920 × 1080): the Lite mark, and the cover exported from `Plugin / Carousel` in the Lite Icons Figma file. |
-| `assets/carousel/` | 7 carousel slides (1920 × 1080) for the listing, in order, exported from `Plugin / Carousel` in the Lite Icons Figma file. |
+| `assets/icon.png`, `assets/cover.png` | Community listing images (128 × 128 and 1920 × 1080): the Lite mark, and the cover from `Plugin / Carousel` in the Lite Icons Figma file. |
+| `assets/carousel/` | 5 carousel images (1920 × 1080) for the listing, in order, the same as in `Plugin / Carousel` in the Lite Icons Figma file. |
 
 ## Try it in Figma (Desktop app)
 
@@ -51,8 +51,8 @@ site and stays small. It works once the site with `/data/icons.json` is live on 
      > Free for personal and commercial use with credit under the Lite Icons License:
      > https://liteicons.vercel.app/legal/license — browse the full set at https://liteicons.vercel.app
    - **Tags:** icons, icon set, svg, ui, stroke, solid, twotone, free
-   - **Icon:** `assets/icon.png` · **Cover:** `assets/cover.png` · **Carousel:** `assets/carousel/carousel-01…07.png`, in order
-   - **Support contact:** https://liteicons.vercel.app (or an email address you want to show publicly)
+   - **Icon:** `assets/icon.png` · **Cover:** `assets/cover.png` · **Carousel:** `assets/carousel/carousel-01…05.png`, in order
+   - **Support contact:** https://github.com/rahmanhp/liteicons/issues
    - **Network access:** the reason is already in the manifest (loads the icon library from liteicons.vercel.app).
 3. Submit for review. Figma reviews new Community plugins before they appear (usually a few days).
 
